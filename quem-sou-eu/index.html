@@ -28,6 +28,10 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .hide{display:none!important}
 .row{display:flex;gap:10px}.row>:first-child{flex:1}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#packs button{background:transparent;border:2px solid rgba(255,255,255,.55);gap:10px;display:inline-flex;align-items:center}
+#packs button::before{content:"";width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
+#packs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+#packs button[aria-pressed=true]::before{content:"\2713";background:var(--ink);border-color:var(--ink);color:var(--sun)}
 .err{font-weight:600;color:var(--sun)}.err:empty{display:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #code{font-size:30px;letter-spacing:3px}
@@ -71,7 +75,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
   <section id="me" class="box"></section>
   <section id="list" class="sec" aria-label="Palavras dos outros"></section>
   <div class="opts"><button id="fix">Corrigir pontos</button><button id="all">Novas palavras para todos</button><button id="zero">Zerar placar</button></div>
-  <section class="sec"><h2>Temas</h2><p>Valem para as próximas palavras, no celular de todos.</p><div id="packs" class="opts"></div></section>
+  <section class="sec"><h2>Temas</h2><p id="pk"></p><div id="packs" class="opts"></div></section>
   <section class="sec"><h2>Ranking</h2><div id="rank" class="sec"></div></section>
   <button id="leave">Sair da sala</button>
 </main>
@@ -487,6 +491,7 @@ function draw(){
   set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(m.s)}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`}`);
   set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button></div>`}</div>`).join(''));
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
+  const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale para as próximas palavras de todos.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
   const o=S.pl.slice().sort((a,b)=>b.s-a.s);
   set('rank',o[0].s?o.map(p=>{const n=1+S.pl.filter(x=>x.s>p.s).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(p.s)}</b></div>`}).join(''):'<p>Aparece depois do primeiro acerto.</p>');
