@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0567b4">
 <title>Quem sou eu?</title>
-<meta name="description" content="Cada um com o seu celular na testa. Você só não vê a sua palavra.">
-<meta property="og:title" content="Quem sou eu?"><meta property="og:description" content="Entra na sala e põe o celular na testa. Só você não vê a sua palavra.">
+<meta name="description" content="Cada um no seu celular: você vê a palavra dos outros, menos a sua.">
+<meta property="og:title" content="Quem sou eu?"><meta property="og:description" content="Entra na sala: cada um no seu celular, e você só não vê a sua palavra.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23c'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='25' fill='%2304243f'%3E?%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600&display=swap">
 <style>
@@ -36,9 +36,11 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #code{font-size:30px;letter-spacing:3px}
 .box{background:var(--deep);border-radius:18px;padding:12px}
+#draw{min-height:72px;font-size:30px}
+#left{text-align:center}
 #me{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 #me .q{background:var(--sun);color:var(--ink);border-radius:12px;width:64px;height:64px;display:grid;place-items:center;font-size:44px;transform:rotate(-4deg)}
-#me b{font-size:20px}#me .fix button{background:var(--blue)}#me .go{grid-column:1/-1}
+#me b{font-size:20px}#me .got{grid-column:1/-1;font-size:20px;background:#0a6f39;border-radius:12px;padding:10px 14px}#me button{background:var(--blue)}
 .pl{display:grid;gap:8px}.pl.off{opacity:.65}
 .pl .t{display:flex;justify-content:space-between;gap:10px;font-size:19px;font-weight:600}
 .pl .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -46,7 +48,8 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .pl .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .note{background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;overflow-wrap:anywhere}
 .note b{font-size:26px;display:block}.note small{font-size:16px;line-height:1.25;display:block;margin-top:2px}
-.w button{min-height:72px}
+.w .bt{display:grid;gap:8px}.w button{min-height:52px}.w .bt button:last-child{background:var(--blue);min-height:44px;font-size:16px}
+.pl .st{font-weight:600;font-size:18px}.pl.ok .note{background:#8fe8ab}
 .fix{display:flex;gap:8px;align-items:center}.fix button{background:var(--blue);min-width:52px;font-size:22px}.fix button:last-child{margin-left:auto;font-size:17px}
 #msg{background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:600}
 #msg.mine{background:#0a6f39;color:#fff}
@@ -60,41 +63,26 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 </head>
 <body>
 <main id="start">
-  <div class="sec"><h1>Quem sou eu?</h1><p>Todo mundo põe o próprio celular na testa ao mesmo tempo. Você vê a palavra dos outros na testa deles, menos a sua.</p></div>
+  <div class="sec"><h1>Quem sou eu?</h1><p>Cada um no seu celular. Você vê a palavra de todo mundo, menos a sua. Pergunte até descobrir.</p></div>
   <label class="sec" for="name"><h2>Seu nome</h2><input id="name" maxlength="12" autocomplete="nickname" placeholder="Digite seu nome"></label>
   <p id="err" class="err" role="alert"></p>
   <button id="enter" class="sun go"></button>
   <div id="other" class="sec"><p>Já criaram a sala? Abra o link que mandaram ou digite o código:</p><div class="row"><input id="codeIn" maxlength="4" aria-label="Código da sala" placeholder="Código" autocapitalize="characters" autocomplete="off"><button id="join">Entrar</button></div></div>
-  <a class="lnk" href="testa.html">Só tem um celular? Jogue passando de mão em mão</a>
+  <a class="lnk" href="testa.html">Só tem um celular? Jogue com ele na testa</a>
 </main>
 
 <main id="room" class="hide">
   <div class="bar"><span>Sala <b id="code" class="big"></b></span><span id="conn" role="status"></span><a id="wa" class="a wa" target="_blank" rel="noopener">Convidar</a></div>
-  <section id="alone" class="box sec hide"><h2>Chame a turma</h2><p>Toque em Convidar e mande o link no grupo. Quem abrir já entra na sala.</p><button id="copy" style="background:var(--blue)">Copiar link</button></section>
+  <section id="alone" class="box sec hide"><h2>Chame a turma</h2><p>Toque em Convidar e mande o link no grupo. Quando todos entrarem, toque em Sortear.</p><button id="copy" style="background:var(--blue)">Copiar link</button></section>
   <p id="msg" class="hide" role="status"></p>
+  <div class="sec"><button id="draw" class="sun go">Sortear</button><p id="left"></p></div>
   <section id="me" class="box"></section>
-  <section id="list" class="sec" aria-label="Quem está na sala"></section>
-  <div class="opts"><button id="fix">Corrigir pontos</button><button id="all">Novas palavras para todos</button><button id="zero">Zerar placar</button></div>
+  <section id="list" class="sec" aria-label="Palavras dos outros"></section>
+  <div class="opts"><button id="fix">Corrigir pontos</button><button id="zero">Zerar placar</button></div>
   <section class="sec"><h2>Temas</h2><p id="pk"></p><div id="packs" class="opts"></div></section>
   <section class="sec"><h2>Ranking</h2><div id="rank" class="sec"></div></section>
   <button id="leave">Sair da sala</button>
 </main>
-
-<style>
-#play{position:fixed;inset:0;z-index:5;background:var(--blue);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:100vw;height:100vh;height:100dvh;transform:translate(-50%,-50%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:12px 22px 16px;text-align:center}
-@media(orientation:portrait){#stage{width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
-.pbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
-#who{font-size:26px}#clock{font-size:44px}
-#box{display:grid;align-content:center;gap:8px;overflow:hidden}
-#hint{font-size:21px}
-.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.ans button{min-height:62px;font-size:19px;padding:0 6px}
-#yes{background:#0a6f39}#nop{background:#a32029}
-.ans.wait{visibility:hidden}
-#play.ok{background:#0a7a3e}#play.no{background:#a32029}
-</style>
-<div id="play" class="hide"><div id="stage"><div class="pbar"><span id="who" class="big"></span></div><div id="box"><div id="word" class="big"></div><p id="hint"></p></div><div id="ans" class="ans"><button id="yes">Acertou</button><button id="swap">Trocar palavra</button><button id="nop">Não acertou</button></div></div></div>
 
 <script>
 {
@@ -402,20 +390,20 @@ const pt=n=>n+(n===1?' ponto':' pontos'),mine=()=>S&&S.pl.find(p=>p.id===me.id);
 /* ---------- regras: toda jogada é uma ação aplicada sobre o estado mais novo ---------- */
 function word(s,not=[]){
   const all=[...new Map(s.packs.filter(k=>PACKS[k]).flatMap(k=>PACKS[k][1].split('\n')).map(l=>{const[n,d]=l.split('|');return[n,{n,d}]})).values()];
-  const now=[...s.pl.map(p=>p.w.n),...not];
+  const now=[...s.pl.filter(p=>p.w).map(p=>p.w.n),...not];
   let p=all.filter(c=>!s.used.includes(c.n)&&!now.includes(c.n));if(!p.length)p=all.filter(c=>!now.includes(c.n));if(!p.length)p=all;
   return p[Math.floor(Math.random()*p.length)];
 }
-const deal=(s,p,w)=>{p.w=w;p.k=uid();s.used=[...s.used,w.n].slice(-250)};
+const deal=(s,p,w)=>{p.w=w;p.k=uid();p.r='';s.used=[...s.used,w.n].slice(-250)};
 function apply(s,a){
   const p=s.pl.find(p=>p.id===a.who);
-  if(a.op==='join'){if(p){if(p.n===a.n)return false;p.n=a.n;return true}if(s.pl.length>=MAX)return false;const q={id:a.who,n:a.n,s:0};s.pl.push(q);deal(s,q,a.w);return true}
+  if(a.op==='join'){if(p){if(p.n===a.n)return false;p.n=a.n;return true}if(s.pl.length>=MAX)return false;const q={id:a.who,n:a.n,s:0};s.pl.push(q);if(a.w&&s.pl.some(x=>x.w))deal(s,q,a.w);return true}
   if(a.op==='zero'){s.pl.forEach(p=>p.s=0);s.last=null;return true}
   if(a.op==='packs'){s.packs=a.packs;return true}
-  if(a.op==='all'){s.pl.forEach(p=>a.ws[p.id]&&deal(s,p,a.ws[p.id]));s.last={k:a.id,t:'all'};return true}
+  if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>a.ws[p.id]&&deal(s,p,a.ws[p.id]));s.last={k:a.id,t:'all'};return true}
   if(!p)return false;
-  if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k)return false;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};deal(s,p,a.w);return true}
-  if(a.op==='swap'){if(p.k!==a.k)return false;deal(s,p,a.w);return true}
+  if(a.op==='swap'){if(p.k!==a.k||p.r)return false;deal(s,p,a.w);return true}
+  if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k||p.r||!p.w)return false;p.r=a.op;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};return true}
   if(a.op==='pts'){p.s=Math.max(0,p.s+a.d);return true}
   if(a.op==='del'){s.pl=s.pl.filter(x=>x!==p);return true}
   return false;
@@ -471,7 +459,7 @@ function nameOk(){const n=$('name').value.trim();if(!n){$('err').textContent='Di
 function open_(c,s){code=c;S=s;peers={};wait={};clearTimeout(ask);ask=0;if(!connect()){code=null;S=null;return}history.replaceState(null,'','#'+c);keep();draw();wake()}
 function create(){
   if(!nameOk())return;const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];
-  const s={v:Date.now(),by:me.id,packs:['famosos','desenhos','objetos'],pl:[],used:[],acts:[],last:null};apply(s,{op:'join',who:me.id,n:me.n,w:word(s)});open_(c,s);
+  const s={v:Date.now(),by:me.id,packs:['famosos','desenhos','objetos'],pl:[],used:[],acts:[],last:null};apply(s,{op:'join',who:me.id,n:me.n});open_(c,s);
 }
 function join(c){
   c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!nameOk())return;if(c.length!==4){$('err').textContent='O código tem 4 letras ou números.';return}
@@ -488,53 +476,42 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('c
 /* botões que pedem dois toques */
 const twice=(b,t,f)=>b.onclick=()=>{const o=b.dataset.o||(b.dataset.o=b.textContent);if(b.dataset.ok){delete b.dataset.ok;b.textContent=o;return f()}b.dataset.ok=1;b.textContent=t;setTimeout(()=>{delete b.dataset.ok;b.textContent=o},2500)};
 twice($('zero'),'Toque de novo para zerar',()=>act({op:'zero'}));
-twice($('all'),'Toque de novo para trocar',()=>{const ws={},no=[];S.pl.forEach(p=>{ws[p.id]=word(S,no);no.push(ws[p.id].n)});act({op:'all',ws})});
+/* sorteia para todos; se ainda falta alguém descobrir, pede um segundo toque */
+const same=p=>p.id!==me.id&&p.n.trim().toLowerCase()===me.n.trim().toLowerCase();
+const open2=()=>S.pl.filter(p=>p.w&&!p.r&&on(p.id)&&!same(p));let sure=0;
+$('draw').onclick=()=>{
+  if(open2().length&&Date.now()-sure>3000){sure=Date.now();draw();setTimeout(draw,3050);return}
+  sure=0;const ws={},no=[];S.pl.forEach(p=>{ws[p.id]=word(S,no);no.push(ws[p.id].n)});act({op:'all',ws,rd:S.rd||0});scrollTo({top:0,behavior:'smooth'});
+};
 twice($('leave'),'Toque de novo para sair',()=>{act({op:'del',who:me.id});out()});
 $('fix').onclick=()=>{fix=!fix;draw()};
 $('packs').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const n=S.packs.includes(k)?S.packs.filter(x=>x!==k):[...S.packs,k];if(n.length)act({op:'packs',packs:n})};
-$('list').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:d.who,d:+d.d});else if(d.del)act({op:'del',who:d.del})};
-$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:me.id,d:+d.d});else if('put'in d)put_()};
-
-/* ---------- celular na testa: mostra a palavra do dono do celular ---------- */
-let st='',shown='',ph=0,ac=null;
-function beep(...f){if(!ac)return;try{f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
-function big(t,h){const w=$('word'),b=$('box');w.textContent=t;$('hint').textContent=h||'';let s=Math.min(170,b.clientHeight*.8);do{w.style.fontSize=s+'px';s-=4}while(s>24&&(w.scrollWidth>b.clientWidth||w.offsetHeight+$('hint').offsetHeight+8>b.clientHeight))}
-function put_(){
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}wake();
-  st='conta';$('who').textContent=me.n;$('play').className='';$('ans').classList.add('wait');const id=++ph;let n=4;
-  const go=()=>{if(id!==ph)return;if(n){big(String(n),'Ponha na testa, com a tela para os outros');beep(440);n--;setTimeout(go,900)}else{beep(880,1100);st='jogo';$('ans').classList.remove('wait');shown='';face()}};go();
-}
-/* se trocarem a palavra de todos, a da testa muda junto */
-function face(){const m=mine();if(st!=='jogo'||!m||m.k===shown)return;shown=m.k;big(m.w.n,m.w.d)}
-function off(){st='';ph++;$('play').className='hide'}
-function end_(y){
-  const m=mine();if(st!=='jogo'||!m)return;const w=m.w.n;st='fim';$('play').className=y?'ok':'no';$('ans').classList.add('wait');big(y?'Acertou!':'Não foi!','Era '+w);y?beep(700,1050):beep(400,300);
-  act({op:y?'ok':'pass',who:me.id,k:m.k,w:word(S)});const id=++ph;setTimeout(()=>{if(id===ph){off();scrollTo(0,0)}},1700);
-}
-$('yes').onclick=()=>end_(true);$('nop').onclick=()=>end_(false);
-$('swap').onclick=()=>{if(st!=='jogo')return;beep(520);act({op:'swap',who:me.id,k:mine().k,w:word(S)})};
+$('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d});else if(d.del)act({op:'del',who:d.del})};
+let give=0;$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:me.id,d:+d.d});else if('give'in d){if(Date.now()-give<3000){give=0;act({op:'pass',who:me.id,k:mine().k})}else{give=Date.now();draw();setTimeout(draw,3050)}}};
 
 /* ---------- tela ---------- */
 function set(i,h){const e=$(i);if(e._h!==h){e._h=h;e.innerHTML=h}}
 function draw(){
-  const m=code&&mine();$('start').classList.toggle('hide',!!m);$('room').classList.toggle('hide',!m);if(!m){off();return}face();
+  const m=code&&mine();$('start').classList.toggle('hide',!!m);$('room').classList.toggle('hide',!m);if(!m)return;
   $('code').textContent=code;$('wa').href='https://wa.me/?text='+encodeURIComponent('Bora jogar Quem sou eu? Abre aqui e coloca teu nome: '+link());
   $('alone').classList.toggle('hide',S.pl.length>1);
   const l=S.last,my=l&&l.who===me.id;$('msg').classList.toggle('hide',!l);$('msg').className=l?(my?'mine':''):'hide';
-  if(l){$('msg').textContent=l.t==='all'?'Palavras novas para todo mundo.':my?(l.t==='ok'?`Você acertou! Era ${l.w}.`:`Você era ${l.w}.`):l.t==='ok'?`${l.n} acertou! Era ${l.w}.`:`${l.n} não acertou. Era ${l.w}.`;
+  if(l){$('msg').textContent=l.t==='all'?'Sorteado! Você vê a palavra dos outros, a sua está escondida.':my?(l.t==='ok'?`Você acertou! Era ${l.w}.`:`Você era ${l.w}.`):l.t==='ok'?`${l.n} acertou! Era ${l.w}.`:`${l.n} desistiu. Era ${l.w}.`;
     if(l.k!==lastMsg){if(lastMsg&&my)try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}lastMsg=l.k}}
   const fx=id=>`<button data-d="-1" data-who="${esc(id)}" aria-label="Tirar 1 ponto">−</button><button data-d="1" data-who="${esc(id)}" aria-label="Dar 1 ponto">+</button>`;
-  set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(m.s)}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:'<span></span>'}<button class="sun go" data-put>Pôr na testa</button>`);
-  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:''}</div>`).join(''));
+  const op=open2();$('draw').textContent=Date.now()-sure<3000?'Toque de novo para sortear':S.pl.some(p=>p.w)?'Sortear de novo':'Sortear';
+  $('left').textContent=!S.pl.some(p=>p.w)?'Sai uma palavra para cada um. Você só não vê a sua.':op.length?'Falta descobrir: '+op.map(p=>p.id===me.id?'você':p.n).join(', '):'Todos descobriram. Podem sortear de novo.';
+  set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(m.s)}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
+  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?'':p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
-  const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale para as próximas palavras de todos.`;
+  const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir do próximo sorteio.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
   const o=S.pl.slice().sort((a,b)=>b.s-a.s);
   set('rank',o[0].s?o.map(p=>{const n=1+S.pl.filter(x=>x.s>p.s).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(p.s)}</b></div>`}).join(''):'<p>Aparece depois do primeiro acerto.</p>');
 }
 /* voltou de outro app: religa a conexão e pega o que aconteceu enquanto isso */
 async function wake(){try{if(code&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hid=Date.now();off()}else if(code){if(Date.now()-hid>3000)connect();wake()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hid=Date.now();else if(code){if(Date.now()-hid>3000)connect();wake()}});
 addEventListener('pageshow',e=>{if(e.persisted&&code)connect()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();if(h===code)return;if(code)close_();code=null;S=null;lobby();if(want&&me.n)join(want);draw()});
 $('name').value=me.n;lobby();
