@@ -408,11 +408,19 @@ function take(d){
   for(const[id,x]of Object.entries(wait)){if((d.acts||[]).includes(id)||Date.now()-x.t>8000)delete wait[id];else run(x.a)}
   if(!mine()){
     if(was)return out('Você saiu da sala.');
-    if(S.pl.length>=MAX)return out('A sala está cheia (8 pessoas).');
-    return act({op:'join',who:me.id,n:me.n,w:word(S)});
+    if(S.pl.length>=MAX&&!twin())return out('A sala está cheia (8 pessoas).');
+    return enter_();
   }
   if(mine().n!==me.n)return act({op:'join',who:me.id,n:me.n});
   keep();draw();
+}
+/* abriu em outro navegador ou celular: se já existe alguém com esse nome e fora do jogo, volta no lugar dele */
+let ask=0;const twin=()=>S.pl.find(p=>p.n.toLowerCase()===me.n.toLowerCase());
+function enter_(){
+  if(ask)return;const go=()=>{if(S&&!mine())S.pl.length>=MAX?out('A sala está cheia (8 pessoas).'):act({op:'join',who:me.id,n:me.n,w:word(S)})};
+  if(!twin())return go();
+  $('err').textContent='Procurando seus pontos…';
+  ask=setTimeout(()=>{ask=0;if(!S||mine())return;const p=twin();if(p&&!on(p.id)){me.id=p.id;put('id',p.id);keep();ping();draw()}else go()},6000);
 }
 const keep=()=>put('room',S&&code?{code,S,t:Date.now()}:null);
 
@@ -439,14 +447,14 @@ const on=id=>id===me.id||Date.now()-(peers[id]||0)<15000;
 /* ---------- entrar e sair ---------- */
 const link=()=>location.origin+location.pathname+'#'+code;
 function nameOk(){const n=$('name').value.trim();if(!n){$('err').textContent='Digite seu nome primeiro.';$('name').focus();return false}me.n=n;put('name',n);$('err').textContent='';return true}
-function open_(c,s){code=c;S=s;peers={};wait={};if(!connect()){code=null;S=null;return}history.replaceState(null,'','#'+c);keep();draw();wake()}
+function open_(c,s){code=c;S=s;peers={};wait={};clearTimeout(ask);ask=0;if(!connect()){code=null;S=null;return}history.replaceState(null,'','#'+c);keep();draw();wake()}
 function create(){
   if(!nameOk())return;const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];
   const s={v:Date.now(),by:me.id,packs:['famosos','desenhos','objetos'],pl:[],used:[],acts:[],last:null};apply(s,{op:'join',who:me.id,n:me.n,w:word(s)});open_(c,s);
 }
 function join(c){
   c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!nameOk())return;if(c.length!==4){$('err').textContent='O código tem 4 letras ou números.';return}
-  const r=get('room',null);open_(c,r&&r.code===c&&r.S&&Date.now()-r.t<432e5?r.S:null);if(!code)return;
+  const r=get('room',null);open_(c,r&&r.code===c&&r.S&&Date.now()-r.t<6048e5?r.S:null);if(!code)return;
   if(S&&!mine())S=null;draw();
   if(!S){$('err').textContent='Entrando na sala…';clearTimeout(joinT);joinT=setTimeout(()=>{if(!S)out('Sala não encontrada. Confira o código ou crie uma nova.')},15000)}
 }
@@ -490,7 +498,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&code)connect()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();if(h===code)return;if(code)close_();code=null;S=null;lobby();if(want&&me.n)join(want);draw()});
 $('name').value=me.n;lobby();
 const r=get('room',null);
-if(!want&&r&&r.code&&Date.now()-r.t<432e5){history.replaceState(null,'','#'+r.code);lobby()}
+if(!want&&r&&r.code&&Date.now()-r.t<6048e5){history.replaceState(null,'','#'+r.code);lobby()}
 if(want&&me.n)join(want);
 }
 </script>
