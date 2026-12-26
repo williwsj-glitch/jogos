@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celular na testa</title>
+<meta name="claude:search" content="Jogo de adivinhar personagens com o celular na testa, estilo Heads Up e charadas, em um só celular. Toque no nome de quem vai jogar, aparece uma palavra e os amigos dão dicas; o placar soma os acertos, sem rodadas nem ordem fixa. Temas de famosos, desenhos, TV, Disney, heróis e futebol. Visual azul e amarelo com letras grandes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#0567b4;--deep:#043d6e;--sun:#ffd23c;--ink:#04243f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:42px}h2{font-size:25px}p{margin:0}
+button,input{font:inherit}
+button{border:0;border-radius:14px;min-height:50px;padding:0 16px;font-weight:600;cursor:pointer;color:#fff;background:var(--deep)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:22px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:14px}.top svg{width:88px;flex:none}
+.sec{display:flex;flex-direction:column;gap:10px}
+#msg{background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:600}
+#held{background:#fff;color:var(--ink);border-radius:18px;padding:16px;font-size:19px}#held .cont{background:var(--sun);color:var(--ink);min-height:62px;font:400 24px "Lilita One",Rubik,sans-serif}
+.pl{background:var(--deep);border-radius:18px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.pl .play{background:var(--sun);color:var(--ink);min-height:68px;font:400 27px "Lilita One",Rubik,sans-serif;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pts{display:flex;align-items:center;gap:4px}
+.pts b{font:400 34px "Lilita One",sans-serif;min-width:44px;text-align:center}
+.pts button{width:46px;padding:0;font-size:26px;background:var(--blue)}
+.pts span{font-size:16px;padding-right:6px}
+#rank div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--deep);border-radius:14px;padding:10px 16px;min-height:58px;font-size:20px;font-weight:600}
+#rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rank i{font:400 28px "Lilita One",sans-serif;color:var(--sun)}
+#rank .first{background:var(--sun);color:var(--ink)}#rank .first i{color:var(--ink)}
+.edit .pl{grid-template-columns:minmax(0,1fr) auto}
+.pl input{width:100%;min-height:52px;border:0;border-radius:14px;padding:0 14px;background:#fff;color:var(--ink);font-size:18px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button[aria-pressed=true]{background:#fff;color:var(--ink)}
+</style>
+<main id="home">
+  <div class="top">
+    <svg viewBox="0 0 112 120" aria-hidden="true"><path d="M20 44h72v30a36 42 0 0 1-72 0z" fill="#ffc79a"/><path d="M18 50q-2-34 38-34t38 34z" fill="#04243f"/><circle cx="43" cy="76" r="5" fill="#04243f"/><circle cx="69" cy="76" r="5" fill="#04243f"/><path d="M42 93q14 13 28 0" fill="none" stroke="#04243f" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-4 56 42)"><rect x="4" y="24" width="104" height="38" rx="8" fill="#fff"/><rect x="10" y="29" width="92" height="28" rx="4" fill="#ffd23c"/><text x="56" y="51" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="23" fill="#04243f">QUEM?</text></g></svg>
+    <h1>Celular na testa</h1>
+  </div>
+  <a href="./" style="color:#fff">Jogar cada um no seu celular</a>
+  <p id="msg" class="hide" role="status"></p>
+  <section id="held" class="sec hide"><p id="heldTxt"></p><button id="resume" class="cont">Continuar</button><button id="drop">Deixar para lá</button></section>
+  <section class="sec"><h2>Quem vai agora?</h2><p id="tip">Toque no nome e ponha o celular na testa.</p><div id="list" class="sec"></div>
+    <div class="opts"><button id="edit">Mudar os nomes</button><button id="more" class="hide">Mais um jogador</button><button id="fix">Corrigir pontos</button><button id="see">Ver ranking</button><button id="zero">Zerar placar</button></div></section>
+  <section class="sec"><h2>Temas</h2><div id="packs" class="opts"></div></section>
+  <section class="sec"><h2>Tempo</h2><div id="secs" class="opts"><button data-n="0">Sem tempo</button><button data-n="60">1 min</button><button data-n="120">2 min</button></div></section>
+  <section class="sec" id="rk"><h2>Ranking</h2><div id="rank" class="sec"></div></section>
+</main>
+
+<style>
+#play{position:fixed;inset:0;z-index:5;background:var(--blue);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:100vw;height:100vh;height:100dvh;transform:translate(-50%,-50%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:12px 22px 16px;text-align:center}
+@media(orientation:portrait){#stage{width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
+.pbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+#who{font-size:26px}#clock{font-size:44px}
+#box{display:grid;align-content:center;gap:8px;overflow:hidden}
+#hint{font-size:21px}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ans button{min-height:62px;font-size:19px;padding:0 6px}
+#yes{background:#0a6f39}#nop{background:#a32029}
+.ans.wait{visibility:hidden}
+#play.ok{background:#0a7a3e}#play.no{background:#a32029}
+</style>
+<div id="play" class="hide"><div id="stage"><div class="pbar"><span id="who" class="big"></span><span id="clock" class="big"></span></div><div id="box"><div id="word" class="big"></div><p id="hint"></p></div><div id="ans" class="ans"><button id="yes">Acertou</button><button id="swap">Trocar palavra</button><button id="nop">Não acertou</button></div></div></div>
+
+<script>
+{
+const PACKS={famosos:['Famosos',`Silvio Santos|Apresentador que jogava aviãozinho de dinheiro
+Xuxa|Rainha dos Baixinhos
+Faustão|Apresentador dos domingos: "Ô loco, meu!"
+Gugu|Apresentador do Domingo Legal
+Hebe Camargo|Apresentadora que dava selinho
+Luciano Huck|Apresentador do Domingão
+Angélica|Apresentadora loira, cantava Vou de Táxi
+Eliana|Apresentadora que cantava Os Dedinhos
+Ana Maria Braga|Apresentadora de culinária da manhã
+Rodrigo Faro|Apresentador que imitava cantores
+Ratinho|Apresentador do teste de DNA
+Sabrina Sato|Apresentadora japa que veio do BBB
+Galvão Bueno|Narrador: "Haja coração!"
+William Bonner|Apresentou o Jornal Nacional
+Pedro Bial|Apresentou o Big Brother
+Casimiro|O dono da CazéTV
+Gisele Bündchen|Modelo brasileira mais famosa do mundo
+Ivete Sangalo|Cantora baiana de axé
+Claudia Leitte|Cantora loira de axé
+Anitta|Cantora do Show das Poderosas
+Roberto Carlos|Cantor do especial de Natal
+Zeca Pagodinho|Sambista que adora cerveja
+Gusttavo Lima|Cantor sertanejo, o Embaixador
+Marília Mendonça|Cantora, rainha da sofrência
+Luan Santana|Cantor sertanejo do Meteoro
+Michel Teló|Cantor de Ai Se Eu Te Pego
+Wesley Safadão|Cantor de forró que tinha cabelão
+Zezé Di Camargo|Cantor de É o Amor
+Xororó|Dupla do Chitãozinho, pai da Sandy
+Sandy|Cantora que fazia dupla com o irmão Junior
+Pabllo Vittar|Cantora drag queen
+Whindersson Nunes|Humorista do YouTube
+Fábio Porchat|Humorista do Porta dos Fundos
+Tatá Werneck|Humorista do Lady Night
+Larissa Manoela|Atriz que começou em Carrossel
+Virginia|Influenciadora com milhões de seguidores
+Ayrton Senna|Maior piloto do Brasil na Fórmula 1
+Michael Jackson|Rei do Pop, fazia o moonwalk
+Elvis Presley|Rei do Rock, de topete
+Madonna|Rainha do Pop
+Beyoncé|Cantora de Single Ladies
+Rihanna|Cantora de Umbrella
+Shakira|Cantora colombiana que rebola
+Lady Gaga|Cantora que usa roupas malucas
+Taylor Swift|Cantora loira que lota estádios
+Justin Bieber|Cantor de Baby
+Will Smith|Ator de Um Maluco no Pedaço
+Tom Cruise|Ator de Missão Impossível
+Leonardo DiCaprio|Ator de Titanic
+Brad Pitt|Ator galã de Hollywood
+Angelina Jolie|Atriz que fez a Malévola
+The Rock|Ator careca e muito forte
+Charlie Chaplin|Cinema mudo, bigodinho e bengala`],
+desenhos:['Desenhos',`Shrek|Ogro verde que mora no pântano
+Burro do Shrek|Fala sem parar
+Bob Esponja|Mora num abacaxi no fundo do mar
+Patrick Estrela|Amigo cor-de-rosa do Bob Esponja
+Mickey Mouse|Rato mais famoso do mundo
+Homer Simpson|Pai amarelo que ama rosquinha
+Bart Simpson|Menino amarelo e levado
+Pernalonga|Coelho que come cenoura: "O que é que há, velhinho?"
+Piu-Piu|Passarinho amarelo que o gato persegue
+Frajola|Gato que tenta comer o Piu-Piu
+Pica-Pau|Pássaro de topete vermelho e risada famosa
+Popeye|Marinheiro que come espinafre
+Tom|Gato que persegue o Jerry
+Jerry|Rato que apronta com o Tom
+Scooby-Doo|Cachorro medroso que resolve mistérios
+Garfield|Gato laranja que ama lasanha
+Snoopy|Cachorro branco que dorme em cima da casinha
+Mônica|Dentuça que bate com o coelho
+Cebolinha|Troca o R pelo L
+Cascão|Não toma banho
+Magali|Come muito e adora melancia
+Fred Flintstone|Homem das cavernas: "Yabba dabba doo!"
+Peppa Pig|Porquinha cor-de-rosa que pula na lama
+Galinha Pintadinha|Galinha azul das músicas infantis
+Pikachu|Pokémon amarelo elétrico
+Goku|Lutador do Dragon Ball
+Barbie|Boneca loira mais famosa do mundo
+Minions|Amarelinhos de macacão azul
+Smurfs|Azuizinhos que moram em cogumelos
+Harry Potter|Bruxo de óculos com cicatriz na testa
+King Kong|Gorila gigante que sobe no prédio
+E.T.|Extraterrestre que quer ligar para casa`],
+disney:['Disney, só os clássicos',`Mickey Mouse|Rato mais famoso do mundo
+Minnie|Namorada do Mickey, de laço
+Pato Donald|Pato que fala enrolado e vive bravo
+Pateta|Cachorro alto e atrapalhado
+Pluto|Cachorro amarelo do Mickey
+Tio Patinhas|Pato rico que nada em moedas
+Branca de Neve|Comeu a maçã envenenada
+Cinderela|Perdeu o sapato de cristal
+Bela Adormecida|Dormiu até ganhar um beijo
+Pequena Sereia|Sereia ruiva
+Rapunzel|Joga as tranças da torre
+Elsa do Frozen|Congela tudo e canta Livre Estou
+Olaf do Frozen|Boneco de neve
+Moana|Menina que navega pelo mar
+Aladdin|Rapaz do tapete voador
+Gênio da Lâmpada|Azul, realiza três desejos
+A Fera|Vive com a Bela
+Rei Leão|Filhote que vira rei
+Timão e Pumba|Dupla do Hakuna Matata
+Dumbo|Elefante que voa com as orelhas
+Bambi|Filhote de cervo
+Ursinho Pooh|Urso que ama mel
+Peter Pan|Menino que voa e não quer crescer
+Sininho|Fadinha do Peter Pan
+Capitão Gancho|Pirata com gancho na mão
+Pinóquio|O nariz cresce quando mente
+Tarzan|Homem criado por gorilas
+Woody|Caubói de Toy Story
+Buzz Lightyear|"Ao infinito e além!"
+Nemo|Peixinho laranja perdido
+Dory|Peixe azul que esquece tudo
+Relâmpago McQueen|Carro vermelho de corrida
+Stitch|Bichinho azul de outro planeta`],
+herois:['Heróis e games',`Batman|Herói que se veste de morcego
+Robin|Parceiro do Batman
+Coringa|Palhaço, inimigo do Batman
+Super-Homem|Voa de capa vermelha
+Mulher-Maravilha|Heroína com laço e tiara
+Mulher-Gato|De roupa preta de couro e orelhinha
+Homem-Aranha|Solta teia e escala parede
+Homem de Ferro|Bilionário com armadura
+Hulk|Fica verde quando se irrita
+Thor|Deus do trovão com martelo
+Capitão América|Herói com escudo redondo
+Wolverine|Tem garras de metal
+Flash|O mais rápido de todos
+Zorro|Faz um Z com a espada
+Darth Vader|Vilão de capacete preto de Star Wars
+Super Mario|Encanador bigodudo de boné vermelho
+Luigi|Irmão do Mario, de verde
+Sonic|Ouriço azul muito veloz
+Pac-Man|Bolinha amarela que come tudo
+Power Rangers|Grupo de heróis coloridos
+Tartarugas Ninja|Heróis que comem pizza no esgoto`],
+tv:['TV e filmes',`Chaves|Menino que mora no barril
+Seu Madruga|Deve 14 meses de aluguel
+Quico|Bochechudo de roupa de marinheiro
+Chiquinha|Filha do Seu Madruga
+Dona Florinda|Mãe do Quico, sempre de bobes
+Professor Girafales|Professor alto que leva flores
+Seu Barriga|Cobra o aluguel da vila
+Bruxa do 71|Vizinha apaixonada pelo Seu Madruga
+Chapolin Colorado|"Não contavam com minha astúcia!"
+Agostinho Carrara|Taxista enrolado de A Grande Família
+Dona Hermínia|Mãe brava de Minha Mãe é uma Peça
+Capitão Nascimento|"Pede pra sair!"
+Carminha|Vilã de Avenida Brasil
+Nazaré Tedesco|Vilã de novela que virou meme
+Didi|O mais famoso dos Trapalhões
+Mussum|Trapalhão que falava terminando em "is"
+Louro José|Papagaio da Ana Maria Braga
+Emília|Boneca de pano do Sítio
+Cuca|Jacaré loira do Sítio
+Mr. Bean|Inglês atrapalhado que quase não fala
+Jack Sparrow|Pirata do Caribe
+Wandinha|Menina séria de tranças
+Rambo|Soldado de faixa na cabeça
+Rocky Balboa|Lutador de boxe que sobe a escadaria
+James Bond|Agente 007
+Jack do Titanic|Desenhou a Rose
+Chucky|Boneco assassino
+Drácula|Vampiro de capa
+Frankenstein|Monstro com parafuso no pescoço`],
+futebol:['Futebol, só craques',`Pelé|Rei do futebol
+Neymar|Craque que veio do Santos
+Ronaldo Fenômeno|Fez o corte Cascão na Copa de 2002
+Ronaldinho Gaúcho|Craque sorridente de cabelo comprido
+Romário|Baixinho da Copa de 94
+Kaká|Craque bonitão que jogou no Milan
+Marta|Maior jogadora do Brasil
+Messi|Craque baixinho da Argentina
+Cristiano Ronaldo|Craque português que grita "Siu!"
+Maradona|Argentino do gol de mão
+Mbappé|Craque francês muito veloz
+Vini Jr.|Atacante do Brasil que veio do Flamengo
+Felipão|Técnico do penta
+David Beckham|Inglês galã, casado com uma Spice Girl
+Renato Gaúcho|Ídolo do Grêmio`],
+historia:['História e lendas',`Papai Noel|Entrega presente no Natal
+Coelhinho da Páscoa|Traz ovo de chocolate
+Fada do Dente|Troca dente por moeda
+Saci|Pula numa perna só
+Lobisomem|Vira lobo na lua cheia
+Sereia|Metade mulher, metade peixe
+Mula sem Cabeça|Solta fogo pelo pescoço
+Chapeuzinho Vermelho|Levou doces para a vovó
+Lobo Mau|Soprou a casa dos porquinhos
+Três Porquinhos|Cada um fez uma casa
+Robin Hood|Tira dos ricos para dar aos pobres
+Cleópatra|Rainha do Egito
+Napoleão|Imperador francês com a mão no casaco
+Mona Lisa|Mulher do quadro com sorriso misterioso
+Leonardo da Vinci|Pintou a Mona Lisa
+Einstein|Cientista descabelado de língua para fora
+Santos Dumont|Inventor brasileiro do avião
+Pedro Álvares Cabral|Chegou ao Brasil de caravela
+Dom Pedro I|Gritou "Independência ou morte!"
+Princesa Isabel|Assinou a Lei Áurea
+Tiradentes|Tem feriado em abril
+Lampião|Rei do Cangaço
+Maria Bonita|Mulher do Lampião`],
+parques:['Na fila do parque',`Castelo da Cinderela|O castelo do parque
+Montanha-russa|Sobe devagar e desce gritando
+Carrossel|Cavalinhos que giram
+Roda-gigante|Mostra o parque do alto
+Trem-fantasma|Passeio para levar susto
+Fogos de artifício|Show da noite no castelo
+Orelhinha do Mickey|Tiara que todo mundo compra
+Sorvete do Mickey|Picolé em formato de orelha
+Pipoca|Vem no balde
+Algodão-doce|Nuvem cor-de-rosa que derrete
+Churros|Doce comprido com canela
+Fila de duas horas|O que vocês estão fazendo agora
+Fura-fila|Todo mundo olha feio
+Capa de chuva|Todo mundo põe quando fecha o tempo
+Protetor solar|Quem esquece fica vermelho
+Pau de selfie|Estica para tirar foto
+Carrinho de bebê|Leva criança cansada
+Foto com o Mickey|Fila só para um abraço
+Perder o celular|Desespero no brinquedo
+Bateria acabando|Drama do fim da tarde
+Dor no pé|Andou o dia inteiro
+Mala com excesso|Drama no aeroporto`],
+objetos:['Objetos',`Guarda-chuva|Usa quando chove
+Escova de dentes|Usa depois de comer
+Geladeira|Guarda comida gelada
+Fogão|Tem bocas e faz comida
+Liquidificador|Faz vitamina e barulho
+Micro-ondas|Esquenta rápido e apita
+Panela de pressão|Chia no fogão
+Garrafa térmica|Mantém o café quente
+Cuia de chimarrão|Gaúcho não larga
+Garfo|Tem dentes e vai à mesa
+Faca|Corta a carne
+Colher|Toma sopa com ela
+Copo|Bebe água nele
+Celular|Está na sua mão agora
+Televisão|Assiste novela e jogo
+Controle remoto|Sempre some no sofá
+Ventilador|Gira e refresca
+Chuveiro|Toma banho com ele
+Papel higiênico|Falta na pior hora
+Toalha|Seca depois do banho
+Espelho|Mostra o seu rosto
+Pente|Arruma o cabelo
+Secador de cabelo|Sopra ar quente
+Batom|Pinta a boca
+Óculos|Ajuda a enxergar
+Relógio|Mostra as horas
+Mochila|Leva nas costas
+Mala de viagem|Vai no avião e tem rodinha
+Carteira|Guarda dinheiro e cartão
+Chave|Abre a porta
+Tênis|Usa no pé para correr
+Chinelo|Usa na praia e em casa
+Boné|Usa na cabeça
+Meia|Uma sempre some
+Cama|Dorme nela
+Travesseiro|Apoia a cabeça para dormir
+Cobertor|Esquenta no frio
+Sofá|Senta para ver TV
+Cadeira|Tem quatro pernas e não anda
+Escada|Sobe para trocar a lâmpada
+Lâmpada|Ilumina a sala
+Vela|Vai no bolo e quando falta luz
+Vassoura|Varre o chão e bruxa voa nela
+Balde|Carrega água
+Martelo|Bate prego
+Tesoura|Corta papel
+Caneta|Escreve com ela
+Caderno|Escreve nele na escola
+Livro|Tem páginas e história
+Bola de futebol|Todo mundo chuta
+Bicicleta|Tem duas rodas e pedal
+Carro|Tem quatro rodas e volante
+Avião|Voa e leva gente
+Violão|Tem seis cordas
+Microfone|Canta no karaokê
+Câmera|Tira foto
+Balão|Enche e estoura na festa
+Pipa|Voa com linha e vento
+Baralho|Tem cartas e curinga
+Dado|Tem seis lados e números
+Urso de pelúcia|Criança dorme abraçada
+Churrasqueira|Domingo com carvão
+Mangueira|Molha o jardim
+Vaso sanitário|O trono da casa`]
+};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('testa.'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('testa.'+k,JSON.stringify(v))}catch(e){}};
+/* aproveita nomes e temas salvos nas versões anteriores */
+let P=get('placar',null)||get('names',['','','','']).map((n,i)=>({n:n.trim()||'Jogador '+(i+1),s:0}));
+let packs=(get('packs3',null)||get('cfg2',{}).packs||['famosos','desenhos','tv']).filter(k=>PACKS[k]),secs=get('secs3',0),used=get('used',[]);
+if(!packs.length)packs=['famosos'];
+let edit=false,fix=false,who=0,cur=null,busy=true,phase=0,timer=0,end=0,last=-1,st='',held=get('vez',null),ac=null,lock=null;
+const save=()=>{put('placar',P);put('packs3',packs);put('secs3',secs);put('used',used)};
+
+function home(){
+  if(held&&!P[held.who])held=null;
+  $('held').classList.toggle('hide',!held);if(held){$('msg').classList.add('hide');$('heldTxt').textContent=held.n?`Era a vez de ${P[held.who].n}. A palavra está guardada, sem aparecer aqui.`:`Era a vez de ${P[held.who].n}.`}
+  $('home').classList.toggle('edit',edit);
+  $('list').innerHTML=P.map((p,i)=>edit?`<div class="pl"><input id="n${i}" maxlength="12" autocomplete="off" aria-label="Nome do jogador ${i+1}" value="${esc(p.n)}"><button data-del="${i}">Tirar</button></div>`
+   :`<div class="pl"><button class="play" data-go="${i}">${esc(p.n)}</button><div class="pts">${fix?`<button data-d="-1" data-i="${i}" aria-label="Tirar 1 ponto de ${esc(p.n)}">−</button><b>${p.s}</b><button data-d="1" data-i="${i}" aria-label="Dar 1 ponto para ${esc(p.n)}">+</button>`:`<b>${p.s}</b><span>${p.s===1?'ponto':'pontos'}</span>`}</div></div>`).join('');
+  $('edit').textContent=edit?'Pronto':'Mudar os nomes';$('more').classList.toggle('hide',!edit||P.length>=10);for(const x of['zero','fix','see'])$(x).classList.toggle('hide',edit);$('fix').textContent=fix?'Pronto':'Corrigir pontos';
+  const o=P.slice().sort((a,b)=>b.s-a.s);
+  $('rank').innerHTML=o[0].s?o.map(p=>{const n=1+P.filter(x=>x.s>p.s).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${p.s} ${p.s===1?'ponto':'pontos'}</b></div>`}).join(''):'<p>Aparece aqui depois do primeiro acerto.</p>';
+  $('tip').classList.toggle('hide',edit);
+  $('packs').innerHTML=Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${packs.includes(k)}">${PACKS[k][0]}</button>`).join('');
+  $('secs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===secs));
+}
+$('list').onclick=e=>{const d=e.target.dataset;
+  if(d.go)start(+d.go);
+  else if(d.d){const p=P[+d.i];p.s=Math.max(0,p.s+ +d.d);save();home()}
+  else if(d.del&&P.length>1){P.splice(+d.del,1);save();home()}};
+$('list').oninput=e=>{P[+e.target.id.slice(1)].n=e.target.value;save()};
+$('edit').onclick=()=>{edit=!edit;fix=false;P.forEach((p,i)=>p.n=p.n.trim()||'Jogador '+(i+1));save();home()};
+$('fix').onclick=()=>{fix=!fix;home()};
+$('see').onclick=()=>$('rk').scrollIntoView({behavior:'smooth'});
+$('more').onclick=()=>{P.push({n:'',s:0});save();home();$('n'+(P.length-1)).focus()};
+$('zero').onclick=()=>{const b=$('zero');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para zerar';setTimeout(()=>{delete b.dataset.ok;b.textContent='Zerar placar'},2500);return}P.forEach(p=>p.s=0);$('msg').classList.add('hide');save();home()};
+$('packs').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const n=packs.includes(k)?packs.filter(x=>x!==k):[...packs,k];if(!n.length)return;packs=n;save();home()};
+$('secs').onclick=e=>{if(!e.target.dataset.n)return;secs=+e.target.dataset.n;save();home()};
+
+function beep(...f){if(!ac)return;try{f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+function pick(){
+  const all=[...new Map(packs.flatMap(k=>PACKS[k][1].split('\n')).map(l=>{const[n,d]=l.split('|');return[n,{n,d}]})).values()];
+  let p=all.filter(c=>!used.includes(c.n));if(!p.length){used=[];p=all}
+  const c=p[Math.floor(Math.random()*p.length)];used.push(c.n);put('used',used);return c;
+}
+function word(t,h){
+  const w=$('word'),b=$('box');w.textContent=t;$('hint').textContent=h||'';
+  let s=Math.min(170,b.clientHeight*.8);do{w.style.fontSize=s+'px';s-=4}while(s>24&&(w.scrollWidth>b.clientWidth||w.offsetHeight+$('hint').offsetHeight+8>b.clientHeight));
+}
+/* uma vez = uma palavra; só os botões mexem no jogo, encostar na tela não faz nada */
+function start(i,back){
+  held=null;put('vez',{who:i,...(back||{})});
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  try{navigator.wakeLock.request('screen').then(l=>lock=l,()=>{})}catch(e){}
+  who=i;busy=true;st='conta';cur=null;$('who').textContent=P[i].n;$('clock').textContent='';$('play').className='';$('ans').classList.add('wait');scrollTo(0,0);
+  const id=++phase;let n=4;
+  const step=()=>{if(id!==phase)return;if(n){word(String(n),'Ponha na testa, com a tela para os outros');beep(440);n--;setTimeout(step,900)}else{beep(880,1100);$('ans').classList.remove('wait');show(back)}};step();
+}
+function show(back){
+  st='jogo';cur=back&&back.n?{n:back.n,d:back.d}:pick();const left=back&&back.n&&back.left?back.left:secs*1000;put('vez',{who,n:cur.n,d:cur.d,left});word(cur.n,cur.d);busy=false;clearInterval(timer);last=-1;
+  if(secs){end=Date.now()+left;timer=setInterval(tick,100);tick()}
+}
+function tick(){
+  const s=Math.max(0,Math.ceil((end-Date.now())/1000));if(s===last)return;last=s;$('clock').textContent=s;
+  if(s&&s<=5)beep(620);if(!s)finish(false,'Acabou o tempo!');
+}
+function finish(y,t){
+  if(busy)return;busy=true;st='';put('vez',null);clearInterval(timer);if(y)P[who].s++;save();
+  $('play').className=y?'ok':'no';$('ans').classList.add('wait');word(t,'Era '+cur.n);y?beep(700,1050):beep(400,300);
+  try{navigator.vibrate&&navigator.vibrate(y?80:300)}catch(e){}
+  setTimeout(()=>{$('msg').textContent=y?`${P[who].n} acertou ${cur.n} e ganhou 1 ponto.`:`${P[who].n} não acertou. Era ${cur.n}.`;$('msg').classList.remove('hide');$('play').className='hide';try{lock&&lock.release()}catch(e){}home()},1600);
+}
+/* saiu para outro app: guarda a palavra e o tempo que faltava, e esconde a palavra */
+function pause(){
+  if(!st)return;held={who,...(st==='jogo'?{n:cur.n,d:cur.d,left:secs?Math.max(5000,end-Date.now()):0}:get('vez',{}))};
+  st='';busy=true;phase++;clearInterval(timer);put('vez',held);$('play').className='hide';home();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pause()});addEventListener('pagehide',pause);
+$('resume').onclick=()=>{const h=held;start(h.who,h)};
+$('drop').onclick=()=>{held=null;put('vez',null);home()};
+$('yes').onclick=()=>finish(true,'Acertou!');
+$('nop').onclick=()=>finish(false,'Não foi!');
+$('swap').onclick=()=>{if(busy)return;beep(520);show()};
+home();
+}
+</script>
+</body>
+</html>
