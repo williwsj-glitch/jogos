@@ -91,7 +91,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
   <section id="list" class="sec" aria-label="Palavras dos outros"></section>
   <div class="opts"><button id="fix">Corrigir pontos</button><button id="zero">Zerar placar</button></div>
   <section class="sec"><h2>Temas</h2><p id="pk"></p><div id="packs" class="opts"></div></section>
-  <section class="sec"><h2>Ranking</h2><div id="rank" class="sec"></div></section>
+  <section class="sec"><h2 id="rt">Ranking</h2><div id="rank" class="sec"></div></section>
   <button id="leave">Sair da sala</button>
 </main>
 
@@ -433,6 +433,8 @@ const uid=()=>Math.random().toString(36).slice(2,10),clone=o=>JSON.parse(JSON.st
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('qs.'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('qs.'+k,JSON.stringify(v))}catch(e){}};
 const me={id:get('id',null)||uid(),n:get('name','')};put('id',me.id);
 let code=null,S=null,cs=[],peers={},wait={},pingT=0,joinT=0,fix=false,hid=0,lock=null,lastMsg='';
+/* cada jogo tem o seu placar */
+const sc=p=>(S.g==='imp'?p.si:p.s)||0;
 const pt=n=>n+(n===1?' ponto':' pontos'),mine=()=>S&&S.pl.find(p=>p.id===me.id);
 
 /* ---------- regras: toda jogada é uma ação aplicada sobre o estado mais novo ---------- */
@@ -452,12 +454,12 @@ const deal=(s,p,w)=>{p.w=w;p.k=uid();p.r='';s.used=[...s.used,w.n].slice(-250)};
 /* impostor: só é pego se for o mais votado sozinho */
 function apura(s){
   const m=s.im,c={};Object.values(m.vt).forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===mx);
-  m.ph='fim';m.ok=top.length===1&&top[0]===m.who;s.pl.forEach(p=>{if(m.ok?m.ord.includes(p.id)&&p.id!==m.who:p.id===m.who)p.s+=m.ok?1:2});
+  m.ph='fim';m.ok=top.length===1&&top[0]===m.who;s.pl.forEach(p=>{if(m.ok?m.ord.includes(p.id)&&p.id!==m.who:p.id===m.who)p.si=(p.si||0)+(m.ok?1:2)});
 }
 function apply(s,a){
   const p=s.pl.find(p=>p.id===a.who);
   if(a.op==='join'){if(p){if(p.n===a.n)return false;p.n=a.n;return true}if(s.pl.length>=MAX)return false;const q={id:a.who,n:a.n,s:0};s.pl.push(q);if(a.w&&s.pl.some(x=>x.w))deal(s,q,a.w);return true}
-  if(a.op==='zero'){s.pl.forEach(p=>p.s=0);s.last=null;return true}
+  if(a.op==='zero'){s.pl.forEach(p=>{if(a.g==='imp')p.si=0;else p.s=0});s.last=null;return true}
   if(a.op==='packs'){s.packs=a.packs;return true}
   if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>{if(a.ws[p.id])deal(s,p,a.ws[p.id]);else{p.w=null;p.r='';p.k=uid()}});s.last={k:a.id,t:'all'};return true}
   if(a.op==='dc'){if(s.dc===a.v)return false;s.dc=a.v;return true}
@@ -473,7 +475,7 @@ function apply(s,a){
   if(!p)return false;
   if(a.op==='swap'){if(p.k!==a.k||p.r)return false;deal(s,p,a.w);return true}
   if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k||p.r||!p.w)return false;p.r=a.op;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};return true}
-  if(a.op==='pts'){p.s=Math.max(0,p.s+a.d);return true}
+  if(a.op==='pts'){const c=a.g==='imp'?'si':'s';p[c]=Math.max(0,(p[c]||0)+a.d);return true}
   if(a.op==='del'){const m=s.im;if(m&&m.ph!=='fim'&&m.ord.includes(p.id)){if(m.who===p.id||m.ord.length<4)s.im=null;else{m.ord=m.ord.filter(x=>x!==p.id);delete m.vt[p.id];for(const v in m.vt)if(m.vt[v]===p.id)delete m.vt[v];if(m.ph==='voto'&&m.ord.every(x=>m.vt[x]))apura(s)}}s.pl=s.pl.filter(x=>x!==p);return true}
   return false;
 }
@@ -544,7 +546,7 @@ $('name').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};$('codeIn').onkey
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('copy').textContent='Link copiado'}catch(e){$('copy').textContent=link()}setTimeout(()=>$('copy').textContent='Copiar link',2500)};
 /* botões que pedem dois toques */
 const twice=(b,t,f)=>b.onclick=()=>{const o=b.dataset.o||(b.dataset.o=b.textContent);if(b.dataset.ok){delete b.dataset.ok;b.textContent=o;return f()}b.dataset.ok=1;b.textContent=t;setTimeout(()=>{delete b.dataset.ok;b.textContent=o},2500)};
-twice($('zero'),'Toque de novo para zerar',()=>act({op:'zero'}));
+twice($('zero'),'Toque de novo para zerar',()=>act({op:'zero',g:S.g}));
 /* sorteia para todos; se ainda falta alguém descobrir, pede um segundo toque */
 const same=p=>p.id!==me.id&&p.n.trim().toLowerCase()===me.n.trim().toLowerCase();
 const open2=()=>S.pl.filter(p=>p.w&&!p.r&&on(p.id)&&!same(p));let sure=0;
@@ -555,8 +557,8 @@ $('draw').onclick=()=>{
 twice($('leave'),'Toque de novo para sair',()=>{act({op:'del',who:me.id});out()});
 $('fix').onclick=()=>{fix=!fix;draw()};
 $('packs').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const n=S.packs.includes(k)?S.packs.filter(x=>x!==k):[...S.packs,k];if(n.length)act({op:'packs',packs:n})};
-$('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d});else if(d.del)act({op:'del',who:d.del})};
-let give=0;$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:me.id,d:+d.d});else if('give'in d){if(Date.now()-give<3000){give=0;act({op:'pass',who:me.id,k:mine().k})}else{give=Date.now();draw();setTimeout(draw,3050)}}};
+$('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d,g:S.g});else if(d.del)act({op:'del',who:d.del})};
+let give=0;$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:me.id,d:+d.d,g:S.g});else if('give'in d){if(Date.now()-give<3000){give=0;act({op:'pass',who:me.id,k:mine().k})}else{give=Date.now();draw();setTimeout(draw,3050)}}};
 
 /* ---------- impostor ---------- */
 let olho='',vib='';
@@ -603,15 +605,16 @@ function draw(){
   const fx=id=>`<button data-d="-1" data-who="${esc(id)}" aria-label="Tirar 1 ponto">−</button><button data-d="1" data-who="${esc(id)}" aria-label="Dar 1 ponto">+</button>`;
   const op=open2();$('draw').textContent=Date.now()-sure<3000?'Toque de novo para sortear':S.pl.some(p=>p.w)?'Sortear de novo':'Sortear';
   $('left').textContent=!S.pl.some(p=>p.w)?'Sai uma palavra para cada um. Você só não vê a sua.':op.length?'Falta descobrir: '+op.map(p=>p.id===me.id?'você':p.n).join(', '):'Todos descobriram. Podem sortear de novo.';
-  set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(m.s)}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
-  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
+  set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(sc(m))}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
+  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(sc(p))}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
   const ig=S.g==='imp';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.g==='imp')===ig));
   $('gi').classList.toggle('hide',!ig);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',!!(ig&&S.im&&S.im.ph!=='fim'));set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';impostor()}
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
   const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir da próxima rodada.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
-  const o=S.pl.slice().sort((a,b)=>b.s-a.s);
-  set('rank',o[0].s?o.map(p=>{const n=1+S.pl.filter(x=>x.s>p.s).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(p.s)}</b></div>`}).join(''):'<p>Aparece depois do primeiro acerto.</p>');
+  $('rt').textContent=S.g==='imp'?'Ranking do Impostor':'Ranking do Quem sou eu?';
+  const o=S.pl.slice().sort((a,b)=>sc(b)-sc(a));
+  set('rank',sc(o[0])?o.map(p=>{const n=1+S.pl.filter(x=>sc(x)>sc(p)).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(sc(p))}</b></div>`}).join(''):`<p>${S.g==='imp'?'Aparece depois da primeira votação.':'Aparece depois do primeiro acerto.'}</p>`);
 }
 /* voltou de outro app: religa a conexão e pega o que aconteceu enquanto isso */
 async function wake(){try{if(code&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
