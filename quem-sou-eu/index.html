@@ -225,33 +225,70 @@ Sonic|Ouriço azul muito veloz
 Pac-Man|Bolinha amarela que come tudo
 Power Rangers|Grupo de heróis coloridos
 Tartarugas Ninja|Heróis que comem pizza no esgoto`],
-tv:['TV e filmes',`Chaves|Menino que mora no barril
+tv:['TV, séries e filmes',`Chaves|Menino que mora no barril
 Seu Madruga|Deve 14 meses de aluguel
-Quico|Bochechudo de roupa de marinheiro
-Chiquinha|Filha do Seu Madruga
-Dona Florinda|Mãe do Quico, sempre de bobes
-Professor Girafales|Professor alto que leva flores
-Seu Barriga|Cobra o aluguel da vila
-Bruxa do 71|Vizinha apaixonada pelo Seu Madruga
 Chapolin Colorado|"Não contavam com minha astúcia!"
+Chris|Todo mundo odeia ele
+Julius|Pai do Chris, tem dois empregos
+Rochelle|Mãe brava do Chris
+Carlton|Primo engomadinho de Um Maluco no Pedaço
+Michael Kyle|Pai careca de Eu, a Patroa e as Crianças
+Sheldon|Gênio chato de The Big Bang Theory
+Joey de Friends|Come muito e não divide comida
+Rachel de Friends|Loira que foi garçonete no café
+Dr. House|Médico genial de bengala
+Walter White|Professor de química de Breaking Bad
+Jon Snow|"Não sabe de nada", Game of Thrones
+Onze de Stranger Things|Menina com poderes e nariz sangrando
+Wandinha|Menina séria de tranças
+Professor de La Casa de Papel|Planeja o assalto de óculos
+Boneca de Round 6|Batatinha frita 1, 2, 3
+Mr. Bean|Inglês atrapalhado que quase não fala
+Sherlock Holmes|Detetive de Londres
+ALF|Extraterrestre peludo que quer comer gato
 Agostinho Carrara|Taxista enrolado de A Grande Família
-Dona Hermínia|Mãe brava de Minha Mãe é uma Peça
-Capitão Nascimento|"Pede pra sair!"
-Carminha|Vilã de Avenida Brasil
-Nazaré Tedesco|Vilã de novela que virou meme
+Lineu|Pai certinho de A Grande Família
+Caco Antibes|Tem horror a pobre em Sai de Baixo
+Professor Raimundo|"E o salário, ó!"
 Didi|O mais famoso dos Trapalhões
 Mussum|Trapalhão que falava terminando em "is"
 Louro José|Papagaio da Ana Maria Braga
 Emília|Boneca de pano do Sítio
 Cuca|Jacaré loira do Sítio
-Mr. Bean|Inglês atrapalhado que quase não fala
+Nino|Menino de 300 anos do Castelo Rá-Tim-Bum
+Maria Joaquina|Menina rica e metida de Carrossel
+Carminha|Vilã de Avenida Brasil
+Nazaré Tedesco|Vilã de novela que virou meme
+Odete Roitman|Vilã de Vale Tudo
+Juma Marruá|Vira onça em Pantanal
+Maria do Bairro|Novela mexicana da Thalía
+Dona Hermínia|Mãe brava de Minha Mãe é uma Peça
+Capitão Nascimento|"Pede pra sair!"
+Zé Pequeno|Bandido de Cidade de Deus
+João Grilo|Esperto de O Auto da Compadecida
+Jack do Titanic|Desenhou a Rose
 Jack Sparrow|Pirata do Caribe
-Wandinha|Menina séria de tranças
+Indiana Jones|Aventureiro de chapéu e chicote
+Exterminador do Futuro|Robô de óculos escuros
 Rambo|Soldado de faixa na cabeça
 Rocky Balboa|Lutador de boxe que sobe a escadaria
 James Bond|Agente 007
-Jack do Titanic|Desenhou a Rose
+Forrest Gump|Senta no banco e corre muito
+Sr. Miyagi|Mestre do Karatê Kid
+Kevin de Esqueceram de Mim|Menino sozinho em casa no Natal
+O Máskara|Cara verde de terno amarelo
+Grinch|Verde e rouba o Natal
+Willy Wonka|Dono da fábrica de chocolate
+Edward de Crepúsculo|Vampiro que brilha no sol
+Toretto|Careca de Velozes e Furiosos
+Gandalf|Mago de barba do Senhor dos Anéis
+Neo|De casaco preto em Matrix
+Edward Mãos de Tesoura|Corta cabelo e arbusto
 Chucky|Boneco assassino
+Annabelle|Boneca do terror
+Freddy Krueger|Ataca nos sonhos, de garras e chapéu
+Jason|Assassino da máscara de hóquei
+Pennywise|Palhaço do bueiro, com balão vermelho
 Drácula|Vampiro de capa
 Frankenstein|Monstro com parafuso no pescoço`],
 futebol:['Futebol, só craques',`Pelé|Rei do futebol
@@ -388,12 +425,18 @@ let code=null,S=null,cs=[],peers={},wait={},pingT=0,joinT=0,fix=false,hid=0,lock
 const pt=n=>n+(n===1?' ponto':' pontos'),mine=()=>S&&S.pl.find(p=>p.id===me.id);
 
 /* ---------- regras: toda jogada é uma ação aplicada sobre o estado mais novo ---------- */
-function word(s,not=[]){
-  const all=[...new Map(s.packs.filter(k=>PACKS[k]).flatMap(k=>PACKS[k][1].split('\n')).map(l=>{const[n,d]=l.split('|');return[n,{n,d}]})).values()];
-  const now=[...s.pl.filter(p=>p.w).map(p=>p.w.n),...not];
-  let p=all.filter(c=>!s.used.includes(c.n)&&!now.includes(c.n));if(!p.length)p=all.filter(c=>!now.includes(c.n));if(!p.length)p=all;
-  return p[Math.floor(Math.random()*p.length)];
+/* turmas: não saem duas da mesma turma em seguida */
+const TURMAS=['Chaves,Seu Madruga,Chapolin Colorado','Chris,Julius,Rochelle','Joey de Friends,Rachel de Friends','Agostinho Carrara,Lineu','Didi,Mussum','Emília,Cuca','Mônica,Cebolinha,Cascão,Magali','Homer Simpson,Bart Simpson','Shrek,Burro do Shrek','Bob Esponja,Patrick Estrela','Tom,Jerry','Piu-Piu,Frajola,Pernalonga','Mickey Mouse,Minnie,Pato Donald,Pateta,Pluto,Tio Patinhas','Elsa do Frozen,Olaf do Frozen','Aladdin,Gênio da Lâmpada','Rei Leão,Timão e Pumba','Peter Pan,Sininho,Capitão Gancho','Woody,Buzz Lightyear','Nemo,Dory','Batman,Robin,Coringa,Mulher-Gato','Super Mario,Luigi','Chucky,Annabelle,Freddy Krueger,Jason,Pennywise','Lampião,Maria Bonita','Mona Lisa,Leonardo da Vinci','Lobo Mau,Chapeuzinho Vermelho,Três Porquinhos'].map(x=>x.split(','));
+const turma=n=>TURMAS.findIndex(t=>t.includes(n));
+/* sorteia primeiro o tema e depois a palavra, para nenhum tema dominar */
+function varia(packs,used,now){
+  const L=k=>PACKS[k][1].split('\n').map(l=>{const[n,d]=l.split('|');return{n,d}}),rec=new Set([...used.slice(-24),...now].map(turma).filter(i=>i>=0));
+  const has=k=>L(k).some(c=>now.includes(c.n)),ks=packs.filter(k=>PACKS[k]).map(k=>[has(k)?1:0,Math.random(),k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  for(const f of[c=>!now.includes(c.n)&&!used.includes(c.n)&&!rec.has(turma(c.n)),c=>!now.includes(c.n)&&!used.includes(c.n),c=>!now.includes(c.n)&&!used.slice(-30).includes(c.n),c=>!now.includes(c.n)])
+    for(const k of ks){const p=L(k).filter(f);if(p.length)return p[Math.floor(Math.random()*p.length)]}
+  return L(ks[0])[0];
 }
+const word=(s,not=[])=>varia(s.packs,s.used,[...s.pl.filter(p=>p.w).map(p=>p.w.n),...not]);
 const deal=(s,p,w)=>{p.w=w;p.k=uid();p.r='';s.used=[...s.used,w.n].slice(-250)};
 function apply(s,a){
   const p=s.pl.find(p=>p.id===a.who);
