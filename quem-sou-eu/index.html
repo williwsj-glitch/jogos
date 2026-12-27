@@ -28,10 +28,10 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .hide{display:none!important}
 .row{display:flex;gap:10px}.row>:first-child{flex:1}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button[aria-pressed=true]{background:#fff;color:var(--ink)}
-#packs button{background:transparent;border:2px solid rgba(255,255,255,.55);gap:10px;display:inline-flex;align-items:center}
-#packs button::before{content:"";width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
-#packs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-#packs button[aria-pressed=true]::before{content:"\2713";background:var(--ink);border-color:var(--ink);color:var(--sun)}
+#packs button,#part button{background:transparent;border:2px solid rgba(255,255,255,.55);gap:10px;display:inline-flex;align-items:center}
+#packs button::before,#part button::before{content:"";width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
+#packs button[aria-pressed=true],#part button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+#packs button[aria-pressed=true]::before,#part button[aria-pressed=true]::before{content:"\2713";background:var(--ink);border-color:var(--ink);color:var(--sun)}
 .err{font-weight:600;color:var(--sun)}.err:empty{display:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #code{font-size:30px;letter-spacing:3px}
@@ -85,6 +85,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
   <p id="msg" class="hide" role="status"></p>
   <section id="gi" class="sec hide"></section>
   <div class="sec" id="dbox"><button id="draw" class="sun go">Sortear</button><p id="left"></p></div>
+  <section class="sec" id="pbox"><h2>Quem joga esta rodada</h2><p>Toque no nome para tirar ou pôr.</p><div id="part" class="opts"></div></section>
   <section id="me" class="box"></section>
   <section id="list" class="sec" aria-label="Palavras dos outros"></section>
   <div class="opts"><button id="fix">Corrigir pontos</button><button id="zero">Zerar placar</button></div>
@@ -457,9 +458,11 @@ function apply(s,a){
   if(a.op==='join'){if(p){if(p.n===a.n)return false;p.n=a.n;return true}if(s.pl.length>=MAX)return false;const q={id:a.who,n:a.n,s:0};s.pl.push(q);if(a.w&&s.pl.some(x=>x.w))deal(s,q,a.w);return true}
   if(a.op==='zero'){s.pl.forEach(p=>p.s=0);s.last=null;return true}
   if(a.op==='packs'){s.packs=a.packs;return true}
-  if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>a.ws[p.id]&&deal(s,p,a.ws[p.id]));s.last={k:a.id,t:'all'};return true}
+  if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>{if(a.ws[p.id])deal(s,p,a.ws[p.id]);else{p.w=null;p.r='';p.k=uid()}});s.last={k:a.id,t:'all'};return true}
+  if(a.op==='dc'){if(s.dc===a.v)return false;s.dc=a.v;return true}
+  if(a.op==='fora'){if(!p||!!p.x===a.x)return false;p.x=a.x;return true}
   if(a.op==='game'){if(s.g===a.g)return false;s.g=a.g;s.last=null;return true}
-  if(a.op==='im'){if(s.im&&s.im.ph!=='fim')return false;if((s.ir||0)!==a.ir)return false;s.ir=a.ir+1;s.im={k:a.id,w:a.w,tm:a.tm,who:a.im,ord:a.ord,nm:a.nm,ph:'dica',vt:{}};s.used=[...s.used,a.w.n].slice(-250);return true}
+  if(a.op==='im'){if(s.im&&s.im.ph!=='fim')return false;if((s.ir||0)!==a.ir)return false;s.ir=a.ir+1;s.im={k:a.id,dc:s.dc||'tema',w:a.w,tm:a.tm,who:a.im,ord:a.ord,nm:a.nm,ph:'dica',vt:{}};s.used=[...s.used,a.w.n].slice(-250);return true}
   if(a.op==='voto'||a.op==='abre'||a.op==='fecha'||a.op==='anula'){const m=s.im;if(!m||m.k!==a.k||m.ph==='fim')return false;
     if(a.op==='anula'){s.im=null;return true}
     if(a.op==='abre'){if(m.ph!=='dica')return false;m.ph='voto';return true}
@@ -546,7 +549,7 @@ const same=p=>p.id!==me.id&&p.n.trim().toLowerCase()===me.n.trim().toLowerCase()
 const open2=()=>S.pl.filter(p=>p.w&&!p.r&&on(p.id)&&!same(p));let sure=0;
 $('draw').onclick=()=>{
   if(open2().length&&Date.now()-sure>3000){sure=Date.now();draw();setTimeout(draw,3050);return}
-  sure=0;const ws={},no=[];S.pl.forEach(p=>{ws[p.id]=word(S,no);no.push(ws[p.id].n)});act({op:'all',ws,rd:S.rd||0});scrollTo({top:0,behavior:'smooth'});
+  sure=0;const ws={},no=[];S.pl.filter(p=>!p.x).forEach(p=>{ws[p.id]=word(S,no);no.push(ws[p.id].n)});if(!no.length)return;act({op:'all',ws,rd:S.rd||0});scrollTo({top:0,behavior:'smooth'});
 };
 twice($('leave'),'Toque de novo para sair',()=>{act({op:'del',who:me.id});out()});
 $('fix').onclick=()=>{fix=!fix;draw()};
@@ -559,10 +562,11 @@ let olho='',vib='';
 $('tabs').onclick=e=>{const g=e.target.dataset.g;if(g)act({op:'game',g})};
 $('gi').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=S.im;
-  if('novo'in d){const o=S.pl.filter(p=>on(p.id));if(o.length<3)return;
+  if('novo'in d){const o=S.pl.filter(p=>on(p.id)&&!p.x);if(o.length<3)return;
     const w=word(S),tm=S.packs.find(k=>PACKS[k]&&PACKS[k][1].split('\n').some(l=>l.split('|')[0]===w.n)),ord=o.map(p=>p.id);
     for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
     act({op:'im',ir:S.ir||0,w,tm:tm?PACKS[tm][0]:'',im:ord[Math.floor(Math.random()*ord.length)],ord,nm:Object.fromEntries(o.map(p=>[p.id,p.n]))})}
+  else if(d.dc)act({op:'dc',v:d.dc});
   else if('ver'in d){olho=olho===m.k?'':m.k;draw()}
   else if('abre'in d){olho='';act({op:'abre',k:m.k})}
   else if(d.to)act({op:'voto',who:me.id,to:d.to,k:m.k});
@@ -570,19 +574,20 @@ $('gi').onclick=e=>{
   else if('anula'in d){if(Date.now()-anu<3000){anu=0;act({op:'anula',k:m.k})}else{anu=Date.now();draw();setTimeout(draw,3050)}}
 };
 let anu=0;
+$('part').onclick=e=>{const b=e.target.closest('[data-pt]');if(b)act({op:'fora',who:b.dataset.pt,x:b.getAttribute('aria-pressed')==='true'})};
 function impostor(){
-  const m=S.im,n=S.pl.filter(p=>on(p.id)).length,nm=id=>esc(m.nm[id]||'?'),dentro=m&&m.ord.includes(me.id),
-    novo=`<button class="sun go" data-novo ${n<3?'disabled':''}>${m?'Nova rodada':'Começar rodada'}</button>${n<3?'<p class="err">Precisa de pelo menos 3 pessoas na sala.</p>':''}`,
+  const m=S.im,n=S.pl.filter(p=>on(p.id)&&!p.x).length,dc=S.dc||'tema',nm=id=>esc(m.nm[id]||'?'),dentro=m&&m.ord.includes(me.id),
+    novo=`<button class="sun go" data-novo ${n<3?'disabled':''}>${m?'Nova rodada':'Começar rodada'}</button>${n<3?'<p class="err">Precisa de pelo menos 3 pessoas marcadas e com o jogo aberto.</p>':''}<h2 style="margin-top:8px">O que o impostor vê</h2><div class="opts">${[['nada','Só “impostor”'],['tema','O tema'],['dica','Uma dica']].map(([k,x])=>`<button data-dc="${k}" aria-pressed="${dc===k}">${x}</button>`).join('')}</div><p>${dc==='nada'?'Aparece só que ele é o impostor, e ele que se vire.':dc==='tema'?'Aparece o tema da palavra, como Objetos ou Desenhos.':'Aparece uma dica da palavra. Fica mais fácil para ele.'}</p>`,
     anula=`<button data-anula>${Date.now()-anu<3000?'Toque de novo para cancelar':'Cancelar rodada'}</button>`;
-  if(!m)return set('gi',novo+'<p>Todos recebem a mesma palavra, menos o impostor. Cada um dá uma dica curta, e depois vocês votam em quem está fingindo.</p>');
+  if(!m)return set('gi',novo+'<p>Todos recebem a mesma palavra, menos o impostor. Cada um dá uma dica curta, vocês discutem e votam aqui mesmo em quem está fingindo. Não tem tempo.</p>');
   if(m.k!==vib&&m.ph==='dica'){vib=m.k;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
   if(m.ph==='fim'){const v=Object.entries(m.vt);
     return set('gi',`<div class="res${m.ok?'':' x'}"><h2>${m.ok?'Pegaram o impostor!':'O impostor escapou!'}</h2><p>Era <b>${m.who===me.id?'você':nm(m.who)}</b>. A palavra era <b>${esc(m.w.n)}</b>.</p><p>${m.ok?'Cada um dos outros ganhou 1 ponto.':(m.who===me.id?'Você':nm(m.who))+' ganhou 2 pontos.'}</p>${v.map(([a,b])=>`<p>${a===me.id?'Você':nm(a)} votou em ${b===me.id?'você':nm(b)}</p>`).join('')}</div>`+novo)}
   const falta=m.ord.filter(x=>!m.vt[x]);
-  if(m.ph==='voto')return set('gi',dentro?`<h2>Quem é o impostor?</h2><div class="vt">${m.ord.filter(x=>x!==me.id).map(x=>`<button data-to="${esc(x)}" aria-pressed="${m.vt[me.id]===x}">${nm(x)}</button>`).join('')}</div><p>Falta votar: ${falta.map(x=>x===me.id?'você':nm(x)).join(', ')}</p>${m.vt[me.id]&&falta.length?'<button data-fecha>Encerrar com os votos que já tem</button>':''}`+anula:'<p>Estão votando. Você entra na próxima rodada.</p>'+anula);
+  if(m.ph==='voto')return set('gi',dentro?`<h2>Quem é o impostor?</h2><p>Toque no nome. Dá para mudar o voto até o último votar.</p><div class="vt">${m.ord.filter(x=>x!==me.id).map(x=>`<button data-to="${esc(x)}" aria-pressed="${m.vt[me.id]===x}">${nm(x)}</button>`).join('')}</div><p>Falta votar: ${falta.map(x=>x===me.id?'você':nm(x)).join(', ')}</p>${m.vt[me.id]&&falta.length?'<button data-fecha>Encerrar com os votos que já tem</button>':''}`+anula:'<p>Estão votando. Você está fora desta rodada.</p>'+anula);
   const ve=olho===m.k,im=m.who===me.id;
-  set('gi',(dentro?`<button class="card${ve?(im?' i':' v'):''}" data-ver>${!ve?'<b>Ver minha carta</b><span>Não deixe ninguém olhar</span>':im?`<b>Você é o impostor</b><span>Finja que sabe a palavra. O tema é ${esc(m.tm)}.</span><span>Toque para esconder</span>`:`<span>A palavra é</span><b>${esc(m.w.n)}</b><span>${esc(m.w.d)}</span><span>Toque para esconder</span>`}</button>`:'<p>A rodada já começou. Você entra na próxima.</p>')
-    +`<h2>Ordem das dicas</h2><ol>${m.ord.map(x=>`<li>${x===me.id?'Você':nm(x)}</li>`).join('')}</ol><p>Cada um fala uma palavra ligada à carta. Se quiserem, deem mais uma volta.</p><button class="sun go" data-abre>Ir para a votação</button>`+anula);
+  set('gi',(dentro?`<button class="card${ve?(im?' i':' v'):''}" data-ver>${!ve?'<b>Ver minha carta</b><span>Não deixe ninguém olhar</span>':im?`<b>Você é o impostor</b><span>Finja que sabe a palavra.${m.dc==='nada'?'':m.dc==='dica'?` Dica: ${esc(m.w.d)}.`:` O tema é ${esc(m.tm)}.`}</span><span>Toque para esconder</span>`:`<span>A palavra é</span><b>${esc(m.w.n)}</b><span>${esc(m.w.d)}</span><span>Toque para esconder</span>`}</button>`:'<p>Você está fora desta rodada.</p>')
+    +`<h2>Ordem das dicas</h2><ol>${m.ord.map(x=>`<li>${x===me.id?'Você':nm(x)}</li>`).join('')}</ol><p>Cada um fala uma dica. Depois discutam à vontade, não tem tempo. Quando decidirem, toquem em Votar.</p><button class="sun go" data-abre>Votar</button>`+anula);
 }
 
 /* ---------- tela ---------- */
@@ -598,9 +603,9 @@ function draw(){
   const op=open2();$('draw').textContent=Date.now()-sure<3000?'Toque de novo para sortear':S.pl.some(p=>p.w)?'Sortear de novo':'Sortear';
   $('left').textContent=!S.pl.some(p=>p.w)?'Sai uma palavra para cada um. Você só não vê a sua.':op.length?'Falta descobrir: '+op.map(p=>p.id===me.id?'você':p.n).join(', '):'Todos descobriram. Podem sortear de novo.';
   set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(m.s)}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
-  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?'':p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
+  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(p.s)}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
   const ig=S.g==='imp';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.g==='imp')===ig));
-  $('gi').classList.toggle('hide',!ig);$('dbox').classList.toggle('hide',ig);$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';impostor()}
+  $('gi').classList.toggle('hide',!ig);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',ig&&S.im&&S.im.ph!=='fim');set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';impostor()}
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
   const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir da próxima rodada.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
