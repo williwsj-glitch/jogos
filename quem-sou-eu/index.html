@@ -69,7 +69,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .note b{font-size:26px;display:block}.note small{font-size:16px;line-height:1.25;display:block;margin-top:2px}
 .w .bt{display:grid;gap:8px}.w button{min-height:52px}.w .bt button:last-child{background:var(--blue);min-height:44px;font-size:16px}
 .pl .st{font-weight:600;font-size:18px}.pl.ok .note{background:#8fe8ab}
-.fix{display:flex;gap:8px;align-items:center}.fix button{background:var(--blue);min-width:52px;font-size:22px}.fix button:last-child{margin-left:auto;font-size:17px}
+.fix{display:flex;gap:8px;align-items:center}.fix button{background:var(--blue);min-width:52px;font-size:22px}.fix{flex-wrap:wrap}.fix .passa.passa{flex:1 0 100%;margin:0;font-size:17px}.fix button[data-del]{margin-left:auto;font-size:17px}.fix button:last-child{margin-left:auto;font-size:17px}
 #msg{background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:600}
 #msg.mine{background:#0a6f39;color:#fff}
 #rank div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--deep);border-radius:14px;padding:10px 16px;min-height:58px;font-size:20px;font-weight:600}
@@ -94,6 +94,8 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
   <div class="bar"><span>Sala <b id="code" class="big"></b></span><span id="conn" role="status"></span><a id="wa" class="a wa" target="_blank" rel="noopener">Convidar</a></div>
   <section id="alone" class="box sec hide"><h2>Chame a turma</h2><p>Toque em Convidar e mande o link no grupo. Quando todos entrarem, é só começar.</p><button id="copy" style="background:var(--blue)">Copiar link</button></section>
   <div class="jogo"><h1 id="jn"></h1><button id="jm" aria-controls="tabs"></button></div>
+  <p id="cmd"></p>
+  <button id="pega" class="hide">Assumir o comando dos jogos</button>
   <div class="tabs hide" id="tabs"></div>
   <p id="msg" class="hide" role="status"></p>
   <section id="gi" class="sec hide"></section>
@@ -446,6 +448,8 @@ const uid=()=>Math.random().toString(36).slice(2,10),clone=o=>JSON.parse(JSON.st
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('qs.'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('qs.'+k,JSON.stringify(v))}catch(e){}};
 const me={id:get('id',null)||uid(),n:get('name','')};put('id',me.id);
 let code=null,S=null,cs=[],peers={},wait={},pingT=0,joinT=0,fix=false,hid=0,lock=null,lastMsg='';
+/* quem criou a sala comanda a troca de jogo */
+const dono=s=>s.pl.some(p=>p.id===s.dono)?s.dono:(s.pl[0]||{}).id;
 /* cada jogo tem o seu placar */
 const sc=p=>(novo(S.g)?(p.o||{})[S.g]:S.g==='imp'?p.si:p.s)||0;
 const pt=n=>n+(n===1?' ponto':' pontos'),mine=()=>S&&S.pl.find(p=>p.id===me.id);
@@ -807,7 +811,8 @@ function apply(s,a){
   if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>{if(a.ws[p.id])deal(s,p,a.ws[p.id]);else{p.w=null;p.r='';p.k=uid()}});s.last={k:a.id,t:'all'};return true}
   if(a.op==='dc'){if(s.dc===a.v)return false;s.dc=a.v;return true}
   if(a.op==='fora'){if(!p||!!p.x===a.x)return false;p.x=a.x;return true}
-  if(a.op==='game'){if(s.g===a.g)return false;s.g=a.g;s.last=null;return true}
+  if(a.op==='dono'){if(!p||dono(s)===p.id||(a.de!==dono(s)&&!a.sumiu))return false;s.dono=p.id;return true}
+  if(a.op==='game'){if(a.who!==dono(s)||s.g===a.g)return false;s.g=a.g;s.last=null;return true}
   if(a.op==='im'){if(s.im&&s.im.ph!=='fim')return false;if((s.ir||0)!==a.ir)return false;s.ir=a.ir+1;s.im={k:a.id,dc:s.dc||'tema',w:a.w,tm:a.tm,who:a.im,ord:a.ord,nm:a.nm,ph:'dica',vt:{}};s.used=[...s.used,a.w.n].slice(-250);return true}
   if(a.op==='voto'||a.op==='abre'||a.op==='fecha'||a.op==='anula'){const m=s.im;if(!m||m.k!==a.k||m.ph==='fim')return false;
     if(a.op==='anula'){s.im=null;return true}
@@ -875,7 +880,7 @@ function nameOk(){const n=$('name').value.trim();if(!n){$('err').textContent='Di
 function open_(c,s){code=c;S=s;peers={};wait={};clearTimeout(ask);ask=0;if(!connect()){code=null;S=null;return}history.replaceState(null,'','#'+c);keep();draw();wake()}
 function create(){
   if(!nameOk())return;const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];
-  const s={v:Date.now(),by:me.id,packs:['famosos','desenhos','objetos'],pl:[],used:[],acts:[],last:null};apply(s,{op:'join',who:me.id,n:me.n});open_(c,s);
+  const s={v:Date.now(),by:me.id,packs:['famosos','desenhos','objetos'],pl:[],used:[],acts:[],last:null};s.dono=me.id;apply(s,{op:'join',who:me.id,n:me.n});open_(c,s);
 }
 function join(c){
   c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!nameOk())return;if(c.length!==4){$('err').textContent='O código tem 4 letras ou números.';return}
@@ -902,12 +907,15 @@ $('draw').onclick=()=>{
 twice($('leave'),'Toque de novo para sair',()=>{act({op:'del',who:me.id});out()});
 $('fix').onclick=()=>{fix=!fix;draw()};
 $('packs').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const n=S.packs.includes(k)?S.packs.filter(x=>x!==k):[...S.packs,k];if(n.length)act({op:'packs',packs:n})};
-$('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d,g:S.g});else if(d.del)act({op:'del',who:d.del})};
+$('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d,g:S.g});else if(d.dono)act({op:'dono',who:d.dono,de:me.id});else if(d.del)act({op:'del',who:d.del})};
 let give=0;$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who:me.id,d:+d.d,g:S.g});else if('give'in d){if(Date.now()-give<3000){give=0;act({op:'pass',who:me.id,k:mine().k})}else{give=Date.now();draw();setTimeout(draw,3050)}}};
 
 /* ---------- impostor ---------- */
 let olho='',vib='';
-$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){menu=false;act({op:'game',g});draw()}};
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){menu=false;act({op:'game',g,who:me.id});draw()}};
+/* só libera para outro se quem comanda sumiu há mais de 5 minutos */
+let abriu=Date.now();const sumiu=()=>{const d=dono(S);return d!==me.id&&Date.now()-Math.max(abriu,hid,peers[d]||0)>3e5};
+$('pega').onclick=()=>act({op:'dono',who:me.id,sumiu:sumiu()});
 $('jm').onclick=()=>{menu=!menu;draw()};
 $('tabs').innerHTML=Object.entries(JOGOS).map(([k,x])=>`<button data-g="${k}">${x}</button>`).join('');
 $('gi').onclick=e=>{
@@ -1033,9 +1041,9 @@ function draw(){
   const op=open2();$('draw').textContent=Date.now()-sure<3000?'Toque de novo para sortear':S.pl.some(p=>p.w)?'Sortear de novo':'Sortear';
   $('left').textContent=!S.pl.some(p=>p.w)?'Sai uma palavra para cada um. Você só não vê a sua.':op.length?'Falta descobrir: '+op.map(p=>p.id===me.id?'você':p.n).join(', '):'Todos descobriram. Podem sortear de novo.';
   set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(sc(m))}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
-  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(sc(p))}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
+  set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(sc(p))}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button>${dono(S)===me.id?`<button class="passa" data-dono="${esc(p.id)}">Passar o comando dos jogos</button>`:''}</div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
   const gg=S.g||'quem',nv=novo(gg),ig=gg!=='quem';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gg));
-  $('jn').textContent=JOGOS[gg];$('jm').textContent=menu?'Fechar':'Trocar de jogo';$('tabs').classList.toggle('hide',!menu);
+  $('jn').textContent=JOGOS[gg];$('jm').textContent=menu?'Fechar':'Trocar de jogo';const eu=dono(S)===me.id;if(!eu)menu=false;$('jm').classList.toggle('hide',!eu);$('tabs').classList.toggle('hide',!menu);$('cmd').textContent=eu?'Só você troca de jogo.':(S.pl.find(p=>p.id===dono(S))||{}).n+' escolhe o jogo.';$('cmd').classList.toggle('hide',eu&&S.pl.length<2);$('pega').classList.toggle('hide',!sumiu());
   $('gi').classList.toggle('hide',gg!=='imp');$('gw').classList.toggle('hide',!nv);$('tbox').classList.toggle('hide',nv);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',!!(nv?(S.r||{})[gg]&&S.r[gg].ph!=='fim':ig&&S.im&&S.im.ph!=='fim'));set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';nv?telas(gg):impostor()}
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
   const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir da próxima rodada.`;
