@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0567b4">
-<title>Quem sou eu? e Impostor</title>
+<title>Jogos da fila</title>
 <meta name="description" content="Cada um no seu celular: você vê a palavra dos outros, menos a sua.">
-<meta property="og:title" content="Quem sou eu? e Impostor"><meta property="og:description" content="Entra na sala: cada um no seu celular, e você só não vê a sua palavra.">
+<meta property="og:title" content="Jogos da fila"><meta property="og:description" content="Entra na sala: cada um no seu celular, e você só não vê a sua palavra.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23c'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='25' fill='%2304243f'%3E?%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600&display=swap">
 <style>
@@ -28,15 +28,26 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .hide{display:none!important}
 .row{display:flex;gap:10px}.row>:first-child{flex:1}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button[aria-pressed=true]{background:#fff;color:var(--ink)}
-#packs button,#dcs button,#part button{background:transparent;border:2px solid rgba(255,255,255,.55);gap:10px;display:inline-flex;align-items:center}
-#packs button::before,#dcs button::before,#part button::before{content:"";width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
-#packs button[aria-pressed=true],#dcs button[aria-pressed=true],#part button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-#packs button[aria-pressed=true]::before,#dcs button[aria-pressed=true]::before,#part button[aria-pressed=true]::before{content:"\2713";background:var(--ink);border-color:var(--ink);color:var(--sun)}
-#dcs button::before{border-radius:50%}
+#packs button,#dcs button,.bola button,#part button{background:transparent;border:2px solid rgba(255,255,255,.55);gap:10px;display:inline-flex;align-items:center}
+#packs button::before,#dcs button::before,.bola button::before,#part button::before{content:"";width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
+#packs button[aria-pressed=true],#dcs button[aria-pressed=true],.bola button[aria-pressed=true],#part button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+#packs button[aria-pressed=true]::before,#dcs button[aria-pressed=true]::before,.bola button[aria-pressed=true]::before,#part button[aria-pressed=true]::before{content:"\2713";background:var(--ink);border-color:var(--ink);color:var(--sun)}
+#dcs button::before,.bola button::before{border-radius:50%}
 .err{font-weight:600;color:var(--sun)}.err:empty{display:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #code{font-size:30px;letter-spacing:3px}
 .box{background:var(--deep);border-radius:18px;padding:12px}
+.jogo{display:flex;align-items:center;justify-content:space-between;gap:12px}.jogo h1{font-size:30px}.jogo button{flex:none}
+#gx .perg{font-size:29px;line-height:1.15}#gx .res{border-radius:18px;padding:16px;background:#0a6f39;display:grid;gap:6px}#gx .res.x{background:#a32029}#gx .res h2{font-size:32px}
+#gx .vt{display:grid;grid-template-columns:1fr 1fr;gap:10px}#gx .vt button{min-height:64px;font-size:19px;overflow:hidden}.lista{display:grid;gap:10px}
+.lista button,.alt{min-height:60px;font-size:20px;text-align:left;justify-content:flex-start;padding:12px 16px;overflow-wrap:anywhere}.alt{background:var(--deep);border-radius:14px;font-weight:600;display:grid}.alt small{font-size:16px;font-weight:400}.alt.certa{background:#0a6f39}
+#gx .vt button[aria-pressed=true],.lista button[aria-pressed=true]{background:var(--sun);color:var(--ink);opacity:1}
+.gan{background:var(--deep);border-radius:12px;padding:12px 14px;font-weight:600;font-size:18px}
+.esca{padding:22px 0 4px}.reta{position:relative;height:44px;border-radius:12px;background:#fff;overflow:visible}.fundo{position:absolute;inset:0;overflow:hidden;border-radius:12px}.zona{position:absolute;top:0;bottom:0;background:#ffe9a0}.zona.z2{background:#ffcc3d}.zona.z3{background:#e2571e}
+.pin{position:absolute;top:-20px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--ink);border:2px solid #fff;display:grid;place-items:center;font-size:16px;z-index:1}
+.pont{display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:18px;margin-top:8px}.pont span:last-child{text-align:right}
+#sl{min-height:56px;padding:0;background:transparent;accent-color:var(--sun);touch-action:none}
+.card2{border:3px dashed rgba(255,255,255,.6);border-radius:18px;padding:18px;display:grid;gap:8px;justify-items:center;text-align:center}.card2 b{font-size:38px}.card2.v{background:#fff;color:var(--ink);border:0}.card2 span{font-size:22px;font-weight:600;color:#a32029}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:6px}
 .tabs button{background:transparent;font-size:18px;padding:0 6px}.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #gi .card{width:100%;min-height:190px;display:grid;align-content:center;justify-items:center;gap:8px;padding:16px;background:var(--deep);border:3px dashed rgba(255,255,255,.6);text-align:center;font-weight:400;overflow-wrap:anywhere}
@@ -71,7 +82,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 </head>
 <body>
 <main id="start">
-  <div class="sec"><h1>Quem sou eu? e Impostor</h1><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
+  <div class="sec"><h1>Jogos da fila</h1><p>Sete jogos: Quem sou eu?, Impostor, Sintonia, Quem é mais provável, Mentira na certa, Palavra proibida e Quiz.</p><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
   <label class="sec" for="name"><h2>Seu nome</h2><input id="name" maxlength="12" autocomplete="nickname" placeholder="Digite seu nome"></label>
   <p id="err" class="err" role="alert"></p>
   <button id="enter" class="sun go"></button>
@@ -82,15 +93,17 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 <main id="room" class="hide">
   <div class="bar"><span>Sala <b id="code" class="big"></b></span><span id="conn" role="status"></span><a id="wa" class="a wa" target="_blank" rel="noopener">Convidar</a></div>
   <section id="alone" class="box sec hide"><h2>Chame a turma</h2><p>Toque em Convidar e mande o link no grupo. Quando todos entrarem, é só começar.</p><button id="copy" style="background:var(--blue)">Copiar link</button></section>
-  <div class="tabs" id="tabs"><button data-g="quem">Quem sou eu?</button><button data-g="imp">Impostor</button></div>
+  <div class="jogo"><h1 id="jn"></h1><button id="jm" aria-controls="tabs"></button></div>
+  <div class="tabs hide" id="tabs"></div>
   <p id="msg" class="hide" role="status"></p>
   <section id="gi" class="sec hide"></section>
+  <section class="sec hide" id="gw"><div id="gx" class="sec"></div><div id="gs" class="sec" role="status"></div></section>
   <div class="sec" id="dbox"><button id="draw" class="sun go">Sortear</button><p id="left"></p></div>
   <section class="sec" id="pbox"><h2>Quem joga esta rodada</h2><p>Toque no nome para tirar ou pôr.</p><div id="part" class="opts"></div></section>
   <section id="me" class="box"></section>
   <section id="list" class="sec" aria-label="Palavras dos outros"></section>
   <div class="opts"><button id="fix">Corrigir pontos</button><button id="zero">Zerar placar</button></div>
-  <section class="sec"><h2>Temas</h2><p id="pk"></p><div id="packs" class="opts"></div></section>
+  <section class="sec" id="tbox"><h2>Temas</h2><p id="pk"></p><div id="packs" class="opts"></div></section>
   <section class="sec"><h2 id="rt">Ranking</h2><div id="rank" class="sec"></div></section>
   <button id="leave">Sair da sala</button>
 </main>
@@ -434,7 +447,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('qs.'+k))??d}catch(
 const me={id:get('id',null)||uid(),n:get('name','')};put('id',me.id);
 let code=null,S=null,cs=[],peers={},wait={},pingT=0,joinT=0,fix=false,hid=0,lock=null,lastMsg='';
 /* cada jogo tem o seu placar */
-const sc=p=>(S.g==='imp'?p.si:p.s)||0;
+const sc=p=>(novo(S.g)?(p.o||{})[S.g]:S.g==='imp'?p.si:p.s)||0;
 const pt=n=>n+(n===1?' ponto':' pontos'),mine=()=>S&&S.pl.find(p=>p.id===me.id);
 
 /* ---------- regras: toda jogada é uma ação aplicada sobre o estado mais novo ---------- */
@@ -451,6 +464,336 @@ function varia(packs,used,now){
 }
 const word=(s,not=[])=>varia(s.packs,s.used,[...s.pl.filter(p=>p.w).map(p=>p.w.n),...not]);
 const deal=(s,p,w)=>{p.w=w;p.k=uid();p.r='';s.used=[...s.used,w.n].slice(-250)};
+/* ---------- cinco jogos de rodada: sin, prov, men, pro, quiz ---------- */
+/* escala: ponta esquerda|ponta direita */
+const ESC=`Comida ruim|Comida boa
+Coisa barata|Coisa cara
+Frio|Quente
+Calmo|Assustador
+Inútil|Muito útil
+Fácil de fazer|Difícil de fazer
+Coisa de criança|Coisa de velho
+Feio|Bonito
+Fraco|Forte
+Lento|Rápido
+Silencioso|Barulhento
+Pequeno|Gigante
+Chique|Brega
+Presente ruim|Presente bom
+Filme ruim|Filme bom
+Cheira mal|Cheira bem
+Seguro|Perigoso
+Dá sono|Dá energia
+Saudável|Faz mal
+Leve|Pesado
+Mole|Duro
+Seco|Molhado
+Pouca gente gosta|Todo mundo gosta
+Famoso só aqui|Famoso no mundo todo
+Mico pequeno|Mico enorme
+Perdoável|Imperdoável
+Trabalho chato|Trabalho dos sonhos
+Lugar ruim para férias|Lugar perfeito para férias
+Animal manso|Animal bravo
+Bebida ruim|Bebida boa
+Pouco romântico|Muito romântico
+Música triste|Música animada
+Não vale a fila|Vale qualquer fila
+Desenho chato|Desenho legal
+Superpoder inútil|Superpoder incrível
+Vilão do bem|Vilão do mal
+Coisa de rico|Coisa de pobre
+Antigo|Moderno
+Doce|Salgado
+Comum|Raro
+Fácil de perder|Difícil de perder
+Conversa leve|Conversa que dá briga
+Não precisa na mala|Não pode faltar na mala
+Esporte fácil|Esporte difícil
+Invenção boba|Invenção genial
+Dói pouco|Dói muito
+Curto|Demorado
+Coisa de segunda-feira|Coisa de sábado
+Roupa feia|Roupa bonita
+Normal|Estranho`.split('\n').map(l=>l.split('|'));
+const PROV=`se perder no parque
+dormir no meio de um filme
+gastar todo o dinheiro da viagem no primeiro dia
+chorar em filme de desenho
+esquecer o passaporte
+ficar famoso
+furar a dieta primeiro
+chegar atrasado no próprio casamento
+sobreviver num apocalipse zumbi
+falar sozinho
+mandar mensagem no grupo errado
+passar mal na montanha-russa
+comprar uma coisa inútil
+virar meme
+fazer amizade com um desconhecido na fila
+reclamar da comida
+comer o último pedaço sem perguntar
+cair em golpe na internet
+ganhar na loteria e perder o bilhete
+rir na hora errada
+morar em outro país
+ter medo de barata
+cantar alto no carro
+quebrar o celular nesta viagem
+esquecer o aniversário de alguém
+virar dono de dez cachorros
+ir trabalhar de pijama
+brigar por causa de jogo
+tirar 200 fotos iguais
+dizer "tô chegando" ainda em casa
+dançar sem música
+pedir desconto em qualquer lugar
+se fantasiar de personagem da Disney
+desistir no meio da trilha
+comer algo que caiu no chão
+ficar sem bateria primeiro
+acordar de mau humor
+contar o final do filme
+virar político
+participar de um reality show
+aprender um idioma em um mês
+ser expulso de uma loja
+esquecer onde estacionou
+fazer drama por um machucado pequeno
+guardar segredo
+não guardar segredo
+trocar a senha e esquecer
+comprar mala extra para trazer tudo
+falar inglês errado com confiança
+levar comida escondida na bolsa
+ter um canal com um milhão de seguidores
+pular de paraquedas
+passar o dia inteiro sem celular
+ficar rico
+adotar um bicho estranho
+esquecer de responder mensagem
+dormir em qualquer lugar
+dar carona para todo mundo
+inventar uma desculpa esfarrapada
+ser o primeiro a pedir para ir embora`.split('\n');
+/* pergunta|resposta verdadeira */
+const MEN=`Qual é o animal nacional da Escócia?|O unicórnio
+Qual é a cor da caixa-preta do avião?|Laranja
+Que formato tem o cocô do vombate, um bicho da Austrália?|Cubo
+Qual brincadeira de criança já foi esporte olímpico?|Cabo de guerra
+Nos anos 1830, o ketchup era vendido como o quê?|Remédio
+De que cor nascem os flamingos?|Cinza
+Na Suíça, é proibido ter apenas um de qual bicho?|Porquinho-da-índia
+O que o astronauta John Young levou escondido para o espaço em 1965?|Um sanduíche
+As cinzas de Ed Headrick, pai do frisbee moderno, viraram o quê?|Frisbees
+As cinzas do criador da batata Pringles foram enterradas em quê?|Uma lata de Pringles
+Que bicho foi prefeito honorário de Talkeetna, no Alasca?|Um gato
+Em 1932, a Austrália mandou soldados combaterem qual animal?|O emu, uma ave gigante
+Que bicho recebeu título de cavaleiro na Noruega?|Um pinguim
+Qual era o trabalho de Harrison Ford antes da fama?|Carpinteiro
+Antes da fama, Brad Pitt trabalhou fantasiado de quê?|Galinha
+Com que parte do corpo a borboleta sente gosto?|As patas
+O que acontece com a Torre Eiffel no calor?|Ela fica mais alta
+De que cor é o pôr do sol em Marte?|Azul
+De que cor é a pele do urso-polar, embaixo do pelo?|Preta
+O algodão-doce de máquina foi criado com a ajuda de qual profissional?|Um dentista
+O plástico-bolha foi criado para ser o quê?|Papel de parede
+A massinha Play-Doh nasceu como produto para quê?|Limpar papel de parede
+Na Islândia, criaram um aplicativo para evitar o quê?|Namorar um parente
+Na Finlândia existe campeonato mundial de carregar o quê?|A esposa
+Na Inglaterra, as pessoas despencam morro abaixo atrás de quê?|Um queijo
+No Japão, muita gente come o quê no Natal?|Frango frito do KFC
+Qual empresa já bateu recorde como a que mais fabrica pneus por ano?|Lego
+Antes dos videogames, o que a Nintendo fabricava?|Baralho
+Antes dos carros esportivos, o que a Lamborghini fabricava?|Trator
+O nome Bluetooth é homenagem a quem?|Um rei viking
+Em que país nasceu a salada Caesar?|México
+Que nome Walt Disney queria dar ao Mickey?|Mortimer
+Que animal tem impressão digital parecida com a nossa?|O coala
+O que não é vendido nas lojas dos parques da Disney na Flórida?|Chiclete
+Que cor a Disney usa para esconder portas e cercas nos parques?|Um tom de verde
+O que as lontras fazem enquanto dormem?|Dão as patas
+Quantos corações tem um polvo?|Três
+Qual fruta é proibida no metrô de Singapura por causa do cheiro?|Durião
+Do que tem medo quem tem coulrofobia?|Palhaço
+Do que tem medo quem tem nomofobia?|Ficar sem celular
+Para a botânica, a banana é que tipo de fruta?|Uma baga, como a uva
+O que a Samsung vendia no começo, em 1938?|Peixe seco`.split('\n').map(l=>l.split('|'));
+/* palavra|proibidas */
+const PRO=`Praia|areia, mar, sol, biquíni
+Pizza|queijo, massa, italiano, fatia
+Montanha-russa|parque, brinquedo, trilho, descer
+Mickey|rato, Disney, Minnie, orelha
+Chuva|água, guarda-chuva, molhar, nuvem
+Futebol|bola, gol, time, jogador
+Avião|voar, piloto, aeroporto, asa
+Casamento|noiva, igreja, aliança, festa
+Churrasco|carne, fogo, domingo, espeto
+Celular|telefone, ligar, WhatsApp, tela
+Dentista|dente, boca, doer, cárie
+Natal|Papai Noel, presente, dezembro, árvore
+Cachorro|latir, animal, gato, osso
+Chocolate|doce, cacau, Páscoa, marrom
+Escola|aluno, professor, estudar, aula
+Hospital|médico, doente, enfermeira, ambulância
+Pipoca|cinema, milho, estourar, sal
+Fila|esperar, parque, pessoas, atrás
+Mala|viagem, roupa, avião, rodinha
+Passaporte|viagem, país, documento, carimbo
+Sorvete|gelado, casquinha, verão, sabor
+Aniversário|bolo, vela, parabéns, idade
+Bicicleta|pedal, roda, andar, capacete
+Vampiro|sangue, dente, morcego, Drácula
+Princesa|castelo, coroa, príncipe, vestido
+Pirata|navio, tesouro, gancho, mar
+Espelho|refletir, ver, banheiro, vidro
+Banho|chuveiro, água, sabonete, toalha
+Café|preto, manhã, xícara, acordar
+Geladeira|cozinha, gelo, frio, comida
+Relógio|hora, pulso, ponteiro, tempo
+Elefante|tromba, grande, orelha, cinza
+Girafa|pescoço, alta, África, manchas
+Pinguim|gelo, frio, ave, preto e branco
+Tubarão|mar, dente, morder, peixe
+Barata|inseto, chinelo, nojo, voar
+Semáforo|vermelho, verde, trânsito, parar
+Policial|ladrão, prender, viatura, arma
+Bombeiro|fogo, mangueira, caminhão, apagar
+Cabeleireiro|cabelo, cortar, tesoura, salão
+Garçom|restaurante, servir, bandeja, mesa
+Astronauta|espaço, Lua, foguete, estrela
+Lua|noite, céu, cheia, Terra
+Arco-íris|cor, chuva, céu, sete
+Neve|branco, frio, gelo, boneco
+Fogos de artifício|céu, barulho, Ano-Novo, explodir
+Karaokê|cantar, microfone, música, desafinar
+Selfie|foto, celular, rosto, câmera
+Academia|músculo, treino, peso, malhar
+Dieta|comer, emagrecer, peso, salada
+Chimarrão|erva, cuia, bomba, gaúcho
+Feijoada|feijão, porco, sábado, arroz
+Brigadeiro|chocolate, festa, bolinha, granulado
+Hambúrguer|pão, carne, lanche, McDonald's
+Tatuagem|pele, desenho, agulha, tinta
+Óculos|ver, olho, lente, grau
+Travesseiro|dormir, cama, cabeça, fronha
+Sogra|mãe, esposa, marido, família
+Carteira|dinheiro, bolso, cartão, documento
+Labirinto|perdido, saída, caminho, parede`.split('\n').map(l=>l.split('|'));
+/* pergunta|certa|errada|errada|errada */
+const QUIZ=`Qual é o maior planeta do Sistema Solar?|Júpiter|Saturno|Terra|Netuno
+Qual é a capital da Austrália?|Camberra|Sydney|Melbourne|Perth
+Qual é o maior oceano do mundo?|Pacífico|Atlântico|Índico|Ártico
+Quantos ossos tem um adulto?|206|150|312|98
+Quem pintou a Mona Lisa?|Leonardo da Vinci|Picasso|Van Gogh|Michelangelo
+Qual animal é o mais rápido em terra?|Guepardo|Leão|Cavalo|Lebre
+Qual é o menor país do mundo?|Vaticano|Mônaco|San Marino|Malta
+Em que ano o homem pisou na Lua?|1969|1959|1975|1981
+Qual é o maior animal do mundo?|Baleia-azul|Elefante|Tubarão-baleia|Girafa
+Quantos lados tem um hexágono?|6|5|7|8
+Qual é a capital do Canadá?|Ottawa|Toronto|Vancouver|Montreal
+Qual metal é líquido em temperatura ambiente?|Mercúrio|Ferro|Alumínio|Prata
+Quantas Copas do Mundo masculinas o Brasil ganhou até 2022?|5|4|6|3
+Qual país ganhou a Copa de 2022?|Argentina|França|Croácia|Brasil
+Em que país fica Machu Picchu?|Peru|Bolívia|Chile|México
+Qual é o rio que passa por Londres?|Tâmisa|Sena|Danúbio|Reno
+Quem escreveu Dom Casmurro?|Machado de Assis|José de Alencar|Jorge Amado|Monteiro Lobato
+Qual é a moeda do Japão?|Iene|Won|Yuan|Rúpia
+Qual planeta é o mais perto do Sol?|Mercúrio|Vênus|Marte|Terra
+Qual é a capital de Santa Catarina?|Florianópolis|Joinville|Blumenau|Lages
+Em que estado americano fica Orlando?|Flórida|Califórnia|Texas|Geórgia
+Em que ano abriu o Magic Kingdom, na Flórida?|1971|1955|1982|1990
+Qual parque da Disney tem a bola prateada gigante?|Epcot|Magic Kingdom|Animal Kingdom|Hollywood Studios
+Em que castelo termina a rua principal do Magic Kingdom?|O da Cinderela|O da Bela Adormecida|O da Fera|O da Elsa
+Qual é o nome do cachorro do Mickey?|Pluto|Pateta|Banzé|Bolt
+Qual foi o primeiro longa de animação da Disney?|Branca de Neve|Pinóquio|Bambi|Dumbo
+Como se chama o caubói de Toy Story?|Woody|Buzz|Andy|Rex
+Como se chama a irmã da Elsa?|Anna|Ariel|Aurora|Alice
+Que animal é o Timão, de O Rei Leão?|Suricato|Javali|Hiena|Macaco
+Que peixe é o Nemo?|Peixe-palhaço|Baiacu|Peixe-dourado|Atum
+Qual é a cor da pílula que Neo toma em Matrix?|Vermelha|Azul|Verde|Amarela
+Quem é o pai do Luke Skywalker?|Darth Vader|Obi-Wan|Yoda|Han Solo
+Como se chama a escola do Harry Potter?|Hogwarts|Nárnia|Gotham|Mordor
+Quantos meses de aluguel o Seu Madruga deve?|14|12|10|20
+Qual é o nome do coelho da Mônica?|Sansão|Bidu|Floquinho|Chovinista
+Quem é o dono do bar que o Homer frequenta?|Moe|Barney|Lenny|Ned
+Em que cidade moram os Simpsons?|Springfield|South Park|Quahog|Gotham
+Qual é a cidade do Batman?|Gotham|Metrópolis|Nova York|Springfield
+De que planeta veio o Superman?|Krypton|Marte|Vulcano|Asgard
+Qual é o nome verdadeiro do Homem-Aranha?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark
+Qual cantora fez Single Ladies?|Beyoncé|Rihanna|Shakira|Madonna
+Quem era o vocalista do Queen?|Freddie Mercury|Mick Jagger|Bono|Elton John
+De que país é a Shakira?|Colômbia|México|Espanha|Argentina
+Quem canta Evidências com o Chitãozinho?|Xororó|Leonardo|Zezé|Daniel
+Qual é o maior estado do Brasil?|Amazonas|Pará|Bahia|Minas Gerais
+Qual é o menor estado do Brasil?|Sergipe|Alagoas|Espírito Santo|Rio de Janeiro
+Em que ano o Brasil foi declarado independente?|1822|1500|1889|1808
+Qual estado brasileiro é famoso pelo acarajé?|Bahia|Paraná|Goiás|Acre
+De que é feito o tofu?|Soja|Leite|Arroz|Trigo
+De que fruta vem a uva-passa?|Uva|Ameixa|Figo|Tâmara
+Qual ingrediente deixa o guacamole verde?|Abacate|Alface|Pepino|Limão
+De que país é o sushi?|Japão|China|Tailândia|Coreia do Sul
+Quantos minutos tem um jogo de futebol, sem acréscimos?|90|80|100|60
+Quantos jogadores de cada time ficam em quadra no basquete?|5|6|7|4
+Qual esporte Guga jogava?|Tênis|Vôlei|Natação|Judô
+Em que esporte Ayrton Senna foi campeão?|Fórmula 1|Rali|Motovelocidade|Kart cross
+Quantos anéis tem o símbolo das Olimpíadas?|5|4|6|7
+Quantos dias tem um ano bissexto?|366|365|364|367
+Qual gás as plantas absorvem na fotossíntese?|Gás carbônico|Oxigênio|Hélio|Hidrogênio
+Qual é o osso mais comprido do corpo?|Fêmur|Úmero|Tíbia|Costela
+Quantas patas tem uma aranha?|8|6|10|12
+Que animal põe o maior ovo?|Avestruz|Galinha|Águia|Pinguim
+Qual destes animais é mamífero?|Golfinho|Tubarão|Pinguim|Jacaré
+Qual é a cor que dá misturando azul e amarelo?|Verde|Roxo|Laranja|Marrom
+Quantos segundos tem uma hora?|3.600|600|6.000|1.440
+Qual é a raiz quadrada de 81?|9|8|7|18
+Qual cidade é chamada de Big Apple?|Nova York|Los Angeles|Chicago|Miami
+Em que cidade fica a Casa Branca?|Washington|Nova York|Filadélfia|Boston
+Quantas listras tem a bandeira dos Estados Unidos?|13|50|12|15
+Em que país fica a Torre de Pisa?|Itália|França|Grécia|Espanha
+Em que cidade fica a Torre Eiffel?|Paris|Roma|Londres|Berlim`.split('\n').map(l=>l.split('|'));
+
+const JOGOS={quem:'Quem sou eu?',imp:'Impostor',sin:'Sintonia',prov:'Quem é mais provável',men:'Mentira na certa',pro:'Palavra proibida',quiz:'Quiz'};
+const MIN={sin:2,prov:3,men:3,pro:3,quiz:2},BANCO={sin:ESC,prov:PROV,men:MEN,pro:PRO,quiz:QUIZ};
+const novo=g=>g in MIN,limpo=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(o|a|os|as|um|uma) /,'');
+const ponto=(s,id,g,n)=>{const p=s.pl.find(p=>p.id===id);if(p&&n){p.o=p.o||{};p.o[g]=(p.o[g]||0)+n;const r=s.r[g];r.gn=r.gn||{};r.gn[id]=(r.gn[id]||0)+n}};
+const hash=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return h};
+/* quem ainda precisa responder nesta etapa */
+const devem=(g,r)=>r.ph==='fim'||g==='pro'?[]:r.ord.filter(x=>r.a[x]===undefined&&!(g==='sin'&&x===r.guia));
+const notaSin=(r,v)=>{const d=Math.abs(v-r.alvo);return d<=5?3:d<=12?2:d<=20?1:0};
+function avanca(s,g){
+  const r=s.r[g],A=Object.entries(r.a);
+  if(g==='men'&&r.ph==='escreve'){
+    const m={};A.forEach(([id,t])=>{const k=limpo(t);(m[k]=m[k]||{t,w:[]}).w.push(id)});
+    r.ops=[...Object.values(m),{t:r.v,w:[],ok:1}].sort((a,b)=>hash(r.k+limpo(a.t))-hash(r.k+limpo(b.t)));r.a={};r.ph='vota';return}
+  r.ph='fim';
+  if(g==='sin'){let b=0;A.forEach(([id,v])=>{const n=notaSin(r,v);b=Math.max(b,n);ponto(s,id,g,n)});ponto(s,r.guia,g,b)}
+  if(g==='prov'){const c={};A.forEach(([,v])=>c[v]=(c[v]||0)+1);const mx=Math.max(0,...Object.values(c));r.top=Object.keys(c).filter(k=>c[k]===mx);if(mx>1)A.forEach(([id,v])=>r.top.includes(v)&&ponto(s,id,g,1))}
+  if(g==='men')A.forEach(([id,i])=>{const o=r.ops[i];if(!o)return;if(o.ok)ponto(s,id,g,2);else o.w.forEach(w=>ponto(s,w,g,1))});
+  if(g==='quiz'){const c=A.filter(([,v])=>v.i===r.c).sort((a,b)=>a[1].t-b[1].t);c.forEach(([id],i)=>ponto(s,id,g,i===0&&c.length>1?3:2));r.pri=c.length>1?c[0][0]:''}
+}
+function aplica(s,a){
+  s.r=s.r||{};s.rn=s.rn||{};s.uz=s.uz||{};const g=a.g,r=s.r[g];
+  if(a.op==='r0'){if(r&&r.ph!=='fim')return false;if((s.rn[g]||0)!==a.n)return false;s.rn[g]=a.n+1;s.r[g]={k:a.id,a:{},...a.r};s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.floor(BANCO[g].length*.8));return true}
+  if(!r||r.k!==a.k)return false;
+  if(a.op==='rc'){if(r.ph==='fim')return false;delete s.r[g];return true}
+  if(r.ph!==a.ph)return false;
+  if(a.op==='rf'){if(!Object.keys(r.a).length)return false;avanca(s,g);return true}
+  if(a.op==='rp'){if(!r.ord.includes(a.who)||(g==='sin'&&a.who===r.guia)||(g==='quiz'&&r.a[a.who]!==undefined))return false;
+    if(g==='men'&&r.ph==='vota'&&(!r.ops[a.v]||r.ops[a.v].w.includes(a.who)))return false;
+    r.a[a.who]=a.v;if(!devem(g,r).length)avanca(s,g);return true}
+  if(a.op==='carta'){if(r.cn!==a.cn)return false;r.cn++;
+    if(a.res==='ok'){ponto(s,r.da,g,1);ponto(s,r.adv,g,1);r.ok=(r.ok||0)+1}
+    if(a.res==='proib')r.ord.filter(x=>x!==r.da&&x!==r.adv).forEach(x=>ponto(s,x,g,1));
+    r.ult={res:a.res,w:r.w[0]};if(a.w){r.w=a.w;s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.floor(PRO.length*.8))}
+    if(a.res==='fim'||(!r.tp&&a.res!=='troca'))r.ph='fim';return true}
+  return false;
+}
+/* alguém saiu da sala no meio de uma rodada */
+function saiu(s,id){for(const g of Object.keys(s.r||{})){const r=s.r[g];if(r.ph==='fim'||!r.ord.includes(id))continue;
+  r.ord=r.ord.filter(x=>x!==id);delete r.a[id];if(r.ord.length<MIN[g]||[r.guia,r.da,r.adv].includes(id)){delete s.r[g];continue}
+  if(g==='prov')for(const k in r.a)if(r.a[k]===id)delete r.a[k];if(g!=='pro'&&!devem(g,r).length)avanca(s,g)}}
+
 /* impostor: só é pego se for o mais votado sozinho */
 function apura(s){
   const m=s.im,c={};Object.values(m.vt).forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===mx);
@@ -459,7 +802,7 @@ function apura(s){
 function apply(s,a){
   const p=s.pl.find(p=>p.id===a.who);
   if(a.op==='join'){if(p){if(p.n===a.n)return false;p.n=a.n;return true}if(s.pl.length>=MAX)return false;const q={id:a.who,n:a.n,s:0};s.pl.push(q);if(a.w&&s.pl.some(x=>x.w))deal(s,q,a.w);return true}
-  if(a.op==='zero'){s.pl.forEach(p=>{if(a.g==='imp')p.si=0;else p.s=0});s.last=null;return true}
+  if(a.op==='zero'){s.pl.forEach(p=>{if(novo(a.g)){if(p.o)p.o[a.g]=0}else if(a.g==='imp')p.si=0;else p.s=0});s.last=null;return true}
   if(a.op==='packs'){s.packs=a.packs;return true}
   if(a.op==='all'){if((s.rd||0)!==a.rd)return false;s.rd=a.rd+1;s.pl.forEach(p=>{if(a.ws[p.id])deal(s,p,a.ws[p.id]);else{p.w=null;p.r='';p.k=uid()}});s.last={k:a.id,t:'all'};return true}
   if(a.op==='dc'){if(s.dc===a.v)return false;s.dc=a.v;return true}
@@ -472,11 +815,13 @@ function apply(s,a){
     if(m.ph!=='voto')return false;
     if(a.op==='voto'){if(!m.ord.includes(a.who)||a.who===a.to||m.vt[a.who]===a.to)return false;m.vt[a.who]=a.to;if(m.ord.every(x=>m.vt[x]))apura(s);return true}
     apura(s);return true}
+  if(a.op==='tp'){if((s.tp||0)===a.v)return false;s.tp=a.v;return true}
+  if(['r0','rc','rf','rp','carta'].includes(a.op))return aplica(s,a);
   if(!p)return false;
   if(a.op==='swap'){if(p.k!==a.k||p.r)return false;deal(s,p,a.w);return true}
   if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k||p.r||!p.w)return false;p.r=a.op;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};return true}
-  if(a.op==='pts'){const c=a.g==='imp'?'si':'s';p[c]=Math.max(0,(p[c]||0)+a.d);return true}
-  if(a.op==='del'){const m=s.im;if(m&&m.ph!=='fim'&&m.ord.includes(p.id)){if(m.who===p.id||m.ord.length<4)s.im=null;else{m.ord=m.ord.filter(x=>x!==p.id);delete m.vt[p.id];for(const v in m.vt)if(m.vt[v]===p.id)delete m.vt[v];if(m.ph==='voto'&&m.ord.every(x=>m.vt[x]))apura(s)}}s.pl=s.pl.filter(x=>x!==p);return true}
+  if(a.op==='pts'){if(novo(a.g)){p.o=p.o||{};p.o[a.g]=Math.max(0,(p.o[a.g]||0)+a.d);return true}const c=a.g==='imp'?'si':'s';p[c]=Math.max(0,(p[c]||0)+a.d);return true}
+  if(a.op==='del'){saiu(s,p.id);const m=s.im;if(m&&m.ph!=='fim'&&m.ord.includes(p.id)){if(m.who===p.id||m.ord.length<4)s.im=null;else{m.ord=m.ord.filter(x=>x!==p.id);delete m.vt[p.id];for(const v in m.vt)if(m.vt[v]===p.id)delete m.vt[v];if(m.ph==='voto'&&m.ord.every(x=>m.vt[x]))apura(s)}}s.pl=s.pl.filter(x=>x!==p);return true}
   return false;
 }
 function act(a){a.id=uid();wait[a.id]={a,t:Date.now()};run(a)}
@@ -562,7 +907,9 @@ let give=0;$('me').onclick=e=>{const d=e.target.dataset;if(d.d)act({op:'pts',who
 
 /* ---------- impostor ---------- */
 let olho='',vib='';
-$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g)act({op:'game',g})};
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(g){menu=false;act({op:'game',g});draw()}};
+$('jm').onclick=()=>{menu=!menu;draw()};
+$('tabs').innerHTML=Object.entries(JOGOS).map(([k,x])=>`<button data-g="${k}">${x}</button>`).join('');
 $('gi').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=S.im;
   if('novo'in d){const o=S.pl.filter(p=>on(p.id)&&!p.x);if(o.length<3)return;
@@ -593,6 +940,86 @@ function impostor(){
     +`<h2>Ordem das dicas</h2><ol>${m.ord.map(x=>`<li>${x===me.id?'Você':nm(x)}</li>`).join('')}</ol><p>Cada um fala uma dica. Depois discutam à vontade, não tem tempo. Quando decidirem, toquem em Votar.</p><button class="sun go" data-abre>Votar</button>`+anula);
 }
 
+/* ---------- telas dos cinco jogos ---------- */
+const DESC={sin:'Uma pessoa vê onde está o alvo na escala e dá uma dica em voz alta. Os outros marcam onde acham que é. Quanto mais perto, mais pontos.',
+ prov:'Aparece uma pergunta e cada um vota em segredo. Quem votar igual à maioria ganha 1 ponto.',
+ men:'Cada um inventa uma resposta falsa. Depois todos tentam achar a verdadeira. Acertar vale 2 pontos, e cada pessoa que cair na sua mentira vale 1.',
+ pro:'Um dá dicas e o outro adivinha, sem falar as palavras proibidas. Os demais veem a carta e fiscalizam.',
+ quiz:'Todos respondem à mesma pergunta. Acertar vale 2 pontos, e o mais rápido ganha 1 a mais.'};
+let menu=false,sl=50,t0={},corta=0,relo=0,tq=0;
+const pega=(g,mais=[])=>{const B=BANCO[g],u=new Set([...((S.uz||{})[g]||[]),...mais]);let L=B.map((_,i)=>i).filter(i=>!u.has(i));if(!L.length)L=B.map((_,i)=>i);return L[Math.floor(Math.random()*L.length)]};
+const mist=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const aptos=()=>S.pl.filter(p=>on(p.id)&&!p.x);
+function comeca(g){
+  const P=aptos();if(P.length<MIN[g])return;const ix=pega(g),b=BANCO[g][ix],n=(S.rn||{})[g]||0,L=P.length,r={ord:P.map(p=>p.id),nm:Object.fromEntries(P.map(p=>[p.id,p.n])),ph:'joga'};
+  if(g==='sin')Object.assign(r,{guia:P[n%L].id,alvo:5+Math.floor(Math.random()*91),esc:b});
+  if(g==='prov')r.q=b;
+  if(g==='men')Object.assign(r,{q:b[0],v:b[1],ph:'escreve'});
+  if(g==='quiz'){const o=mist(b.slice(1));Object.assign(r,{q:b[0],o,c:o.indexOf(b[1])})}
+  if(g==='pro')Object.assign(r,{da:P[n%L].id,adv:P[(n+1+Math.floor(n/L)%(L-1))%L].id,w:b,cn:0,tp:S.tp||0});
+  sl=50;act({op:'r0',g,n,ix,r});scrollTo({top:0,behavior:'smooth'});
+}
+function carta(res){const r=S.r.pro,q={op:'carta',g:'pro',k:r.k,ph:r.ph,cn:r.cn,res};if(res==='troca'||(r.tp&&res!=='fim')){q.ix=pega('pro');q.w=PRO[q.ix]}act(q)}
+$('gx').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const g=S.g,d=b.dataset,r=(S.r||{})[g],R=v=>act({op:'rp',g,k:r.k,ph:r.ph,who:me.id,v});
+  if('vai'in d)comeca(g);
+  else if(d.tp)act({op:'tp',v:+d.tp});
+  else if('sin'in d)R(sl);
+  else if(d.v)R(d.v);
+  else if(d.op_)R(+d.op_);
+  else if(d.qz)R({i:+d.qz,t:Date.now()-(t0[r.k]||Date.now())});
+  else if('men'in d){const t=$('mt').value.trim();if(!t)return;if(limpo(t)===limpo(r.v)){$('me2').textContent='Opa, essa é a verdadeira! Invente outra.';return}$('me2').textContent='';R(t.slice(0,60))}
+  else if(d.c)carta(d.c);
+  else if('fecha'in d)act({op:'rf',g,k:r.k,ph:r.ph});
+  else if('corta'in d){if(Date.now()-corta<3000){corta=0;act({op:'rc',g,k:r.k})}else{corta=Date.now();draw();setTimeout(draw,3050)}}
+};
+$('gx').oninput=e=>{if(e.target.id==='sl'){sl=+e.target.value;$('sv').textContent=sl}};
+$('gx').onkeydown=e=>{if(e.target.id==='mt'&&e.key==='Enter'){e.preventDefault();e.target.blur();$('gx').querySelector('[data-men]').click()}};
+function telas(g){
+  const r=(S.r||{})[g],P=aptos(),nm=id=>id===me.id?'Você':esc((r&&r.nm[id])||'?'),n2=id=>id===me.id?'você':nm(id);
+  const tempo=g==='pro'?`<h2 style="margin-top:8px">Tempo da dupla</h2><div class="opts bola">${[[0,'Sem tempo'],[60,'1 minuto'],[120,'2 minutos']].map(([v,x])=>`<button data-tp="${v||'0'}" aria-pressed="${(S.tp||0)===v}">${x}</button>`).join('')}</div><p>${S.tp?'A dupla tenta quantas cartas conseguir.':'Uma carta para cada dupla.'}</p>`:'';
+  const ini=`<button class="sun go" data-vai ${P.length<MIN[g]?'disabled':''}>${r?'Próxima rodada':'Começar'}</button>${P.length<MIN[g]?`<p class="err">Precisa de pelo menos ${MIN[g]} pessoas marcadas e com o jogo aberto.</p>`:''}`+tempo;
+  clearInterval(relo);
+  if(!r){set('gx',ini+`<p>${DESC[g]}</p>`);set('gs','');return}
+  const joga=r.ord.includes(me.id),falta=devem(g,r),corte=`<button data-corta>${Date.now()-corta<3000?'Toque de novo para cancelar':'Cancelar rodada'}</button>`,
+    ganho=Object.entries(r.gn||{}).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`${nm(i)} +${n}`).join(', '),pts=`<p class="gan">${ganho?'Pontos: '+ganho:'Ninguém pontuou nesta.'}</p>`;
+  let h='',s=falta.length?`<p>Falta: ${falta.map(n2).join(', ')}</p>${r.a[me.id]!==undefined||!joga||r.guia===me.id?(Object.keys(r.a).length?'<button data-fecha>Seguir sem esperar</button>':''):''}`:'';
+  const fora='<p>Você está fora desta rodada.</p>';
+  if(g==='sin'){
+    const esca=(x='')=>`<div class="esca"><div class="reta">${x}</div><div class="pont"><span>${esc(r.esc[0])}</span><span>${esc(r.esc[1])}</span></div></div>`,al=`<div class="fundo"><i class="zona" style="left:${r.alvo-20}%;width:40%"></i><i class="zona z2" style="left:${r.alvo-12}%;width:24%"></i><i class="zona z3" style="left:${r.alvo-5}%;width:10%"></i></div>`;
+    if(r.ph==='fim')h=`<h2>O alvo era ${r.alvo}</h2>`+esca(al+Object.entries(r.a).map(([i,v])=>`<b class="pin" style="left:${v}%">${esc((r.nm[i]||'?')[0])}</b>`).join(''))+Object.entries(r.a).map(([i,v])=>`<p>${nm(i)}: <b>${v}</b></p>`).join('')+pts+ini;
+    else if(r.guia===me.id)h=`<h2>Dê uma dica para os outros</h2><p>Só você vê o alvo. Diga uma coisa que fique bem nesse ponto da escala, sem falar número.</p>`+esca(al)+`<p>O alvo está em <b>${r.alvo}</b> de 100.</p>`+corte;
+    else h=joga?`<h2>Ouça a dica de ${nm(r.guia)}</h2><p>Podem discutir. Depois arraste e confirme.</p>`+esca()+`<input id="sl" type="range" min="0" max="100" aria-label="Seu palpite"><div class="big" id="sv" style="text-align:center;font-size:40px"></div><button class="sun go" data-sin>Confirmar palpite</button>`+corte:fora+corte;
+    if(joga&&r.a[me.id]!==undefined&&r.ph!=='fim')s=`<p class="gan">Seu palpite: ${r.a[me.id]}. Dá para mudar até todos confirmarem.</p>`+s;
+  }
+  if(g==='prov'){
+    const q=`<h2 class="perg">Quem é mais provável de ${esc(r.q)}?</h2>`;
+    if(r.ph==='fim'){const c={};Object.values(r.a).forEach(v=>c[v]=(c[v]||0)+1);h=q+`<div class="res"><h2>${r.top.map(nm).join(' e ')}</h2></div>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`<p><b>${nm(i)}</b>: ${n} ${n===1?'voto':'votos'}, de ${Object.entries(r.a).filter(x=>x[1]===i).map(x=>n2(x[0])).join(', ')}</p>`).join('')+pts+ini}
+    else h=q+(joga?`<div class="vt">${r.ord.map(x=>`<button data-v="${esc(x)}" aria-pressed="${r.a[me.id]===x}">${x===me.id?'Eu mesmo':nm(x)}</button>`).join('')}</div>`:fora)+corte;
+  }
+  if(g==='men'){
+    const q=`<h2 class="perg">${esc(r.q)}</h2>`;
+    if(r.ph==='escreve'){h=q+(joga?`<p>Invente uma resposta falsa que pareça verdade.</p><input id="mt" maxlength="60" autocomplete="off" aria-label="Sua mentira" placeholder="Sua mentira"><p id="me2" class="err"></p><button class="sun go" data-men>Enviar mentira</button>`:fora)+corte;if(r.a[me.id]!==undefined)s=`<p class="gan">Enviada: ${esc(r.a[me.id])}</p>`+s}
+    else if(r.ph==='vota')h=q+(joga?`<p>Qual é a verdadeira?</p><div class="lista">${r.ops.map((o,i)=>`<button data-op_="${i}" ${o.w.includes(me.id)?'disabled':''} aria-pressed="${r.a[me.id]===i}">${esc(o.t)}${o.w.includes(me.id)?' (a sua)':''}</button>`).join('')}</div>`:fora)+corte;
+    else h=q+`<div class="res"><p>A verdade é</p><h2>${esc(r.v)}</h2></div>`+r.ops.map((o,i)=>{const v=Object.entries(r.a).filter(x=>x[1]===i).map(x=>n2(x[0]));return o.ok?`<p><b>Acertou:</b> ${v.join(', ')||'ninguém'}</p>`:`<p><b>${esc(o.t)}</b>, mentira de ${o.w.map(n2).join(' e ')}. ${v.length?'Enganou '+v.join(', ')+'.':'Ninguém caiu.'}</p>`}).join('')+pts+ini;
+  }
+  if(g==='quiz'){
+    const q=`<h2 class="perg">${esc(r.q)}</h2>`,my=r.a[me.id];if(!t0[r.k])t0[r.k]=Date.now();
+    if(r.ph==='fim')h=q+`<div class="lista">${r.o.map((o,i)=>`<div class="alt ${i===r.c?'certa':''}">${esc(o)}<small>${Object.entries(r.a).filter(x=>x[1].i===i).map(x=>nm(x[0])).join(', ')}</small></div>`).join('')}</div>${r.pri?`<p>Mais rápido: <b>${nm(r.pri)}</b>, em ${(r.a[r.pri].t/1000).toFixed(1).replace('.',',')} s</p>`:''}`+pts+ini;
+    else h=q+(joga?`<div class="lista">${r.o.map((o,i)=>`<button data-qz="${i}" ${my!==undefined?'disabled':''} aria-pressed="${!!my&&my.i===i}">${esc(o)}</button>`).join('')}</div>`:fora)+corte;
+  }
+  if(g==='pro'){
+    const du=`<h2>${nm(r.da)} ${r.da===me.id?'dá':'dá'} as dicas, ${n2(r.adv)} adivinha</h2>`,u=r.ult,ul=u?`<p class="gan">${u.res==='ok'?'Acertou':u.res==='proib'?'Falou proibida':u.res==='troca'?'Trocou':'Ficou sem acertar'}: ${esc(u.w)}</p>`:'';
+    if(r.ph==='fim')h=`<div class="res ${r.ok?'':'x'}"><h2>${r.tp?(r.ok||0)+(r.ok===1?' acerto':' acertos'):u.res==='ok'?'Acertou!':u.res==='proib'?'Falou palavra proibida!':'Não saiu'}</h2><p>${nm(r.da)} e ${n2(r.adv)}. A última carta era <b>${esc(u.w)}</b>.</p></div>`+pts+ini;
+    else{h=(r.tp?'<div id="ck" class="big" style="font-size:44px;text-align:center"></div>':'')+du+(r.adv===me.id?'<div class="card2"><b class="big">Adivinhe!</b><p>Não olhe o celular dos outros.</p></div>':`<div class="card2 v"><b class="big">${esc(r.w[0])}</b><p>Não pode falar:</p>${r.w[1].split(', ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>${r.da===me.id?'':'<p>Fique de olho. Se sair uma proibida, toque no botão.</p>'}`)
+      +(r.tp?ul:'')+(r.adv===me.id?'':`<button class="sun go" data-c="ok">Acertou</button><div class="vt"><button data-c="proib" style="background:#a32029">Falou proibida</button><button data-c="troca">Trocar carta</button></div>`)+`<button data-c="fim">${r.tp?'Encerrar a vez':'Desistimos dessa'}</button>`+corte;
+      if(r.tp){if(!t0[r.k])t0[r.k]=Date.now();const cl=()=>{const f=Math.max(0,r.tp-Math.floor((Date.now()-t0[r.k])/1000)),c=$('ck');if(c)c.textContent=f;if(!f){clearInterval(relo);const z=S&&S.r&&S.r.pro;if(z&&z.k===r.k&&z.ph!=='fim'&&(r.da===me.id||Date.now()-t0[r.k]>(r.tp+4)*1000))carta('fim')}};relo=setInterval(cl,300);setTimeout(cl)}}
+  }
+  const antes=$('gx')._h;set('gx',h);set('gs',s);
+  if($('sl')&&antes!==h){$('sl').value=sl;$('sv').textContent=sl}
+  if(r.k!==tq&&r.ph!=='fim'){tq=r.k;sl=50;if($('sl')){$('sl').value=50;$('sv').textContent=50}try{navigator.vibrate&&navigator.vibrate(100)}catch(e){}}
+}
+
 /* ---------- tela ---------- */
 function set(i,h){const e=$(i);if(e._h!==h){e._h=h;e.innerHTML=h}}
 function draw(){
@@ -607,14 +1034,15 @@ function draw(){
   $('left').textContent=!S.pl.some(p=>p.w)?'Sai uma palavra para cada um. Você só não vê a sua.':op.length?'Falta descobrir: '+op.map(p=>p.id===me.id?'você':p.n).join(', '):'Todos descobriram. Podem sortear de novo.';
   set('me',`<div class="q big">?</div><div><b>Você</b><br>${pt(sc(m))}</div>${fix?`<div class="fix">${fx(me.id)}</div>`:m.w&&!m.r?`<button data-give>${Date.now()-give<3000?'Tocar de novo':'Desisto'}</button>`:'<span></span>'}${m.w&&m.r?`<div class="got">${m.r==='ok'?'Acertou!':'Desistiu.'} Você era <b>${esc(m.w.n)}</b></div>`:''}`);
   set('list',S.pl.filter(p=>p.id!==me.id).map(p=>`<div class="box pl${on(p.id)?'':' off'}${p.r==='ok'?' ok':''}"><div class="t"><span>${esc(p.n)}</span><i>${on(p.id)?'':'fora do jogo · '}${pt(sc(p))}</i></div>${fix?`<div class="fix">${fx(p.id)}<button data-del="${esc(p.id)}">Tirar da sala</button></div>`:same(p)?'<p>Tem o mesmo nome que você, então a palavra fica escondida.</p>':!p.w?(p.x?'<p>Fora desta rodada</p>':''):p.r?`<div class="note"><b class="big">${esc(p.w.n)}</b><small>${p.r==='ok'?'Acertou!':'Desistiu'}</small></div>`:`<div class="w"><div class="note"><b class="big">${esc(p.w.n)}</b><small>${esc(p.w.d)}</small></div><div class="bt"><button class="sun" data-ok="${esc(p.id)}" data-k="${esc(p.k)}">Acertou</button><button data-sw="${esc(p.id)}" data-k="${esc(p.k)}">Trocar</button></div></div>`}</div>`).join(''));
-  const ig=S.g==='imp';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.g==='imp')===ig));
-  $('gi').classList.toggle('hide',!ig);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',!!(ig&&S.im&&S.im.ph!=='fim'));set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';impostor()}
+  const gg=S.g||'quem',nv=novo(gg),ig=gg!=='quem';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gg));
+  $('jn').textContent=JOGOS[gg];$('jm').textContent=menu?'Fechar':'Trocar de jogo';$('tabs').classList.toggle('hide',!menu);
+  $('gi').classList.toggle('hide',gg!=='imp');$('gw').classList.toggle('hide',!nv);$('tbox').classList.toggle('hide',nv);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',!!(nv?(S.r||{})[gg]&&S.r[gg].ph!=='fim':ig&&S.im&&S.im.ph!=='fim'));set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';nv?telas(gg):impostor()}
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
   const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir da próxima rodada.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
-  $('rt').textContent=S.g==='imp'?'Ranking do Impostor':'Ranking do Quem sou eu?';
+  $('rt').textContent='Ranking: '+JOGOS[S.g||'quem'];
   const o=S.pl.slice().sort((a,b)=>sc(b)-sc(a));
-  set('rank',sc(o[0])?o.map(p=>{const n=1+S.pl.filter(x=>sc(x)>sc(p)).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(sc(p))}</b></div>`}).join(''):`<p>${S.g==='imp'?'Aparece depois da primeira votação.':'Aparece depois do primeiro acerto.'}</p>`);
+  set('rank',sc(o[0])?o.map(p=>{const n=1+S.pl.filter(x=>sc(x)>sc(p)).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(sc(p))}</b></div>`}).join(''):`<p>${(S.g||'quem')==='quem'?'Aparece depois do primeiro acerto.':'Aparece depois dos primeiros pontos.'}</p>`);
 }
 /* voltou de outro app: religa a conexão e pega o que aconteceu enquanto isso */
 async function wake(){try{if(code&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
