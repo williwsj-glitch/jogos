@@ -80,7 +80,8 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .lnk{color:#fff;min-height:44px;display:inline-flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="mqtt.min.js"></script>
+<script>window.mqtt||document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
 </head>
 <body>
 <main id="start">
@@ -94,6 +95,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 
 <main id="room" class="hide">
   <div class="bar"><span>Sala <b id="code" class="big"></b></span><span id="conn" role="status"></span><a id="wa" class="a wa" target="_blank" rel="noopener">Convidar</a></div>
+  <div id="rede" class="box sec hide" role="alert"><p>Este celular está sem conexão com os outros. Se estiver no Wi-Fi, troque para o 4G ou 5G.</p><button id="denovo" class="sun">Tentar de novo</button></div>
   <section id="alone" class="box sec hide"><h2>Chame a turma</h2><p>Toque em Convidar e mande o link no grupo. Quando todos entrarem, é só começar.</p><button id="copy" style="background:var(--blue)">Copiar link</button></section>
   <div class="jogo"><h1 id="jn"></h1><button id="jm" aria-controls="tabs"></button></div>
   <p id="cmd"></p>
@@ -1166,7 +1168,8 @@ Urso de pelúcia|Criança dorme abraçada
 Churrasqueira|Domingo com carvão
 Mangueira|Molha o jardim
 Vaso sanitário|O trono da casa`]};
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],MAX=8;
+/* o último usa a porta comum (443), que Wi-Fi de hotel e parque não bloqueia; usuário e senha são os públicos do serviço */
+const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://public.cloud.shiftr.io',{username:'public',password:'public'}]],MAX=8;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Math.random().toString(36).slice(2,10),clone=o=>JSON.parse(JSON.stringify(o));
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('qs.'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('qs.'+k,JSON.stringify(v))}catch(e){}};
@@ -1593,8 +1596,8 @@ const keep_=()=>put('room',S&&code?{code,S,t:Date.now()}:null);
 const base=()=>'quemsoueu-wsj/v2/'+code;
 function connect(){
   close_();if(!window.mqtt){$('err').textContent='Não carregou a conexão. Confira a internet e abra de novo.';return false}
-  cs=BROKERS.map(url=>{
-    const c=mqtt.connect(url,{clientId:'q'+me.id+uid().slice(0,6),clean:true,connectTimeout:9000,reconnectPeriod:2000,keepalive:20});c.seen=0;
+  cs=BROKERS.map(([url,extra])=>{
+    const c=mqtt.connect(url,{clientId:'q'+me.id+uid().slice(0,6),clean:true,connectTimeout:9000,reconnectPeriod:2000,keepalive:20,...extra});c.seen=0;
     c.on('connect',()=>{c.seen=0;c.subscribe(base()+'/#',{qos:1});ping();conn();
       /* espera o que está no servidor; só manda o meu se for mais novo */
       setTimeout(()=>{if(cs.includes(c)&&c.connected&&S&&S.v>c.seen)c.publish(base()+'/state',JSON.stringify(S),{qos:1,retain:true})},1500)});
@@ -1602,11 +1605,12 @@ function connect(){
       if(t===base()+'/ping'){if(d.id&&d.id!==me.id){const o=on(d.id);peers[d.id]=Date.now();if(!o)draw()}}
       else if(t===base()+'/state'&&Array.isArray(d.pl)&&Array.isArray(d.packs)&&d.v){c.seen=Math.max(c.seen,d.v);take(d)}});
     ['close','offline','error'].forEach(e=>c.on(e,conn));return c});
-  clearInterval(pingT);pingT=setInterval(()=>{ping();draw()},4000);return true;
+  conn();clearInterval(pingT);pingT=setInterval(()=>{ping();conn();draw()},4000);return true;
 }
 function close_(){const o=cs;cs=[];clearInterval(pingT);setTimeout(()=>o.forEach(c=>{try{c.end()}catch(e){}}),600)}
 function pub(k,o,r){const s=JSON.stringify(o);cs.forEach(c=>{if(c.connected)try{c.publish(base()+'/'+k,s,{qos:1,retain:!!r})}catch(e){}})}
-const ping=()=>pub('ping',{id:me.id}),conn=()=>$('conn').textContent=cs.some(c=>c.connected)?'':'Conectando…';
+const ping=()=>pub('ping',{id:me.id}),SEM='Este celular não conseguiu conectar. Se estiver no Wi-Fi, troque para o 4G ou 5G e tente de novo.';
+let caiu=0;const conn=()=>{const ok=cs.some(c=>c.connected);if(ok)caiu=0;else if(!caiu)caiu=Date.now();$('conn').textContent=ok?'':'Conectando…';$('rede').classList.toggle('hide',ok||Date.now()-caiu<12000)};
 const on=id=>id===me.id||Date.now()-(peers[id]||0)<15000;
 
 /* ---------- entrar e sair ---------- */
@@ -1621,7 +1625,7 @@ function join(c){
   c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!nameOk())return;if(c.length!==4){$('err').textContent='O código tem 4 letras ou números.';return}
   const r=get('room',null);open_(c,r&&r.code===c&&r.S&&Date.now()-r.t<6048e5?r.S:null);if(!code)return;
   if(S&&!mine())S=null;draw();
-  if(!S){$('err').textContent='Entrando na sala…';clearTimeout(joinT);joinT=setTimeout(()=>{if(!S)out('Sala não encontrada. Confira o código ou crie uma nova.')},15000)}
+  if(!S){$('err').textContent='Entrando na sala…';clearTimeout(joinT);joinT=setTimeout(()=>{if(!S)out(cs.some(c=>c.connected)?'Sala não encontrada. Confira o código ou crie uma nova.':SEM)},15000)}
 }
 function out(m){clearTimeout(joinT);close_();code=null;S=null;keep();history.replaceState(null,'',location.pathname);lobby();draw();$('err').textContent=m||''}
 let want='';
@@ -1640,6 +1644,7 @@ $('draw').onclick=()=>{
   sure=0;const ws={},no=[];S.pl.filter(p=>!p.x).forEach(p=>{ws[p.id]=word(S,no);no.push(ws[p.id].n)});if(!no.length)return;act({op:'all',ws,rd:S.rd||0});scrollTo({top:0,behavior:'smooth'});
 };
 twice($('leave'),'Toque de novo para sair',()=>{act({op:'del',who:me.id});out()});
+$('denovo').onclick=()=>{caiu=0;connect();conn()};
 $('fix').onclick=()=>{fix=!fix;draw()};
 $('packs').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const n=S.packs.includes(k)?S.packs.filter(x=>x!==k):[...S.packs,k];if(n.length)act({op:'packs',packs:n})};
 $('list').onclick=e=>{const d=e.target.dataset;if(d.ok)act({op:'ok',who:d.ok,k:d.k});else if(d.sw)act({op:'swap',who:d.sw,k:d.k,w:word(S)});else if(d.d)act({op:'pts',who:d.who,d:+d.d,g:S.g});else if(d.dono)act({op:'dono',who:d.dono,de:me.id});else if(d.del)act({op:'del',who:d.del})};
