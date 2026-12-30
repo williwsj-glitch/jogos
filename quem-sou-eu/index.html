@@ -49,6 +49,10 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 #sl{min-height:56px;padding:0;background:transparent;accent-color:var(--sun);touch-action:none}
 .cron{width:min(100%,280px);aspect-ratio:1;border-radius:50%;margin:0 auto;font:400 44px "Lilita One",Rubik,sans-serif;background:#0a7a3e;border:8px solid #fff;touch-action:none;user-select:none;-webkit-user-select:none}.cron.para{background:#b3202c}
 .mostra{font-size:64px;text-align:center;font-variant-numeric:tabular-nums}.alt.cr{grid-template-columns:minmax(0,1fr) auto;align-items:center}.alt.cr b{font-size:24px}.alt.cr small{grid-column:1/-1}
+.q4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:var(--deep);padding:8px;border-radius:16px}.q4 button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--blue);opacity:1!important}.f0,.q4 .f0{background:#ffcc3d}.f1,.q4 .f1{background:#e8452f}.q4 .u{box-shadow:inset 0 0 0 4px #fff9}.q4 .w{box-shadow:0 0 0 4px #fff}.bola4{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-4px}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.nav>*{aspect-ratio:1;min-height:0;padding:0;border-radius:6px;background:#0a4f8a;opacity:1!important;display:grid;place-items:center;border:0}.nav button:not(:disabled){background:#1585dd}.nav .nv{background:#b9c6d2}.nav .ag{background:radial-gradient(circle,#fff 24%,#0a3558 27%)!important}.nav .ac{background:#f08a24!important}.nav .af{background:#b3202c!important}.nav .ac::after,.nav .af::after{content:"\2715";font-weight:700;font-style:normal;font-size:18px;color:#fff}.nav .u{box-shadow:0 0 0 3px #fff}
+.pal{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px}.l5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:4px}.l5 i{aspect-ratio:1;border-radius:6px;background:var(--deep);display:grid;place-items:center;font:400 26px "Lilita One",Rubik,sans-serif}.at i{box-shadow:inset 0 0 0 2px #fff}.mini i{font-size:11px;border-radius:3px}.mini .l5{gap:2px;margin-bottom:2px}
+.l5 .c2,.tec .c2{background:#0a8a45}.l5 .c1,.tec .c1{background:#ffcc3d;color:var(--ink)}.l5 .c0{background:#5b6b7a}.tec .c0{background:#04243f;opacity:.55}.tec div{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.tec button{flex:1;max-width:44px;padding:0;min-height:50px;font-size:18px;border-radius:8px}
 .card2{border:3px dashed rgba(255,255,255,.6);border-radius:18px;padding:18px;display:grid;gap:8px;justify-items:center;text-align:center}.card2 b{font-size:38px}.card2.v{background:#fff;color:var(--ink);border:0}.card2 span{font-size:22px;font-weight:600;color:#a32029}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:6px}
 .tabs button{background:transparent;font-size:18px;padding:0 6px}.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -85,7 +89,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 </head>
 <body>
 <main id="start">
-  <div class="sec"><h1>Jogos da fila</h1><p>Oito jogos: Quem sou eu?, Impostor, Sintonia, Quem é mais provável, Mentira na certa, Palavra proibida, Quiz e Crava o tempo.</p><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
+  <div class="sec"><h1>Jogos da fila</h1><p>Onze jogos, três deles para jogar em 2: Quem sou eu?, Impostor, Sintonia, Quem é mais provável, Mentira na certa, Palavra proibida, Quiz, Crava o tempo, Batalha naval, Quatro em linha e Duelo de palavras.</p><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
   <label class="sec" for="name"><h2>Seu nome</h2><input id="name" maxlength="12" autocomplete="nickname" placeholder="Digite seu nome"></label>
   <p id="err" class="err" role="alert"></p>
   <button id="enter" class="sun go"></button>
@@ -1854,15 +1858,33 @@ Em que cidade acontece o desfile da Sapucaí?|Rio de Janeiro|São Paulo|Salvador
 Que festa de Parintins tem bois rivais?|Festival Folclórico|Oktoberfest|Círio de Nazaré|Carnaval
 Em que cidade acontece a maior Oktoberfest do Brasil?|Blumenau|Gramado|Joinville|Curitiba`.split('\n').map(l=>l.split('|'));
 
-const JOGOS={quem:'Quem sou eu?',imp:'Impostor',sin:'Sintonia',prov:'Quem é mais provável',men:'Mentira na certa',pro:'Palavra proibida',quiz:'Quiz',tempo:'Crava o tempo'};
-const MIN={sin:2,prov:3,men:3,pro:3,quiz:2,tempo:2},BANCO={tempo:[3,4,5,6,7,8,9,10,10,11,12,13,14,15,17,20,4.5,6.5,7.5,8.5,12.5],sin:ESC,prov:PROV,men:MEN,pro:PRO,quiz:QUIZ};
+const JOGOS={quem:'Quem sou eu?',imp:'Impostor',sin:'Sintonia',prov:'Quem é mais provável',men:'Mentira na certa',pro:'Palavra proibida',quiz:'Quiz',tempo:'Crava o tempo',nav:'Batalha naval',q4:'Quatro em linha',pal:'Duelo de palavras'};
+const DUO=['nav','q4','pal'],PAL='AMIGO ANEXO ANTES ARDOR AREIA ARROZ AVISO BAILE BAIXO BALDE BANCO BANHO BARCO BARRO BEIJO BICHO BINGO BLUSA BOLHA BOLSA BOMBA BRACO BRASA BRAVO BREVE BRIGA BROTO BRUXA BUSCA CABRA CACAU CAIXA CALDA CALDO CALMA CAMPO CANAL CANTO CAPIM CARNE CARRO CARTA CASAL CASCA CAUSA CERCA CERTO CHAVE CHEFE CHEIO CHORO CHUVA CINCO CINTO CINZA CIRCO CISNE CLARA CLARO CLIMA COBRA COISA CONTA CORAL CORDA CORPO CORTE COSTA COURO COUVE CREME CRISE CRUEL CUECA CULPA CURSO CURVA DANCA DENTE DIETA DISCO DOCES DRAMA DUPLA DURAR ELITE EMAIL ENFIM ENTRE EPOCA ERRAR ETAPA EXAME FAIXA FALAR FALSO FAROL FATIA FEIRA FELIZ FERRO FESTA FICHA FILHO FIRME FOGAO FOLGA FOLHA FONTE FORCA FORMA FORNO FORTE FOSSO FRASE FREIO FRUTA FUGIR FUNDO GARFO GARRA GASTO GEADA GELAR GENTE GESTO GLOBO GOLPE GOSTO GRADE GRAMA GRAVE GREVE GRITO GRUPO HASTE HORTA HOTEL IDADE IDEAL IGUAL JOVEM JUNHO JUNTO JUSTO LABIO LAGOA LANCE LARGO LEGAL LENDA LENHA LENTO LETRA LIMPO LINHA LISTA LIVRO LONGE LOUCO LOUSA LUGAR LUTAR MACIO MAGIA MAIOR MALHA MANGA MANHA MANSO MARCA MARCO MASSA MELAO MENOR MESMO METAL METRO MILHO MINHA MOEDA MOLHO MONTE MORAL MORRO MOSCA MOTOR MUDAR MUNDO MUSEU NADAR NARIZ NATAL NAVIO NERVO NINHO NOITE NOIVA NOSSO NUVEM ONTEM OSTRA OUTRO PADRE PAGAR PALCO PALHA PALMA PAPEL PARAR PARTE PASSO PASTA PAUSA PAVAO PEDIR PEDRA PEITO PEIXE PENTE PERNA PERTO PESCA PIADA PIANO PILHA PINGA PINGO PINHO PIZZA PLANO PODER POEMA POLVO PONTE PORCO PORTA POSTO POUCO PRAIA PRATA PRATO PREGO PRESO PRETO PRIMO PROVA PULAR PULGA PUNHO QUEDA QUILO RAMPA RAPAZ RASPA REGRA RESTO RITMO ROCHA RODAR ROSTO ROUPA RUMOR SABOR SALSA SANTO SECAR SELVA SENHA SERRA SINAL SOBRA SOGRA SOGRO SOLTA SONHO SOPRO SUBIR SURFE TAMPA TARDE TECLA TELHA TEMPO TENDA TENIS TERNO TERRA TEXTO TIGRE TINTA TOSSE TRAMA TREZE TRIGO TROCA TRONO TURMA TURNO UNHAS VAGAO VALOR VAPOR VARAL VAZIO VELHO VENDA VENTO VERDE VERSO VESPA VIDRO VINHO VINTE VIOLA VISTO VITAL VIVER VOLTA ZEBRA'.split(' ');
+const MIN={sin:2,prov:3,men:3,pro:3,quiz:2,tempo:2,nav:2,q4:2,pal:2},BANCO={nav:[0],q4:[0],pal:PAL,tempo:[3,4,5,6,7,8,9,10,10,11,12,13,14,15,17,20,4.5,6.5,7.5,8.5,12.5],sin:ESC,prov:PROV,men:MEN,pro:PRO,quiz:QUIZ};
 const novo=g=>g in MIN,limpo=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(o|a|os|as|um|uma) /,'');
 const ponto=(s,id,g,n)=>{const p=s.pl.find(p=>p.id===id);if(p&&n){p.o=p.o||{};p.o[g]=(p.o[g]||0)+n;const r=s.r[g];r.gn=r.gn||{};r.gn[id]=(r.gn[id]||0)+n}};
 const hash=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return h};
 /* quem ainda precisa responder nesta etapa */
-const devem=(g,r)=>r.ph==='fim'||r.ph==='resp'||g==='pro'?[]:r.ord.filter(x=>r.a[x]===undefined&&!(g==='sin'&&x===r.guia));
+const devem=(g,r)=>r.ph==='fim'||r.ph==='resp'||g==='pro'||g==='q4'||g==='pal'||(g==='nav'&&r.ph==='joga')?[]:r.ord.filter(x=>r.a[x]===undefined&&!(g==='sin'&&x===r.guia));
 const notaSin=(r,v)=>{const d=Math.abs(v-r.alvo);return d<=5?3:d<=12?2:d<=20?1:0};
+/* duelos: um contra o outro */
+const outro=(r,id)=>r.ord.find(x=>x!==id);
+const vence=(s,g,id)=>{const r=s.r[g];r.ph='fim';r.win=id;if(id)ponto(s,id,g,1)};
+function linha4(b,i){const x=i%7,y=(i-x)/7,c=b[i];for(const[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){const L=[i];for(const s of[1,-1])for(let k=1;k<4;k++){const X=x+dx*k*s,Y=y+dy*k*s;if(X<0||Y<0||X>6||Y>5||b[Y*7+X]!==c)break;L.push(Y*7+X)}if(L.length>3)return L}return 0}
+/* 2 = lugar certo, 1 = tem em outro lugar, 0 = não tem */
+function cores5(p,w){const r=[0,0,0,0,0],s=[...w];[...p].forEach((c,i)=>{if(s[i]===c){r[i]=2;s[i]=''}});[...p].forEach((c,i)=>{if(!r[i]){const j=s.indexOf(c);if(j>=0){r[i]=1;s[j]=''}}});return r}
+function lance(s,a){
+  const g=a.g,r=s.r[g];if(!r.ord.includes(a.who))return false;
+  if(g==='q4'){if(r.vez!==a.who||r.n!==a.n)return false;let i=-1;for(let y=5;y>=0;y--)if(r.b[y*7+a.c]==='.'){i=y*7+a.c;break}if(i<0)return false;
+    r.b=r.b.slice(0,i)+r.ord.indexOf(a.who)+r.b.slice(i+1);r.n++;r.ul=i;const L=linha4(r.b,i);if(L){r.wl=L;vence(s,g,a.who)}else if(r.n===42)vence(s,g,'');else r.vez=outro(r,a.who);return true}
+  if(g==='nav'){if(r.ph!=='joga'||r.vez!==a.who)return false;const T=r.t[a.who],o=outro(r,a.who);if(T.includes(a.c))return false;T.push(a.c);const h=r.sh[o].some(b=>b.includes(a.c));
+    r.ul={who:a.who,c:a.c,h,af:h&&r.sh[o].find(b=>b.includes(a.c)).every(c=>T.includes(c))};if(r.sh[o].every(b=>b.every(c=>T.includes(c))))vence(s,g,a.who);else if(!h)r.vez=o;return true}
+  if(g==='pal'){const L=r.p[a.who];if(L.length!==a.i||L.length>5||L.includes(r.w))return false;L.push(a.w);if(a.w===r.w||L.length===6)r.tf[a.who]=a.t;
+    if(r.ord.every(x=>r.tf[x]!==undefined)){const n=x=>r.p[x].includes(r.w)?r.p[x].length:9,[x,y]=r.ord,d=n(x)-n(y)||(n(x)===9?0:r.tf[x]-r.tf[y]);vence(s,g,d<0?x:d>0?y:'')}return true}
+  return false;
+}
 function avanca(s,g){
+  if(g==='nav'){const r=s.r.nav;if(r.ph==='arruma'&&r.ord.every(x=>r.a[x])){r.sh=r.a;r.a={};r.ph='joga'}return}
   if(s.r[g].ph==='resp')return;
   const r=s.r[g],A=Object.entries(r.a);
   if(g==='men'&&r.ph==='escreve'){
@@ -1878,12 +1900,13 @@ function avanca(s,g){
 }
 function aplica(s,a){
   s.r=s.r||{};s.rn=s.rn||{};s.uz=s.uz||{};const g=a.g,r=s.r[g];
-  if(a.op==='r0'){if(r&&r.ph!=='fim')return false;if((s.rn[g]||0)!==a.n)return false;s.rn[g]=a.n+1;s.r[g]={k:a.id,a:{},...a.r};s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.floor(BANCO[g].length*(g==='quiz'?.9:.8)));return true}
+  if(a.op==='r0'){if(r&&r.ph!=='fim')return false;if((s.rn[g]||0)!==a.n)return false;s.rn[g]=a.n+1;s.r[g]={k:a.id,a:{},...a.r};s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.max(1,Math.floor(BANCO[g].length*(g==='quiz'?.9:.8))));return true}
   if(!r||r.k!==a.k)return false;
   if(a.op==='rc'){if(r.ph==='fim')return false;delete s.r[g];return true}
   if(r.ph!==a.ph)return false;
   if(a.op==='prox'){if(g!=='quiz'||r.ph!=='resp'||r.n!==a.n)return false;if(!(r.n<r.tot)||!a.nq){r.ph='fim';return true}Object.assign(r,a.nq,{n:r.n+1,a:{},ph:'joga',pri:''});s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.floor(BANCO[g].length*.9));return true}
   if(r.ph==='resp')return false;
+  if(a.op==='lance')return lance(s,a);
   if(a.op==='rf'){if(a.n!==undefined&&a.n!==r.n)return false;if(!Object.keys(r.a).length)return false;avanca(s,g);return true}
   if(a.op==='rp'){if(!r.ord.includes(a.who)||(g==='sin'&&a.who===r.guia)||((g==='quiz'||g==='tempo')&&r.a[a.who]!==undefined)||(g==='quiz'&&a.v.n!==undefined&&a.v.n!==r.n))return false;
     if(g==='men'&&r.ph==='vota'&&(!r.ops[a.v]||r.ops[a.v].w.includes(a.who)))return false;
@@ -1926,7 +1949,7 @@ function apply(s,a){
   if(a.op==='tv'){if((s.tv||'some')===a.v)return false;s.tv=a.v;return true}
   if(a.op==='qc'){if(!['qn','qt'].includes(a.c)||s[a.c]===a.v)return false;s[a.c]=a.v;return true}
   if(a.op==='tp'){if((s.tp||0)===a.v)return false;s.tp=a.v;return true}
-  if(['r0','rc','rf','rp','carta','prox'].includes(a.op))return aplica(s,a);
+  if(['r0','rc','rf','rp','carta','prox','lance'].includes(a.op))return aplica(s,a);
   if(!p)return false;
   if(a.op==='swap'){if(p.k!==a.k||p.r)return false;deal(s,p,a.w);return true}
   if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k||p.r||!p.w)return false;p.r=a.op;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};return true}
@@ -2063,6 +2086,9 @@ const DESC={sin:'Uma pessoa vê onde está o alvo na escala e dá uma dica em vo
  men:'Cada um inventa uma resposta falsa. Depois todos tentam achar a verdadeira. Acertar vale 2 pontos, e cada pessoa que cair na sua mentira vale 1.',
  pro:'Um dá dicas e o outro adivinha, sem falar as palavras proibidas. Os demais veem a carta e fiscalizam.',
  tempo:'Sai um tempo, por exemplo 10 segundos. Cada um liga o próprio cronômetro e para quando achar que deu. O mais perto ganha 3 pontos, e cravar vale 2 a mais.',
+ nav:'Só para 2. Cada um esconde quatro navios no próprio celular e tenta afundar os do outro. Acertou, atira de novo.',
+ q4:'Só para 2. Toque na coluna para soltar a ficha. Ganha quem alinhar quatro primeiro: deitado, em pé ou na diagonal.',
+ pal:'Só para 2. Os dois procuram a mesma palavra de 5 letras, em até 6 tentativas. Ganha quem usar menos. No empate, o mais rápido.',
  quiz:'Uma partida com número certo de perguntas e um campeão no final. Acertar vale 2 pontos, e o mais rápido ganha 1 a mais.'};
 let menu=false,sl=50,t0={},corta=0,relo=0,tq=0,tq2=0;
 const pega=(g,mais=[])=>{const B=BANCO[g],u=new Set([...((S.uz||{})[g]||[]),...mais]);let L=B.map((_,i)=>i).filter(i=>!u.has(i));if(!L.length)L=B.map((_,i)=>i);return L[Math.floor(Math.random()*L.length)]};
@@ -2070,12 +2096,18 @@ const mist=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const aptos=()=>S.pl.filter(p=>on(p.id)&&!p.x);
 const perg=b=>{const o=mist(b.slice(1));return{q:b[0],o,c:o.indexOf(b[1])}},qk=r=>r.k+'/'+(r.n||1);
 function proxima(){const r=S.r.quiz,ix=pega('quiz');act({op:'prox',g:'quiz',k:r.k,ph:r.ph,n:r.n,ix,nq:r.n<r.tot?perg(QUIZ[ix]):0})}
+let frota=null,dig='',duo_='';
+function sorteiaFrota(){const L=[],u=new Set();for(const n of[4,3,3,2]){for(;;){const h=Math.random()<.5,x=Math.floor(Math.random()*(h?9-n:8)),y=Math.floor(Math.random()*(h?8:9-n)),c=[...Array(n)].map((_,i)=>h?y*8+x+i:(y+i)*8+x);if(c.some(i=>u.has(i)))continue;c.forEach(i=>{const X=i%8,Y=(i-X)/8;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(X+a>=0&&X+a<8&&Y+b>=0&&Y+b<8)u.add((Y+b)*8+X+a)});L.push(c);break}}return L}
+const falta2=(g,P)=>DUO.includes(g)?P.length!==2:P.length<MIN[g];
 function comeca(g){
-  const P=aptos();if(P.length<MIN[g])return;const ix=pega(g),b=BANCO[g][ix],n=(S.rn||{})[g]||0,L=P.length,r={ord:P.map(p=>p.id),nm:Object.fromEntries(P.map(p=>[p.id,p.n])),ph:'joga'};
+  const P=aptos();if(falta2(g,P))return;const ix=pega(g),b=BANCO[g][ix],n=(S.rn||{})[g]||0,L=P.length,r={ord:P.map(p=>p.id),nm:Object.fromEntries(P.map(p=>[p.id,p.n])),ph:'joga'};
   if(g==='sin')Object.assign(r,{guia:P[n%L].id,alvo:5+Math.floor(Math.random()*91),esc:b});
   if(g==='tempo')Object.assign(r,{alvo:b,tv:S.tv||'some'});
   if(g==='prov')r.q=b;
   if(g==='men')Object.assign(r,{q:b[0],v:b[1],ph:'escreve'});
+  if(g==='q4')Object.assign(r,{b:'.'.repeat(42),n:0,vez:P[n%2].id});
+  if(g==='nav')Object.assign(r,{ph:'arruma',vez:P[n%2].id,t:{[P[0].id]:[],[P[1].id]:[]}});
+  if(g==='pal')Object.assign(r,{w:b,p:{[P[0].id]:[],[P[1].id]:[]},tf:{}});
   if(g==='quiz')Object.assign(r,perg(b),{n:1,tot:S.qn||10,tq:S.qt??20});
   if(g==='pro')Object.assign(r,{da:P[n%L].id,adv:P[(n+1+Math.floor(n/L)%(L-1))%L].id,w:b,cn:0,tp:S.tp||0});
   sl=50;act({op:'r0',g,n,ix,r});scrollTo({top:0,behavior:'smooth'});
@@ -2090,6 +2122,11 @@ $('gw').onclick=e=>{
   else if(d.v)R(d.v);
   else if(d.op_)R(+d.op_);
   else if(d.qz)R({i:+d.qz,n:r.n,t:Date.now()-(t0[qk(r)]||Date.now())});
+  else if(d.col)act({op:'lance',g,k:r.k,ph:r.ph,who:me.id,c:+d.col,n:r.n});
+  else if(d.tiro)act({op:'lance',g,k:r.k,ph:r.ph,who:me.id,c:+d.tiro});
+  else if('frota'in d){frota={k:r.k,s:sorteiaFrota()};draw()}
+  else if('zarpar'in d)R(frota.s);
+  else if(d.tecla){const p=r.p[me.id];if(d.tecla==='<')dig=dig.slice(0,-1);else if(d.tecla==='ok'){if(dig.length===5){const w=dig;dig='';act({op:'lance',g,k:r.k,ph:r.ph,who:me.id,w,i:p.length,t:Date.now()-(t0[r.k]||Date.now())})}}else if(dig.length<5)dig+=d.tecla;draw()}
   else if('prox'in d)proxima();
   else if(d.qn)act({op:'qc',c:'qn',v:+d.qn});
   else if(d.qt)act({op:'qc',c:'qt',v:+d.qt});
@@ -2113,12 +2150,12 @@ $('gx').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cr
 function telas(g){
   const r=(S.r||{})[g],P=aptos(),nm=id=>id===me.id?'Você':esc((r&&r.nm[id])||'?'),n2=id=>id===me.id?'você':nm(id);
   const tempo=g==='pro'?`<h2 style="margin-top:8px">Tempo da dupla</h2><div class="opts bola">${[[0,'Sem tempo'],[60,'1 minuto'],[120,'2 minutos']].map(([v,x])=>`<button data-tp="${v||'0'}" aria-pressed="${(S.tp||0)===v}">${x}</button>`).join('')}</div><p>${S.tp?'A dupla tenta quantas cartas conseguir.':'Uma carta para cada dupla.'}</p>`:g==='tempo'?`<h2 style="margin-top:8px">Cronômetro</h2><div class="opts bola">${[['some','Some depois de 2 s'],['cego','Escondido'],['ve','Sempre aparece']].map(([v,x])=>`<button data-tv="${v}" aria-pressed="${(S.tv||'some')===v}">${x}</button>`).join('')}</div>`:g==='quiz'?`<h2 style="margin-top:8px">Perguntas por partida</h2><div class="opts bola">${[5,10,15,20].map(v=>`<button data-qn="${v}" aria-pressed="${(S.qn||10)===v}">${v}</button>`).join('')}</div><h2 style="margin-top:8px">Tempo para responder</h2><div class="opts bola">${[[10,'10 s'],[20,'20 s'],[30,'30 s'],[0,'Sem tempo']].map(([v,x])=>`<button data-qt="${v}" aria-pressed="${(S.qt??20)===v}">${x}</button>`).join('')}</div>`:'';
-  const ini=`<button class="sun go" data-vai ${P.length<MIN[g]?'disabled':''}>${g==='quiz'?(r?'Nova partida':'Começar partida'):r?'Próxima rodada':'Começar'}</button>${P.length<MIN[g]?`<p class="err">Precisa de pelo menos ${MIN[g]} pessoas marcadas e com o jogo aberto.</p>`:''}`+tempo;
+  const ini=`<button class="sun go" data-vai ${falta2(g,P)?'disabled':''}>${g==='quiz'||DUO.includes(g)?(r?'Nova partida':'Começar partida'):r?'Próxima rodada':'Começar'}</button>${DUO.includes(g)&&P.length>2?'<p class="err">É um contra o outro. Deixe só 2 nomes marcados aqui embaixo.</p>':P.length<MIN[g]?`<p class="err">Precisa de pelo menos ${MIN[g]} pessoas marcadas e com o jogo aberto.</p>`:''}`+tempo;
   clearInterval(relo);
   if(!r){set('gx',ini+`<p>${DESC[g]}</p>`);set('gs','');return}
   const joga=r.ord.includes(me.id),falta=devem(g,r),corte=`<button data-corta>${Date.now()-corta<3000?'Toque de novo para cancelar':'Cancelar rodada'}</button>`,
     ganho=Object.entries(r.gn||{}).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`${nm(i)} +${n}`).join(', '),pts=`<p class="gan">${ganho?'Pontos: '+ganho:'Ninguém pontuou nesta.'}</p>`;
-  let h='',s=falta.length?`<p>Falta: ${falta.map(n2).join(', ')}</p>${r.a[me.id]!==undefined||!joga||r.guia===me.id?(Object.keys(r.a).length?'<button data-fecha>Seguir sem esperar</button>':''):''}`:'';
+  let h='',s=falta.length?`<p>Falta: ${falta.map(n2).join(', ')}</p>${g!=='nav'&&(r.a[me.id]!==undefined||!joga||r.guia===me.id)?(Object.keys(r.a).length?'<button data-fecha>Seguir sem esperar</button>':''):''}`:'';
   const fora='<p>Você está fora desta rodada.</p>';
   if(g==='sin'){
     const esca=(x='')=>`<div class="esca"><div class="reta">${x}</div><div class="pont"><span>${esc(r.esc[0])}</span><span>${esc(r.esc[1])}</span></div></div>`,al=`<div class="fundo"><i class="zona" style="left:${r.alvo-20}%;width:40%"></i><i class="zona z2" style="left:${r.alvo-12}%;width:24%"></i><i class="zona z3" style="left:${r.alvo-5}%;width:10%"></i></div>`;
@@ -2134,6 +2171,25 @@ function telas(g){
     else if(!joga)h=`<h2 class="perg">Pare em ${al} segundos</h2>`+fora+corte;
     else if(v!==undefined)h=`<h2 class="perg">Pare em ${al} segundos</h2><p class="gan">Você já parou. O seu tempo aparece quando todos terminarem.</p>`+corte;
     else{h=`<h2 class="perg">Pare em <span style="white-space:nowrap">${al} segundos</span></h2><div id="ck" class="big mostra">0,00</div><button class="cron ${roda?'para':''}" data-cron>${roda?'Parar':'Começar'}</button><p>${r.tv==='ve'?'O tempo fica na tela.':r.tv==='cego'?'O tempo não aparece. Conte de cabeça.':'O tempo some depois de 2 segundos. Continue de cabeça.'} Só tem uma chance.</p>`+(roda?'':corte);tq2=roda?()=>{const e=$('ck'),d=performance.now()-cron.t;if(e)e.textContent=r.tv==='ve'||(r.tv==='some'&&d<2000)?seg(d):'?'}:0}
+  }
+  if(DUO.includes(g)){
+    const o=joga?outro(r,me.id):r.ord[1],eu=joga?me.id:r.ord[0],minha=r.vez===me.id,fim=r.ph==='fim',ga=fim?`<div class="res ${r.win===me.id||!joga&&r.win?'':'x'}"><h2>${!r.win?'Empate!':r.win===me.id?'Você ganhou!':nm(r.win)+' ganhou!'}</h2></div>`:'',vz=`<h2>${minha?'Sua vez':'Vez de '+n2(r.vez)}</h2>`;
+    if(g==='q4')h=(fim?ga:vz)+`<div class="q4">${[...r.b].map((c,i)=>`<button data-col="${i%7}" aria-label="Coluna ${i%7+1}" ${minha&&!fim?'':'disabled'} class="f${c==='.'?'':c}${r.wl&&r.wl.includes(i)?' w':r.ul===i?' u':''}"></button>`).join('')}</div><p><i class="bola4 f0"></i> ${nm(r.ord[0])} &nbsp; <i class="bola4 f1"></i> ${nm(r.ord[1])}</p>`+(fim?ini:corte);
+    if(g==='nav'){
+      const mapa=(sh,T,ver,at)=>`<div class="nav">${[...Array(64)].map((_,i)=>{const b=sh&&sh.find(b=>b.includes(i)),t=T.includes(i),af=b&&b.every(c=>T.includes(c));return`<${at?'button':'i'} ${at?`data-tiro="${i}" aria-label="Linha ${Math.floor(i/8)+1}, coluna ${i%8+1}" ${t||!minha?'disabled':''}`:''} class="${t?(b?(af?'af':'ac'):'ag'):''}${b&&ver?' nv':''}${r.ul&&r.sh&&r.ul.c===i&&(r.ul.who===eu)===(sh===r.sh[o])?' u':''}"></${at?'button':'i'}>`}).join('')}</div>`,
+        sobra=(sh,T)=>sh.filter(b=>!b.every(c=>T.includes(c))).length;
+      if(r.ph==='arruma'){if(!frota||frota.k!==r.k)frota={k:r.k,s:sorteiaFrota()};const p=r.a[me.id];h=joga?`<h2>Seus navios</h2>`+mapa(p||frota.s,[],1)+(p?'<p class="gan">Frota pronta. Esperando o outro.</p>':'<button data-frota>Mudar os lugares</button><button class="sun go" data-zarpar>Pronto</button>')+corte:fora+corte;s=''}
+      else{const u=r.ul,m=u?`<p class="gan">${nm(u.who)}: ${u.h?(u.af?'afundou um navio!':'acertou!'):'água.'}</p>`:'';
+        h=joga?(fim?ga:vz)+m+`<h2>Mar de ${nm(o)}</h2>`+mapa(r.sh[o],r.t[eu],fim,!fim)+`<p>Faltam ${sobra(r.sh[o],r.t[eu])} de 4 navios.</p><h2>Seu mar</h2>`+mapa(r.sh[eu],r.t[o],1)+`<p>Você ainda tem ${sobra(r.sh[eu],r.t[o])} de 4.</p>`+(fim?ini:corte):(fim?ga:vz+fora)+(fim?ini:corte)}
+    }
+    if(g==='pal'){
+      if(!t0[r.k]){t0[r.k]=Date.now();dig=''}const L=r.p[eu],acabou=r.tf[eu]!==undefined,K={};L.forEach(p=>cores5(p,r.w).forEach((c,i)=>K[p[i]]=Math.max(K[p[i]]??0,c)));
+      const lin=(p,l)=>{const c=p?cores5(p,r.w):[];return`<div class="l5">${[0,1,2,3,4].map(i=>`<i class="${p?'c'+c[i]:''}">${l?(p||'')[i]||'':''}</i>`).join('')}</div>`};
+      const meu=[...Array(6)].map((_,i)=>L[i]?lin(L[i],1):i===L.length&&!acabou&&!fim?`<div class="l5 at">${[0,1,2,3,4].map(j=>`<i>${dig[j]||''}</i>`).join('')}</div>`:lin(0,1)).join(''),dele=`<div class="mini">${[...Array(6)].map((_,i)=>lin(r.p[o][i],fim)).join('')}</div>`;
+      h=joga||fim?(fim?ga+`<p>A palavra era <b>${r.w}</b>. ${r.ord.map(x=>`${nm(x)}: ${r.p[x].includes(r.w)?r.p[x].length+(r.p[x].length===1?' tentativa':' tentativas'):'não achou'}`).join('. ')}.</p>`:`<h2>${acabou?(L.includes(r.w)?'Você achou!':'Acabaram as tentativas')+' Esperando '+nm(o):'Descubra a palavra'}</h2>`)+`<div class="pal"><div>${meu}</div><div><p>${nm(o)}</p>${dele}</div></div>`
+        +(fim?ini:(acabou?'':`<div class="tec">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((x,i)=>`<div>${[...x].map(c=>`<button data-tecla="${c}" class="${K[c]===undefined?'':'c'+K[c]}">${c}</button>`).join('')}${i===2?'<button data-tecla="<" aria-label="Apagar">⌫</button>':''}</div>`).join('')}</div><button class="sun go" data-tecla="ok" ${dig.length<5?'disabled':''}>Tentar</button><p>Verde: lugar certo. Amarelo: tem, mas em outro lugar. Sem acentos.</p>`)+corte):fora+corte;
+    }
+    const v=r.k+(r.n||'')+(r.ul&&r.ul.c||'')+r.vez;if(!fim&&minha&&g!=='pal'&&r.ph==='joga'&&v!==duo_){duo_=v;try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}}
   }
   if(g==='prov'){
     const q=`<h2 class="perg">Quem é mais provável de ${esc(r.q)}?</h2>`;
