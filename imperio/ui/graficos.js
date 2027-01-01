@@ -1,0 +1,14 @@
+// Gráficos simples em SVG: linha com área e barras de ganho e perda.
+import { dinheiro, dataTxt } from '../motor/util.js';
+export function linha(ds, f, { alt = 150, larg = 340, fmt = v => dinheiro(v, 1), zero = false, cor = 'var(--verde)', nome = 'Gráfico' } = {}) {
+  if (ds.length < 2) return '<p class="vazio">O gráfico aparece depois de alguns dias.</p>';
+  const v = ds.map(f); let a = Math.min(...v, zero ? 0 : Infinity), b = Math.max(...v, zero ? 0 : -Infinity); if (b - a < 1e-9) { a -= 1; b += 1 } const m = (b - a) * .08; b += m; a -= a < 0 || !zero ? m : 0;
+  const X = i => i / (v.length - 1) * larg, Y = y => 6 + (1 - (y - a) / (b - a)) * (alt - 12), p = v.map((y, i) => `${X(i).toFixed(1)} ${Y(y).toFixed(1)}`).join('L'), u = v.length - 1;
+  return `<figure class="graf" aria-label="${nome}: de ${fmt(v[0])} a ${fmt(v[u])}"><div class="gy"><span>${fmt(b - m)}</span><span>${fmt(a + (a < 0 || !zero ? m : 0))}</span></div><svg viewBox="0 0 ${larg} ${alt}" preserveAspectRatio="none" style="height:${alt}px" role="img"><path d="M0 ${alt}L${p}L${larg} ${alt}z" fill="${cor}" opacity=".13"/>${a < 0 && b > 0 ? `<path d="M0 ${Y(0)}H${larg}" stroke="currentColor" opacity=".35" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ''}<path d="M${p}" fill="none" stroke="${cor}" stroke-width="2.500" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>${ds[0].d !== undefined ? `<div class="gx"><span>${dataTxt(ds[0].d)}</span><span>${dataTxt(ds[u].d)}</span></div>` : ''}</figure>`;
+}
+export function barras(ds, f, { alt = 120, nome = 'Resultado por mês' } = {}) {
+  if (!ds.length) return '<p class="vazio">O primeiro resultado sai no fim do mês.</p>';
+  const v = ds.map(f), a = Math.min(0, ...v), b = Math.max(0, ...v), t = b - a || 1, w = 100 / Math.max(8, v.length);
+  return `<figure class="graf" aria-label="${nome}"><div class="gy"><span>${dinheiro(b, 1)}</span><span>${a < 0 ? dinheiro(a, 1) : 'R$ 0'}</span></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="height:${alt}px" role="img">${v.map((y, i) => { const h = Math.max(.8, Math.abs(y) / t * 100), z = b / t * 100; return `<rect x="${(i * w + w * .14).toFixed(2)}" y="${(y >= 0 ? z - h : z).toFixed(2)}" width="${(w * .72).toFixed(2)}" height="${h.toFixed(2)}" fill="${y >= 0 ? 'var(--verde)' : 'var(--verm)'}"/>` }).join('')}</svg><div class="gx"><span>${dataTxt(ds[0].d - 1).replace(/^\d+ /, '')}</span><span>${dataTxt(ds[ds.length - 1].d - 1).replace(/^\d+ /, '')}</span></div></figure>`;
+}
+export function partes(l) { const t = l.reduce((a, x) => a + Math.max(0, x[1]), 0) || 1; return `<div class="partes" aria-hidden="true">${l.filter(x => x[1] > 0).map(x => `<i style="flex:${(x[1] / t).toFixed(4)};background:${x[2]}"></i>`).join('')}</div><ul class="leg">${l.filter(x => x[1]).map(x => `<li><i style="background:${x[2]}"></i><span>${x[0]}</span><b class="${x[1] < 0 ? 'neg' : ''}">${dinheiro(x[1])}</b></li>`).join('')}</ul>` }

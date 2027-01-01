@@ -1,0 +1,5 @@
+/* guarda o jogo no aparelho; com internet, busca a versão nova por trás e ela entra na próxima abertura */
+const C='imperio-v1',A=['./','estilo.css','manifest.json','titulo.woff2','texto.woff2','icone-180.png','icone-512.png','ui/app.js','ui/telas.js','ui/icones.js','ui/graficos.js','motor/jogo.js','motor/dados.js','motor/util.js','motor/economia.js','motor/empresa.js','motor/patrimonio.js','motor/eventos.js','motor/progresso.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('imperio-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;const k=r.mode==='navigate'?'./':r;e.respondWith(caches.open(C).then(async c=>(await c.match(k,{ignoreSearch:true}))||fetch(r)))});

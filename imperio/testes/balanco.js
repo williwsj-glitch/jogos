@@ -1,0 +1,3 @@
+import { ROBOS, simula } from './robos.js';
+import { dinheiro } from '../motor/util.js';
+for (const n of process.argv[2] ? process.argv[2].split(',') : Object.keys(ROBOS)) { const l = [1, 2, 3, 4, 5, 6].map(i => simula(n, i * 101, +(process.argv[3] || 20), process.argv[4])); console.log(n.padEnd(11), 'quebrou', l.filter(x => x.S.fim).length + '/6'); for (const x of l) console.log('   ', x.S.fim ? 'faliu ano ' + (x.S.dia / 360).toFixed(1) : 'fim ano ' + (x.S.dia / 360).toFixed(1), dinheiro(x.pl, 1), 'níveis(ano):', JSON.stringify(x.marcos), 'emp', x.S.emp.map(e => e.seg + e.porte + 'x' + e.filiais).join(' ')) }
