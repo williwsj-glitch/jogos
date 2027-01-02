@@ -53,6 +53,14 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 .nav{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.nav>*{aspect-ratio:1;min-height:0;padding:0;border-radius:6px;background:#0a4f8a;opacity:1!important;display:grid;place-items:center;border:0}.nav button:not(:disabled){background:#1585dd}.nav .nv{background:#b9c6d2}.nav .ag{background:radial-gradient(circle,#fff 24%,#0a3558 27%)!important}.nav .ac{background:#f08a24!important}.nav .af{background:#b3202c!important}.nav .ac::after,.nav .af::after{content:"\2715";font-weight:700;font-style:normal;font-size:18px;color:#fff}.nav .u{box-shadow:0 0 0 3px #fff}
 .pal{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px}.l5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:4px}.l5 i{aspect-ratio:1;border-radius:6px;background:var(--deep);display:grid;place-items:center;font:400 26px "Lilita One",Rubik,sans-serif}.at i{box-shadow:inset 0 0 0 2px #fff}.mini i{font-size:11px;border-radius:3px}.mini .l5{gap:2px;margin-bottom:2px}
 .l5 .c2,.tec .c2{background:#0a8a45}.l5 .c1,.tec .c1{background:#ffcc3d;color:var(--ink)}.l5 .c0{background:#5b6b7a}.tec .c0{background:#04243f;opacity:.55}.tec div{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.tec button{flex:1;max-width:44px;padding:0;min-height:50px;font-size:18px;border-radius:8px}
+.como{background:var(--deep);border-radius:16px;padding:0 16px}.como summary{min-height:50px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}.como summary::-webkit-details-marker{display:none}.como summary::after{content:"+";margin-left:auto;font-size:26px}.como[open] summary::after{content:"−"}.como ol{margin:0;padding:0 0 14px 22px}.como li{margin-bottom:6px}.como>div{padding-bottom:14px}.como .alt,.como .sec button{background:var(--blue)}.como .certa{background:#0a6f39}
+#cats button{background:transparent;border:2px solid rgba(255,255,255,.55)}#cats button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between}.item span{overflow-wrap:anywhere}.item small{display:block;opacity:.85}.item button{flex:none}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.eqs>div{background:var(--c);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start}.eqs>div>b{font:400 22px "Lilita One",Rubik,sans-serif}.eqs button{background:#04243f8c;padding:0 8px;overflow:hidden}.pl_>div{gap:0}.pl_ strong{font:400 42px/1 "Lilita One",Rubik,sans-serif}.pl_ small{font-size:15px;line-height:1.25}.pl_ .vez{box-shadow:0 0 0 4px var(--sun)}
+textarea{width:100%;border:0;border-radius:14px;padding:12px 16px;background:#fff;color:var(--ink);font:600 20px/1.35 Rubik,system-ui,sans-serif;resize:vertical}textarea::placeholder{color:#5a7288;font-weight:400}
+.arr{display:grid;gap:8px}.arr>div{background:var(--deep);border-radius:14px;min-height:60px;display:grid;grid-template-columns:44px minmax(0,1fr) 50px 50px;gap:6px;align-items:center;padding:5px 6px 5px 0;font-weight:600;font-size:20px}.arr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arr button{background:var(--blue);padding:0;font-size:22px}.peg{touch-action:none;cursor:grab;font-style:normal;font-size:26px;display:grid;place-items:center;height:50px;user-select:none;-webkit-user-select:none}.leva{position:relative;z-index:2;box-shadow:0 0 0 3px var(--sun)}
+.pz{display:inline-block;font-style:normal;background:#04243f;border-radius:8px;padding:2px 8px;margin:4px 2px 0 0}.pz.c2{background:#0a8a45}.pz.c1{background:#ffcc3d;color:var(--ink)}
+button.mi{width:100%;min-height:170px;align-content:center;background:var(--deep);font-weight:400}button.mi b{font-size:32px!important;line-height:1.1}button.mi.v{background:#fff}button.mi small{font-size:16px}#gx .card2.v b{overflow-wrap:anywhere}
 .card2{border:3px dashed rgba(255,255,255,.6);border-radius:18px;padding:18px;display:grid;gap:8px;justify-items:center;text-align:center}.card2 b{font-size:38px}.card2.v{background:#fff;color:var(--ink);border:0}.card2 span{font-size:22px;font-weight:600;color:#a32029}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:6px}
 .tabs button{background:transparent;font-size:18px;padding:0 6px}.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -89,7 +97,7 @@ main{max-width:640px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-dire
 </head>
 <body>
 <main id="start">
-  <div class="sec"><h1>Jogos da fila</h1><p>Onze jogos, três deles para jogar em 2: Quem sou eu?, Impostor, Sintonia, Quem é mais provável, Mentira na certa, Palavra proibida, Quiz, Crava o tempo, Batalha naval, Quatro em linha e Duelo de palavras.</p><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
+  <div class="sec"><h1>Jogos da fila</h1><p>Quatorze jogos, três deles para jogar em 2: Missão secreta, Ranking dos amigos, Respostas anônimas, Quem sou eu?, Impostor, Sintonia, Quem é mais provável, Mentira na certa, Palavra proibida, Quiz, Crava o tempo, Batalha naval, Quatro em linha e Duelo de palavras.</p><p>Cada um no seu celular, todos na mesma sala. Dá para trocar de jogo a qualquer hora.</p></div>
   <label class="sec" for="name"><h2>Seu nome</h2><input id="name" maxlength="12" autocomplete="nickname" placeholder="Digite seu nome"></label>
   <p id="err" class="err" role="alert"></p>
   <button id="enter" class="sun go"></button>
@@ -1860,9 +1868,9 @@ Em que cidade acontece o desfile da Sapucaí?|Rio de Janeiro|São Paulo|Salvador
 Que festa de Parintins tem bois rivais?|Festival Folclórico|Oktoberfest|Círio de Nazaré|Carnaval
 Em que cidade acontece a maior Oktoberfest do Brasil?|Blumenau|Gramado|Joinville|Curitiba`.split('\n').map(l=>l.split('|'));
 
-const JOGOS={quem:'Quem sou eu?',imp:'Impostor',sin:'Sintonia',prov:'Quem é mais provável',men:'Mentira na certa',pro:'Palavra proibida',quiz:'Quiz',tempo:'Crava o tempo',nav:'Batalha naval',q4:'Quatro em linha',pal:'Duelo de palavras'};
+const JOGOS={quem:'Quem sou eu?',imp:'Impostor',sin:'Sintonia',prov:'Quem é mais provável',men:'Mentira na certa',pro:'Palavra proibida',quiz:'Quiz',tempo:'Crava o tempo',nav:'Batalha naval',q4:'Quatro em linha',pal:'Duelo de palavras',mis:'Missão secreta',rnk:'Ranking dos amigos',ano:'Respostas anônimas'};
 const DUO=['nav','q4','pal'],PAL='AMIGO ANEXO ANTES ARDOR AREIA ARROZ AVISO BAILE BAIXO BALDE BANCO BANHO BARCO BARRO BEIJO BICHO BINGO BLUSA BOLHA BOLSA BOMBA BRACO BRASA BRAVO BREVE BRIGA BROTO BRUXA BUSCA CABRA CACAU CAIXA CALDA CALDO CALMA CAMPO CANAL CANTO CAPIM CARNE CARRO CARTA CASAL CASCA CAUSA CERCA CERTO CHAVE CHEFE CHEIO CHORO CHUVA CINCO CINTO CINZA CIRCO CISNE CLARA CLARO CLIMA COBRA COISA CONTA CORAL CORDA CORPO CORTE COSTA COURO COUVE CREME CRISE CRUEL CUECA CULPA CURSO CURVA DANCA DENTE DIETA DISCO DOCES DRAMA DUPLA DURAR ELITE EMAIL ENFIM ENTRE EPOCA ERRAR ETAPA EXAME FAIXA FALAR FALSO FAROL FATIA FEIRA FELIZ FERRO FESTA FICHA FILHO FIRME FOGAO FOLGA FOLHA FONTE FORCA FORMA FORNO FORTE FOSSO FRASE FREIO FRUTA FUGIR FUNDO GARFO GARRA GASTO GEADA GELAR GENTE GESTO GLOBO GOLPE GOSTO GRADE GRAMA GRAVE GREVE GRITO GRUPO HASTE HORTA HOTEL IDADE IDEAL IGUAL JOVEM JUNHO JUNTO JUSTO LABIO LAGOA LANCE LARGO LEGAL LENDA LENHA LENTO LETRA LIMPO LINHA LISTA LIVRO LONGE LOUCO LOUSA LUGAR LUTAR MACIO MAGIA MAIOR MALHA MANGA MANHA MANSO MARCA MARCO MASSA MELAO MENOR MESMO METAL METRO MILHO MINHA MOEDA MOLHO MONTE MORAL MORRO MOSCA MOTOR MUDAR MUNDO MUSEU NADAR NARIZ NATAL NAVIO NERVO NINHO NOITE NOIVA NOSSO NUVEM ONTEM OSTRA OUTRO PADRE PAGAR PALCO PALHA PALMA PAPEL PARAR PARTE PASSO PASTA PAUSA PAVAO PEDIR PEDRA PEITO PEIXE PENTE PERNA PERTO PESCA PIADA PIANO PILHA PINGA PINGO PINHO PIZZA PLANO PODER POEMA POLVO PONTE PORCO PORTA POSTO POUCO PRAIA PRATA PRATO PREGO PRESO PRETO PRIMO PROVA PULAR PULGA PUNHO QUEDA QUILO RAMPA RAPAZ RASPA REGRA RESTO RITMO ROCHA RODAR ROSTO ROUPA RUMOR SABOR SALSA SANTO SECAR SELVA SENHA SERRA SINAL SOBRA SOGRA SOGRO SOLTA SONHO SOPRO SUBIR SURFE TAMPA TARDE TECLA TELHA TEMPO TENDA TENIS TERNO TERRA TEXTO TIGRE TINTA TOSSE TRAMA TREZE TRIGO TROCA TRONO TURMA TURNO UNHAS VAGAO VALOR VAPOR VARAL VAZIO VELHO VENDA VENTO VERDE VERSO VESPA VIDRO VINHO VINTE VIOLA VISTO VITAL VIVER VOLTA ZEBRA'.split(' ');
-const MIN={sin:2,prov:3,men:3,pro:3,quiz:2,tempo:2,nav:2,q4:2,pal:2},BANCO={nav:[0],q4:[0],pal:PAL,tempo:[3,4,5,6,7,8,9,10,10,11,12,13,14,15,17,20,4.5,6.5,7.5,8.5,12.5],sin:ESC,prov:PROV,men:MEN,pro:PRO,quiz:QUIZ};
+const MIN={sin:2,prov:3,men:3,pro:3,quiz:2,tempo:2,nav:2,q4:2,pal:2,mis:3,rnk:3,ano:3},BANCO={nav:[0],q4:[0],pal:PAL,tempo:[3,4,5,6,7,8,9,10,10,11,12,13,14,15,17,20,4.5,6.5,7.5,8.5,12.5],sin:ESC,prov:PROV,men:MEN,pro:PRO,quiz:QUIZ};
 const novo=g=>g in MIN,limpo=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(o|a|os|as|um|uma) /,'');
 const ponto=(s,id,g,n)=>{const p=s.pl.find(p=>p.id===id);if(p&&n){p.o=p.o||{};p.o[g]=(p.o[g]||0)+n;const r=s.r[g];r.gn=r.gn||{};r.gn[id]=(r.gn[id]||0)+n}};
 const hash=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -1902,10 +1910,11 @@ function avanca(s,g){
 }
 function aplica(s,a){
   s.r=s.r||{};s.rn=s.rn||{};s.uz=s.uz||{};const g=a.g,r=s.r[g];
-  if(a.op==='r0'){if(r&&r.ph!=='fim')return false;if((s.rn[g]||0)!==a.n)return false;s.rn[g]=a.n+1;s.r[g]={k:a.id,a:{},...a.r};s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.max(1,Math.floor(BANCO[g].length*(g==='quiz'?.9:.8))));return true}
+  if(a.op==='r0'){if(r&&r.ph!=='fim')return false;if((s.rn[g]||0)!==a.n)return false;s.rn[g]=a.n+1;s.r[g]={k:a.id,a:{},...a.r};if(a.nix){a.nix.forEach(i=>marca(s,g,i));return true}s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.max(1,Math.floor(BANCO[g].length*(g==='quiz'?.9:.8))));return true}
   if(!r||r.k!==a.k)return false;
   if(a.op==='rc'){if(r.ph==='fim')return false;delete s.r[g];return true}
   if(r.ph!==a.ph)return false;
+  if(a.op==='nj')return turma_(g,r)&&r.ph!=='fim'&&NV[g].ap(s,a,r);if(turma_(g,r))return false;
   if(a.op==='prox'){if(g!=='quiz'||r.ph!=='resp'||r.n!==a.n)return false;if(!(r.n<r.tot)||!a.nq){r.ph='fim';return true}Object.assign(r,a.nq,{n:r.n+1,a:{},ph:'joga',pri:''});s.uz[g]=[...(s.uz[g]||[]),a.ix].slice(-Math.floor(BANCO[g].length*.9));return true}
   if(r.ph==='resp')return false;
   if(a.op==='lance')return lance(s,a);
@@ -1921,7 +1930,7 @@ function aplica(s,a){
   return false;
 }
 /* alguém saiu da sala no meio de uma rodada */
-function saiu(s,id){for(const g of Object.keys(s.r||{})){const r=s.r[g];if(r.ph==='fim'||!r.ord.includes(id))continue;
+function saiu(s,id){for(const g of Object.keys(s.r||{})){const r=s.r[g];if(r.ph==='fim'||!r.ord.includes(id))continue;if(turma_(g,r)){NV[g].sai(s,r,id);continue}
   r.ord=r.ord.filter(x=>x!==id);delete r.a[id];if(r.ord.length<MIN[g]||[r.guia,r.da,r.adv].includes(id)){delete s.r[g];continue}
   if(g==='prov')for(const k in r.a)if(r.a[k]===id)delete r.a[k];if(g!=='pro'&&!devem(g,r).length)avanca(s,g)}}
 
@@ -1948,10 +1957,12 @@ function apply(s,a){
     if(m.ph!=='voto')return false;
     if(a.op==='voto'){if(!m.ord.includes(a.who)||a.who===a.to||m.vt[a.who]===a.to)return false;m.vt[a.who]=a.to;if(m.ord.every(x=>m.vt[x]))apura(s);return true}
     apura(s);return true}
+  if(a.op==='cf'){if(!DEF[a.g]||!(a.c in DEF[a.g])||JSON.stringify(cf(a.g,a.c,s))===JSON.stringify(a.v))return false;s.cf=s.cf||{};s.cf[a.g]={...s.cf[a.g],[a.c]:a.v};return true}
+  if(a.op==='meu'){s.meu=s.meu||{};const l=s.meu[a.g]||[];if(a.del){if(!l.some(o=>o.t===a.del))return false;s.meu[a.g]=l.filter(o=>o.t!==a.del);return true}if(l.length>=40||l.some(o=>o.t===a.o.t))return false;s.meu[a.g]=[...l,a.o];return true}
   if(a.op==='tv'){if((s.tv||'some')===a.v)return false;s.tv=a.v;return true}
   if(a.op==='qc'){if(!['qn','qt'].includes(a.c)||s[a.c]===a.v)return false;s[a.c]=a.v;return true}
   if(a.op==='tp'){if((s.tp||0)===a.v)return false;s.tp=a.v;return true}
-  if(['r0','rc','rf','rp','carta','prox','lance'].includes(a.op))return aplica(s,a);
+  if(['r0','rc','rf','rp','carta','prox','lance','nj'].includes(a.op))return aplica(s,a);
   if(!p)return false;
   if(a.op==='swap'){if(p.k!==a.k||p.r)return false;deal(s,p,a.w);return true}
   if(a.op==='ok'||a.op==='pass'){if(p.k!==a.k||p.r||!p.w)return false;p.r=a.op;if(a.op==='ok')p.s++;s.last={k:a.id,t:a.op,who:p.id,n:p.n,w:p.w.n};return true}
@@ -1983,7 +1994,7 @@ function enter_(){
   ask=setTimeout(()=>{ask=0;if(!S||mine())return;const p=twin();if(p&&!on(p.id)){me.id=p.id;put('id',p.id);keep();ping();draw()}else go()},6000);
 }
 const PADRAO=['agora','internet','famosos','musica','anos90','sul','corpo','esportes','filmes','desenhos','tv','comidas','animais','profissoes','lugares','marcas','objetos'];
-const keep=()=>{if(S&&S.vis){const a=trio(S.vis),b=trio(get('vis','')).filter(x=>!a.includes(x));put('vis',[...b,...a].slice(-1600).join(''))}if(S&&S.uz)put('uz',S.uz);keep_()};
+const keep=()=>{if(S&&S.vis){const a=trio(S.vis),b=trio(get('vis','')).filter(x=>!a.includes(x));put('vis',[...b,...a].slice(-1600).join(''))}if(S&&S.uz)put('uz',S.uz);if(S&&S.meu)put('meu',S.meu);keep_()};
 const keep_=()=>put('room',S&&code?{code,S,t:Date.now()}:null);
 
 /* ---------- rede ---------- */
@@ -2013,7 +2024,7 @@ function nameOk(){const n=$('name').value.trim();if(!n){$('err').textContent='Di
 function open_(c,s){code=c;S=s;peers={};wait={};clearTimeout(ask);ask=0;if(!connect()){code=null;S=null;return}history.replaceState(null,'','#'+c);keep();draw();wake()}
 function create(){
   if(!nameOk())return;const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];
-  const s={v:Date.now(),by:me.id,packs:[...PADRAO],pv:3,vis:get('vis',''),uz:get('uz',{}),pl:[],used:[],acts:[],last:null};s.dono=me.id;apply(s,{op:'join',who:me.id,n:me.n});open_(c,s);
+  const s={v:Date.now(),by:me.id,packs:[...PADRAO],pv:3,vis:get('vis',''),uz:get('uz',{}),meu:get('meu',{}),pl:[],used:[],acts:[],last:null};s.dono=me.id;apply(s,{op:'join',who:me.id,n:me.n});open_(c,s);
 }
 function join(c){
   c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!nameOk())return;if(c.length!==4){$('err').textContent='O código tem 4 letras ou números.';return}
@@ -2116,7 +2127,7 @@ function comeca(g){
 }
 function carta(res){const r=S.r.pro,q={op:'carta',g:'pro',k:r.k,ph:r.ph,cn:r.cn,res};if(res==='troca'||(r.tp&&res!=='fim')){q.ix=pega('pro');q.w=PRO[q.ix]}act(q)}
 $('gw').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;const g=S.g,d=b.dataset,r=(S.r||{})[g],R=v=>act({op:'rp',g,k:r.k,ph:r.ph,who:me.id,v});
+  const b=e.target.closest('button');if(!b||cliqueN(b))return;const g=S.g,d=b.dataset,r=(S.r||{})[g],R=v=>act({op:'rp',g,k:r.k,ph:r.ph,who:me.id,v});
   if('vai'in d)comeca(g);
   else if(d.tv)act({op:'tv',v:d.tv});
   else if(d.tp)act({op:'tp',v:+d.tp});
@@ -2137,6 +2148,1066 @@ $('gw').onclick=e=>{
   else if('fecha'in d)act({op:'rf',g,k:r.k,ph:r.ph});
   else if('corta'in d){if(Date.now()-corta<3000){corta=0;act({op:'rc',g,k:r.k})}else{corta=Date.now();draw();setTimeout(draw,3050)}}
 };
+/* ---------- quatro jogos de turma: mis, rnk, ano e Palavra proibida em equipes ---------- */
+const CONT={mis:{geral:`1Fazer alguém falar a palavra "abacaxi"
+1Fazer alguém olhar as horas para você
+1Receber um elogio de alguém sem pedir
+1Fazer alguém repetir a última frase que disse
+1Conseguir que alguém conte o que almoçou ontem
+1Fazer alguém bater palmas
+1Fazer alguém dizer o nome completo
+1Conseguir um objeto emprestado de alguém
+2Fazer duas pessoas olharem para trás ao mesmo tempo
+2Convencer alguém a trocar de lugar com você
+2Fazer alguém contar até dez em voz alta
+2Fazer alguém tentar adivinhar quantos anos tem um famoso
+2Fazer alguém ler algo em voz alta para você
+2Conseguir que alguém mostre a foto mais antiga do celular
+2Fazer alguém desenhar alguma coisa em papel, guardanapo ou na tela
+2Fazer alguém levantar os dois braços
+2Fazer alguém soletrar uma palavra
+2Terminar uma conversa com alguém dizendo "você tem razão" para você
+3Fazer três pessoas repetirem a mesma palavra em seguida
+3Fazer alguém falar em outro idioma por pelo menos uma frase
+3Fazer alguém andar de costas
+3Fazer alguém dizer o alfabeto de trás para frente, mesmo que erre
+3Convencer alguém de um fato inventado por você
+3Ficar com um objeto de outra pessoa por dez minutos sem ela pedir de volta
+3Fazer o grupo inteiro ficar em silêncio por cinco segundos`,
+familia:`1Fazer alguém contar uma história de quando era criança
+1Fazer alguém falar o nome de um bicho de estimação antigo
+1Fazer alguém dizer "na minha época"
+1Conseguir que alguém conte qual era sua matéria favorita na escola
+1Fazer alguém lembrar de uma comida de vó
+1Ganhar um abraço sem pedir
+2Fazer alguém imitar um parente
+2Fazer alguém contar uma bronca que levou dos pais
+2Descobrir o apelido de infância de alguém
+2Fazer alguém cantar uma música de ninar ou de criança
+2Fazer alguém contar como os pais se conheceram
+2Fazer alguém mostrar uma foto de quando era pequeno
+2Fazer duas pessoas discordarem sobre uma lembrança antiga
+2Convencer alguém a mandar mensagem para um parente distante
+2Fazer alguém explicar o que um tio ou uma tia faz da vida
+2Fazer alguém admitir uma travessura que nunca contou
+3Fazer alguém chamar você pelo nome de outra pessoa da família
+3Fazer três pessoas contarem de qual parente puxaram o jeito
+3Fazer alguém ligar para um parente na frente de todos
+3Fazer alguém prometer organizar o próximo encontro da família
+3Conseguir que alguém ensine uma receita passo a passo
+3Fazer alguém repetir uma frase típica da mãe, com a voz dela
+3Fazer alguém confessar quem era o filho favorito`,
+amigos:`1Fazer alguém falar mal do próprio time
+1Fazer alguém reclamar do trabalho ou da escola
+1Fazer alguém contar qual série está vendo
+1Receber um toque de mão ou soquinho sem começar o gesto
+1Fazer alguém dizer "eu avisei"
+1Fazer alguém mandar mensagem no grupo de vocês agora
+2Fazer alguém contar um mico do passado
+2Fazer alguém defender uma opinião impopular sobre comida
+2Conseguir que alguém conte uma piada
+2Fazer alguém imitar outro amigo presente
+2Fazer alguém apostar alguma coisa com você
+2Fazer duas pessoas disputarem quem é mais forte
+2Fazer alguém contar a pior nota que já tirou
+2Conseguir que alguém elogie outra pessoa do grupo
+2Fazer alguém mostrar a última foto que tirou
+2Fazer alguém usar um apelido antigo de outra pessoa
+3Fazer alguém pedir desculpas a você por algo bobo
+3Convencer alguém a trocar a foto de perfil por uma hora
+3Fazer o grupo decidir algo por votação de mão levantada
+3Fazer alguém jurar "pela amizade"
+3Convencer duas pessoas de que um filme que não existe é muito bom
+3Fazer alguém recusar um convite seu e depois aceitar
+3Fazer alguém devolver um favor que você nunca fez`,
+casais:`1Fazer um casal dizer a mesma palavra ao mesmo tempo
+1Descobrir onde foi o primeiro encontro de alguém
+1Fazer alguém chamar outra pessoa de "amor" ou "vida"
+1Fazer alguém contar quem dorme primeiro em casa
+1Fazer alguém falar qual é o defeito mais fofo do par
+1Ouvir de alguém quem dirige melhor no casal
+2Fazer alguém contar a primeira impressão que teve do par
+2Fazer alguém dizer quem demora mais para se arrumar
+2Conseguir que alguém conte como foi o pedido de namoro
+2Fazer alguém imitar o par irritado
+2Fazer duas pessoas dançarem juntas por alguns segundos
+2Fazer alguém admitir que come a comida do par escondido
+2Fazer alguém contar o pior presente que já ganhou de alguém
+2Descobrir qual é a música do casal
+2Fazer alguém dizer quem manda no controle da TV
+2Fazer alguém contar uma briga boba que hoje é engraçada
+3Fazer um casal discordar sobre a data de um acontecimento
+3Fazer alguém recitar um verso romântico, inventado ou não
+3Fazer alguém pedir o par em casamento de brincadeira
+3Fazer alguém fazer uma declaração em voz alta
+3Convencer um casal a trocar de celular por um minuto
+3Fazer alguém acertar o tamanho do sapato do par
+3Fazer alguém dar conselho amoroso para o grupo todo`,
+festas:`1Fazer alguém oferecer uma bebida para você
+1Fazer alguém brindar com você
+1Fazer alguém dizer que a comida está boa
+1Fazer alguém perguntar se falta muito para a carne ficar pronta
+1Fazer alguém reclamar do calor ou do frio
+1Conseguir que alguém sirva você
+1Fazer alguém buscar gelo
+2Conseguir que alguém cante um trecho de uma música
+2Convencer alguém a tirar uma foto em grupo
+2Fazer alguém dançar sem motivo
+2Fazer alguém trocar a música que está tocando
+2Fazer alguém opinar sobre o ponto certo da carne
+2Fazer alguém experimentar uma mistura de comida estranha
+2Conseguir que alguém guarde o último pedaço para você
+2Fazer alguém contar a melhor festa em que já esteve
+2Fazer alguém equilibrar um objeto na mão ou na cabeça
+2Fazer duas pessoas brindarem a alguma coisa absurda
+3Começar um "parabéns para você" que os outros acompanhem
+3Fazer o grupo bater palmas no ritmo de uma música
+3Fazer alguém fazer um discurso curto
+3Organizar uma fila de pelo menos três pessoas
+3Fazer alguém se oferecer para lavar a louça
+3Fazer três pessoas dançarem ao mesmo tempo
+3Convencer alguém de que a festa tem um tema secreto
+3Fazer alguém provar a comida de olhos fechados e adivinhar`,
+viagens:`1Fazer alguém contar para onde quer viajar
+1Fazer alguém dizer "que saudade de viajar"
+1Descobrir qual foi a última viagem de alguém
+1Fazer alguém falar o nome de três países
+1Fazer alguém reclamar de aeroporto, estrada ou fila
+1Fazer alguém perguntar que horas vocês vão sair
+2Fazer alguém contar um perrengue de viagem
+2Fazer alguém mostrar uma foto de praia ou montanha
+2Fazer alguém imitar um sotaque
+2Fazer alguém montar um roteiro de três dias na hora
+2Fazer alguém dizer o que nunca falta na mala
+2Conseguir que alguém conte a pior hospedagem da vida
+2Fazer alguém escolher entre praia e serra e justificar
+2Fazer alguém ensinar uma palavra de outra língua
+2Fazer alguém fingir ser guia turístico
+2Fazer duas pessoas combinarem uma viagem
+3Fazer alguém apontar para o norte com certeza
+3Convencer alguém a fazer a pose clássica de turista em uma foto
+3Fazer alguém imitar um aviso de avião
+3Fazer alguém contar de cabeça quantas cidades já visitou
+3Fazer alguém descrever a casa dos sonhos em outro país
+3Fazer alguém negociar com você o preço de uma coisa sem valor
+3Conseguir que alguém pesquise o preço de uma passagem agora`,
+engracadas:`1Fazer alguém rir sem contar piada
+1Fazer alguém fazer careta
+1Fazer alguém falar "oxente", "bah" ou "uai"
+1Fazer alguém bocejar depois de você
+1Fazer alguém procurar uma coisa que está na mão ou no bolso
+1Fazer alguém dizer "como assim?"
+2Fazer alguém imitar um animal
+2Fazer alguém falar com voz de desenho animado
+2Fazer alguém cheirar alguma coisa e opinar
+2Fazer alguém conversar com um objeto
+2Fazer alguém caminhar como robô ou modelo
+2Fazer alguém fazer um barulho de carro ou moto
+2Fazer alguém responder uma pergunta que você não fez
+2Fazer alguém conferir se tem algo no rosto
+2Fazer alguém narrar a cena como locutor de futebol
+2Fazer alguém olhar para o céu procurando algo
+3Fazer alguém fingir atender um telefone que não existe
+3Fazer alguém imitar uma galinha na frente de duas pessoas
+3Fazer alguém ficar em um pé só por cinco segundos
+3Fazer alguém falar em câmera lenta
+3Fazer alguém cumprimentar uma planta ou um poste
+3Fazer alguém inventar um passo de dança e dar nome a ele
+3Fazer alguém acreditar que você espirrou em outra língua
+3Trocar o nome de uma coisa comum até alguém usar o nome errado também`,
+criativas:`1Fazer alguém inventar uma palavra
+1Fazer alguém dizer a cor da roupa que está usando
+1Fazer alguém completar uma frase sua
+1Fazer alguém dar nome a um objeto
+1Fazer alguém comparar outra pessoa com um bicho
+1Fazer alguém escolher um superpoder
+2Fazer alguém inventar o começo de uma história
+2Fazer alguém criar um slogan para este encontro
+2Fazer alguém rimar duas frases
+2Fazer alguém inventar uma lei absurda
+2Fazer alguém vender um objeto qualquer como se fosse um comercial
+2Fazer alguém dizer o que faria com um dia invisível
+2Fazer alguém montar um time com as pessoas presentes
+2Fazer alguém criar uma receita com três ingredientes ruins
+2Fazer alguém descrever um cheiro
+2Fazer alguém inventar o nome de uma banda
+3Fazer três pessoas continuarem a mesma história, uma depois da outra
+3Fazer alguém criar um aperto de mão secreto com você
+3Fazer alguém explicar um filme sem dizer o nome até outro adivinhar
+3Fazer alguém fazer uma previsão do futuro para outra pessoa
+3Fazer alguém montar uma escultura com o que tem na mesa
+3Fazer alguém cantar a própria frase em vez de falar
+3Fazer o grupo escolher um hino para este dia`,
+adulto:`1Fazer alguém contar qual bebida nunca mais toma
+1Fazer alguém falar da pior ressaca
+1Fazer alguém dizer o nome de um ex
+1Fazer alguém falar um palavrão sem você falar antes
+1Descobrir quem do grupo já usou aplicativo de namoro
+1Fazer alguém contar com quantos anos deu o primeiro beijo
+2Fazer alguém contar o pior encontro da vida
+2Fazer alguém mostrar a última conversa de paquera, mesmo que só o nome
+2Fazer alguém confessar que já stalkeou um ex
+2Fazer alguém dar uma cantada ruim em voz alta
+2Fazer alguém contar a desculpa que já usou para sair de um encontro
+2Fazer alguém dizer qual famoso chamaria para sair
+2Fazer alguém admitir que já mandou mensagem para a pessoa errada
+2Fazer alguém contar a maior loucura que fez por paixão
+2Fazer alguém dizer quem do grupo flerta pior
+2Fazer alguém propor uma rodada de bebida
+3Fazer alguém ler uma mensagem antiga com voz sensual
+3Fazer duas pessoas discutirem se ciúme é bonito ou chato
+3Fazer alguém imitar como age depois de três drinques
+3Fazer alguém contar um segredo de balada
+3Fazer alguém simular um término de namoro dramático
+3Convencer alguém a contar a história que prometeu nunca contar
+3Fazer alguém ensinar a técnica de conquista que usa`},
+rnk:{geral:`Quem tem mais chances de ficar milionário?
+Quem sobreviveria mais tempo em uma ilha deserta?
+Quem é mais competitivo?
+Quem demora mais para se arrumar?
+Quem seria o melhor presidente?
+Quem gastaria todo o dinheiro se ganhasse na loteria?
+Quem acorda de melhor humor?
+Quem esquece mais as coisas?
+Quem guarda melhor um segredo?
+Quem é mais teimoso?
+Quem chega mais atrasado?
+Quem é mais organizado?
+Quem fica mais tempo no celular?
+Quem daria o melhor professor?
+Quem tem mais medo de barata?
+Quem é mais pão-duro?
+Quem dirige melhor?
+Quem cozinha melhor?
+Quem se perderia mesmo usando GPS?
+Quem lê mais as letras miúdas de um contrato?
+Quem responde mensagem mais rápido?
+Quem consegue ficar mais tempo calado?
+Quem reclama mais de dor?
+Quem é mais curioso com a vida dos outros?
+Quem viveria melhor sem internet?`,
+familia:`Quem puxou mais aos pais?
+Quem será o avô ou a avó mais coruja?
+Quem é mais mimado?
+Quem começa as discussões no almoço de domingo?
+Quem sempre repete o prato?
+Quem conta a mesma história toda vez?
+Quem seria o pai ou a mãe mais rigoroso?
+Quem dá os melhores presentes?
+Quem chora mais em casamento?
+Quem foge da louça com mais habilidade?
+Quem foi a criança mais arteira?
+Quem a família chama quando algo quebra?
+Quem manda mais "bom dia" no grupo da família?
+Quem sabe mais fofoca dos parentes?
+Quem cuidaria melhor de um bebê por um dia?
+Quem guarda mais coisa velha em casa?
+Quem liga mais para os pais?
+Quem decide onde a família vai comer?
+Quem herdaria a receita secreta da avó?
+Quem é o mais protetor?
+Quem dorme primeiro no sofá depois do almoço?
+Quem faria a festa de aniversário mais exagerada?
+Quem daria a melhor bronca?`,
+amigos:`Quem é o primeiro a chegar quando alguém precisa de ajuda?
+Quem cancela os planos em cima da hora?
+Quem tem as piores ideias e convence todo mundo?
+Quem fala mais alto?
+Quem daria o melhor conselho amoroso?
+Quem demora mais para pagar o que deve?
+Quem é mais ciumento com os amigos?
+Quem ganharia uma queda de braço?
+Quem some do grupo e volta como se nada tivesse acontecido?
+Quem perdoa mais rápido?
+Quem você chamaria para esconder um segredo grave?
+Quem mais muda de opinião no meio da conversa?
+Quem apanharia primeiro em uma briga?
+Quem faz amizade com desconhecidos mais fácil?
+Quem é mais sincero, até demais?
+Quem lembra de todos os aniversários?
+Quem mais manda áudio gigante?
+Quem vai continuar igualzinho daqui a vinte anos?
+Quem é o melhor ouvinte?
+Quem seria o pior colega de quarto?
+Quem defenderia um amigo mesmo sabendo que ele está errado?
+Quem tem o melhor gosto musical?
+Quem é mais fácil de enganar?`,
+casais:`Quem é mais romântico?
+Quem é mais ciumento no namoro?
+Quem pede desculpas primeiro?
+Quem esqueceria a data do aniversário de namoro?
+Quem ocupa mais espaço na cama?
+Quem ronca mais alto?
+Quem faria a surpresa mais bonita para o par?
+Quem mais perde discussão mesmo tendo razão?
+Quem planejaria o casamento inteiro sozinho?
+Quem cede mais na escolha do filme?
+Quem usa mais apelido fofo?
+Quem casaria em Las Vegas sem avisar ninguém?
+Quem gasta mais escondido do par?
+Quem demora mais para perceber que o outro está bravo?
+Quem escreveria a melhor carta de amor?
+Quem é mais grudento?
+Quem aguentaria melhor um namoro à distância?
+Quem mais precisa de um tempo sozinho?
+Quem conquistaria alguém só na conversa?
+Quem mais repara em corte de cabelo novo?
+Quem faria o jantar romântico dar errado?
+Quem mais fala "não foi nada" quando foi alguma coisa?
+Quem apresentaria o par para a família mais rápido?`,
+festas:`Quem é o último a ir embora?
+Quem dança melhor?
+Quem assume a churrasqueira sem ninguém pedir?
+Quem come antes de a comida ficar pronta?
+Quem chega de mãos vazias?
+Quem puxa o parabéns?
+Quem quebra o primeiro copo?
+Quem rouba a caixa de som para trocar a música?
+Quem dorme no meio da festa?
+Quem faria o melhor discurso de brinde?
+Quem canta karaokê com mais confiança do que talento?
+Quem organiza a melhor festa surpresa?
+Quem fica na cozinha conversando a noite toda?
+Quem leva marmita embora sem vergonha?
+Quem aparece em mais fotos?
+Quem faz amizade com o cachorro da casa primeiro?
+Quem some na hora de arrumar tudo?
+Quem exagera na quantidade de carne?
+Quem mais inventa brincadeira?
+Quem derruba comida na roupa?
+Quem convence os outros a ficar mais um pouco?
+Quem faria a melhor caipirinha ou o melhor suco?
+Quem reclama que a música está alta?`,
+viagens:`Quem leva a maior mala?
+Quem faria o melhor roteiro?
+Quem perderia o passaporte?
+Quem pediria informação na rua sem vergonha?
+Quem passa mais tempo tirando foto?
+Quem acordaria às cinco da manhã para ver o nascer do sol?
+Quem dormiria a viagem inteira?
+Quem gastaria tudo no primeiro dia?
+Quem provaria a comida mais estranha?
+Quem viajaria o mundo só com uma mochila?
+Quem reclamaria mais do hotel?
+Quem aprenderia o idioma local mais rápido?
+Quem seria o melhor motorista em uma viagem longa?
+Quem passa mal em barco ou curva?
+Quem faria amizade com o vizinho de poltrona?
+Quem encara a montanha-russa mais assustadora?
+Quem traz mais lembrancinhas?
+Quem esqueceria de levar o essencial?
+Quem moraria fora do país sem pensar duas vezes?
+Quem controla melhor o dinheiro da viagem?
+Quem pararia para ir ao banheiro mais vezes?
+Quem entraria na água gelada primeiro?
+Quem ficaria doente justo na viagem?`,
+engracadas:`Quem viraria meme primeiro?
+Quem riria em um momento sério?
+Quem seria expulso de uma biblioteca?
+Quem conversaria com uma parede por dez minutos?
+Quem acreditaria em uma notícia falsa absurda?
+Quem ficaria preso em uma porta giratória?
+Quem seria o pior espião?
+Quem tropeça mais no nada?
+Quem levaria um susto com a própria sombra?
+Quem perderia uma discussão com uma criança?
+Quem sobreviveria menos em um filme de terror?
+Quem seria amigo de um fantasma?
+Quem abriria uma empresa com a ideia mais maluca?
+Quem usaria meia com chinelo em público?
+Quem faria greve de banho no frio?
+Quem falaria sozinho no mercado?
+Quem confundiria sal com açúcar?
+Quem seria o vilão de um desenho animado?
+Quem brigaria com um pombo por comida?
+Quem riria da própria piada antes de terminar?
+Quem compraria algo inútil só porque estava em promoção?
+Quem teria o pior nome de dupla sertaneja?
+Quem seria preso por engano e faria amizade na cela?`,
+criativas:`Quem escreveria o melhor livro?
+Quem venceria um reality show?
+Quem inventaria algo que mudaria o mundo?
+Quem seria o melhor super-herói?
+Quem apresentaria melhor um programa de TV?
+Quem montaria a melhor fantasia com coisas de casa?
+Quem comandaria melhor uma nave espacial?
+Quem seria rei ou rainha mais justo?
+Quem se daria melhor vivendo na Idade Média?
+Quem pintaria um quadro que alguém compraria?
+Quem daria o melhor detetive?
+Quem convenceria alienígenas a irem embora em paz?
+Quem criaria a melhor música de comercial?
+Quem seria o melhor técnico de futebol?
+Quem viveria bem em uma casa na árvore?
+Quem teria o canal de vídeos mais famoso?
+Quem daria o nome mais estranho a um bicho de estimação?
+Quem resolveria uma sala de fuga sozinho?
+Quem seria o melhor ator dramático?
+Quem viajaria no tempo e estragaria a história?
+Quem faria o melhor jornal do bairro?
+Quem treinaria um papagaio para contar piada?
+Quem projetaria a casa mais diferente?`,
+adulto:`Quem paquera melhor?
+Quem já fez a maior loucura de balada?
+Quem aguenta mais bebida?
+Quem passa mais vergonha depois de beber?
+Quem voltaria com o ex?
+Quem daria o melhor beijo?
+Quem teria mais pretendentes em um aplicativo de namoro?
+Quem mandaria mensagem para o ex às três da manhã?
+Quem tem a lista de ex mais interessante?
+Quem conseguiria mais números de telefone em uma noite?
+Quem levaria o fora mais engraçado?
+Quem já ficou com alguém só pela comida ou pela carona?
+Quem é mais safado e finge que não é?
+Quem casaria por dinheiro?
+Quem tem a pior ressaca?
+Quem dançaria em cima da mesa?
+Quem já inventou mais desculpa para não ir a um segundo encontro?
+Quem se apaixona mais rápido?
+Quem terminaria um namoro por mensagem?
+Quem nadaria pelado se ninguém estivesse olhando?
+Quem daria a pior cantada?
+Quem esconde mais histórias do passado?
+Quem seria expulso de um bar?`},
+ano:{geral:`Qual foi a maior vergonha que você já passou?
+Qual é a desculpa mais absurda que você já inventou?
+Qual compra você mais se arrepende de ter feito?
+Qual seria seu primeiro gasto se ganhasse na loteria?
+Qual hábito estranho você tem?
+Qual é o seu medo mais bobo?
+O que você finge entender, mas não entende?
+Qual comida todo mundo ama e você não suporta?
+O que você faz quando está sozinho em casa?
+Qual foi a maior sorte que você já teve?
+Que mania dos outros tira você do sério?
+Qual foi a última coisa que fez você chorar?
+Que conselho você daria para você mesmo aos 15 anos?
+Qual talento inútil você tem?
+O que você pesquisou na internet e teria vergonha de mostrar?
+Qual é a coisa mais velha que você ainda usa?
+Que música você ouve escondido?
+Qual foi o pior corte de cabelo da sua vida?
+O que você compraria agora se dinheiro não fosse problema?
+Qual é a sua opinião mais impopular?
+O que você já quebrou e nunca contou?
+Que profissão você jamais conseguiria ter?
+Qual promessa de ano novo você nunca cumpriu?
+O que deixa você feliz em menos de um minuto?
+Qual foi a maior mentira inocente que você já contou?`,
+familia:`Qual foi a maior arte que você aprontou quando criança?
+Que frase da sua mãe ou do seu pai você repete hoje?
+Qual comida de família você nunca vai esquecer?
+Que presente de infância você mais amou?
+O que os seus pais não sabem até hoje?
+Qual parente daria um personagem de novela?
+Qual foi o castigo mais injusto que você recebeu?
+Que tradição da família você quer manter?
+O que você herdou que preferia não ter herdado?
+Qual era o seu brinquedo favorito?
+Qual foi a reunião de família mais estranha?
+Que apelido deram a você em casa?
+O que você escondia no quarto?
+Qual é a melhor lembrança das férias de infância?
+Quem da família você chamaria em uma emergência e por quê?
+Que regra da sua casa você achava absurda?
+Qual foi a pior comida que um parente fez e você teve que elogiar?
+O que você queria ser quando crescesse?
+Qual foi o maior susto que você deu na família?
+Que objeto da casa dos seus avós você guardaria para sempre?
+Qual programa de TV reunia todo mundo na sala?
+O que você faria diferente dos seus pais?
+Qual foi o momento em que você se sentiu mais orgulhoso da família?`,
+amigos:`O que você pensou quando conheceu alguém deste grupo?
+Qual foi a maior roubada em que um amigo meteu você?
+O que faria você brigar feio com um amigo?
+Qual qualidade de alguém daqui você queria ter?
+Que história deste grupo merecia virar filme?
+Qual foi a última coisa que você fez só para agradar os amigos?
+Que apelido você daria para este grupo?
+Qual segredo leve você nunca contou para ninguém daqui?
+O que você faria se trocasse de vida com alguém daqui por um dia?
+Qual foi a melhor risada que você já deu com amigos?
+Que favor você ainda está devendo?
+O que você mudaria neste grupo?
+Qual foi o pior presente de amigo secreto que você recebeu?
+Que mentira você já contou para não sair de casa?
+Com quem daqui você dividiria uma ilha deserta e por quê?
+Qual foi a coisa mais gentil que um amigo fez por você?
+O que os seus amigos falam que você faz e você nega?
+Qual foi a aposta mais boba que você já perdeu?
+Quem daqui você chamaria para abrir um negócio e qual seria?
+Qual foi o maior mico que você pagou na escola?
+O que você nunca emprestaria nem para o melhor amigo?
+Que amizade antiga você gostaria de retomar?
+Qual é o seu papel neste grupo?`,
+casais:`Qual foi o encontro mais estranho que você já teve?
+O que conquista você de verdade?
+Qual gesto simples você acha romântico?
+O que você nunca aceitaria em um relacionamento?
+Qual foi a briga mais boba que você já teve com alguém?
+Como seria o seu dia perfeito a dois?
+Que mentira inofensiva você já contou para quem ama?
+O que você faz quando está com ciúme?
+Qual foi a melhor surpresa que você já recebeu?
+Que filme representa a sua vida amorosa?
+Qual mania do par você aprendeu a amar?
+O que você fez para impressionar alguém e deu errado?
+Qual música lembra um amor seu?
+O que é mais difícil em morar junto?
+Como você percebe que está apaixonado?
+Qual foi a pior desculpa que já ouviu em um relacionamento?
+Que presente você queria ganhar sem ter que pedir?
+O que um casal precisa fazer pelo menos uma vez?
+Qual conselho amoroso você dá e não segue?
+Que comida você faria para conquistar alguém?
+O que você mais sente falta quando está longe de quem ama?
+Qual foi a coisa mais brega que você já fez por amor?
+O que você diria para o seu primeiro amor hoje?`,
+festas:`Qual foi a festa mais memorável da sua vida?
+O que nunca pode faltar em um churrasco?
+Qual é a pior pessoa para se ter em uma festa?
+Que música faz você levantar na hora?
+Qual foi a coisa mais estranha que você já comeu em uma festa?
+Como você foge de uma conversa chata?
+Qual seria o tema da sua festa dos sonhos?
+O que você faz quando não conhece ninguém no lugar?
+Qual foi o pior vexame que você já viu em uma festa?
+Que prato você leva e todo mundo elogia?
+Qual é a sua regra de ouro do churrasco?
+O que faz você querer ir embora de uma festa?
+Qual foi a fantasia mais criativa que você já usou ou viu?
+Que convidado famoso você colocaria nesta mesa?
+Qual foi a maior confusão em um aniversário seu?
+O que você falaria em um brinde agora?
+Que dança você finge que sabe?
+Qual comida de festa você come escondido?
+Qual foi o casamento mais inesquecível em que você esteve?
+O que você faria se sobrasse comida para trinta pessoas?
+Que brincadeira de festa você odeia?
+Qual seria o cardápio do seu último jantar?
+Que presente de aniversário você trocou ou passou para frente?`,
+viagens:`Qual foi a coisa mais engraçada que aconteceu com você durante uma viagem?
+Qual lugar decepcionou você?
+Para onde você iria hoje se pudesse?
+Qual foi o maior perrengue de viagem?
+O que você sempre esquece de colocar na mala?
+Que comida de viagem você nunca esqueceu?
+Qual cidade você moraria sem pensar?
+O que você já trouxe de um hotel?
+Qual foi a pior companhia de viagem e por quê?
+Que lugar da sua cidade você mostraria para um turista?
+Qual foi o maior mico em outro idioma?
+Praia, serra ou cidade grande, e por quê?
+Qual foi a viagem mais barata e mais divertida?
+O que você faria em um voo de quinze horas?
+Que passeio todo mundo ama e você acha chato?
+Qual foi a paisagem mais bonita que você já viu?
+Que brinquedo de parque você não encara?
+Qual lembrancinha inútil você já comprou?
+Como foi a sua primeira viagem sem os pais?
+O que você faria se perdesse o voo de volta?
+Que país você acha superestimado?
+Qual foi a conversa mais curiosa que você teve com um desconhecido?
+Qual viagem mudou alguma coisa em você?`,
+engracadas:`Se você fosse um bicho, qual seria e por quê?
+Qual seria o nome da sua dupla sertaneja?
+O que você faria se acordasse invisível?
+Qual foi o tombo mais ridículo que você já levou?
+Que superpoder inútil você gostaria de ter?
+Qual foi a mensagem mais constrangedora que você mandou para a pessoa errada?
+O que você falaria para uma barata antes de ela voar?
+Qual seria a manchete de jornal sobre a sua vida?
+Que crime bobo você cometeria se fosse permitido por um dia?
+Qual é a coisa mais estranha na sua geladeira agora?
+O que o seu cachorro, gato ou planta contaria sobre você?
+Qual palavra você falou errado por anos?
+Como você se defenderia de um pombo furioso?
+Que barulho você faz quando levanta do sofá?
+Qual seria o seu nome de super-vilão?
+O que você faria com mil bananas?
+Qual foi a coisa mais boba que fez você ter um ataque de riso?
+Que objeto da sua casa daria um bom amigo?
+Qual seria o pior slogan para vender você?
+Como você explicaria o celular para alguém de 1800?
+O que você gritaria em cima de uma montanha?
+Qual foi a pior coisa que você já cozinhou?
+Que apresentação de talentos você faria se fosse obrigado?`,
+criativas:`Invente um feriado. O que se comemora?
+Que invenção falta no mundo?
+Se a sua vida fosse um livro, qual seria o título?
+Crie uma lei que todos teriam de seguir.
+Qual seria a primeira frase do seu discurso ao ganhar um prêmio?
+Que animal novo você criaria misturando dois?
+Como seria a cidade perfeita?
+O que você colocaria em uma cápsula do tempo?
+Que pergunta você faria para alguém do futuro?
+Invente um esporte e a regra principal.
+Qual seria o cardápio do seu restaurante?
+Se as cores tivessem sabor, qual seria o do azul?
+O que existe do outro lado da Lua?
+Crie um ditado popular novo.
+Como você convenceria um alienígena a provar feijoada?
+Que personagem você colocaria em outra história?
+Qual seria o nome do seu planeta?
+Que profissão vai existir daqui a cem anos?
+Descreva este momento como cena de filme.
+Se você pudesse conversar com um objeto, qual seria e o que perguntaria?
+Invente uma superstição nova.
+Que cheiro deveria virar perfume?
+Qual seria a moral da história da sua semana?`,
+adulto:`Qual foi a maior loucura que você fez depois de beber?
+Qual foi o pior encontro da sua vida?
+O que você já fez para esquecer alguém?
+Qual foi a pior cantada que já deu ou recebeu?
+Que famoso você chamaria para sair?
+Qual foi a mentira que você contou em um primeiro encontro?
+O que faz você perder o interesse na hora?
+Qual foi o lugar mais inusitado em que você já beijou alguém?
+Que mensagem para um ex você se arrepende de ter mandado?
+Qual é a sua maior fraqueza na paquera?
+O que os seus ex diriam de você?
+Qual foi a pior ressaca e quem foi o culpado?
+Que história de balada você só conta para os íntimos?
+Qual foi o fora mais dolorido ou engraçado?
+O que você acha atraente e quase ninguém acha?
+Já fingiu gostar de alguma coisa para conquistar alguém? Do quê?
+Qual seria a sua descrição sincera em um aplicativo de namoro?
+O que você nunca faria de novo por amor?
+Qual bebida você não pode nem sentir o cheiro?
+Com quantos anos você deu o primeiro beijo e como foi?
+Qual foi a situação mais constrangedora com a família de um par?
+O que você faria em uma noite sem nenhuma consequência?
+Qual segredo de um relacionamento antigo você pode contar agora?`},
+pro:{geral:`1Praia|areia, mar, sol, biquíni, onda
+1Pizza|queijo, massa, italiano, fatia, calabresa
+1Montanha-russa|parque, brinquedo, trilho, descer, adrenalina
+1Mickey|rato, Disney, Minnie, orelha, camundongo
+1Chuva|água, guarda-chuva, molhar, nuvem, tempestade
+1Futebol|bola, gol, time, jogador, Copa
+1Avião|voar, piloto, aeroporto, asa, turbina
+1Casamento|noiva, igreja, aliança, festa, padre
+1Churrasco|carne, fogo, domingo, espeto, carvão
+1Celular|telefone, ligar, WhatsApp, tela, aparelho
+1Dentista|dente, boca, doer, cárie, broca
+1Natal|Papai Noel, presente, dezembro, árvore, ceia
+1Cachorro|latir, animal, gato, osso, coleira
+1Chocolate|doce, cacau, Páscoa, marrom, barra
+1Escola|aluno, professor, estudar, aula, caderno
+1Hospital|médico, doente, enfermeira, ambulância, leito
+1Pipoca|cinema, milho, estourar, sal, panela
+1Fila|esperar, parque, pessoas, atrás, vez
+1Mala|viagem, roupa, avião, rodinha, alça
+1Passaporte|viagem, país, documento, carimbo, fronteira
+1Sorvete|gelado, casquinha, verão, sabor, picolé
+1Aniversário|bolo, vela, parabéns, idade, convidado
+1Bicicleta|pedal, roda, andar, capacete, guidão
+1Vampiro|sangue, dente, morcego, Drácula, noite
+1Princesa|castelo, coroa, príncipe, vestido, rainha
+1Pirata|navio, tesouro, gancho, mar, papagaio
+1Espelho|refletir, ver, banheiro, vidro, reflexo
+1Banho|chuveiro, água, sabonete, toalha, xampu
+1Café|preto, manhã, xícara, acordar, pó
+1Geladeira|cozinha, gelo, frio, comida, porta
+1Relógio|hora, pulso, ponteiro, tempo, despertador
+1Elefante|tromba, grande, orelha, cinza, memória
+1Girafa|pescoço, alta, África, manchas, comprida
+1Pinguim|gelo, frio, ave, preto e branco, Antártida
+1Tubarão|mar, dente, morder, peixe, nadar
+1Barata|inseto, chinelo, nojo, voar, antena
+1Semáforo|vermelho, verde, trânsito, parar, amarelo
+1Policial|ladrão, prender, viatura, arma, farda
+1Bombeiro|fogo, mangueira, caminhão, apagar, incêndio
+1Cabeleireiro|cabelo, cortar, tesoura, salão, secador
+1Garçom|restaurante, servir, bandeja, mesa, gorjeta
+1Astronauta|espaço, Lua, foguete, estrela, nave
+1Lua|noite, céu, cheia, Terra, satélite
+1Arco-íris|cor, chuva, céu, sete, pote de ouro
+1Neve|branco, frio, gelo, boneco, inverno
+1Fogos de artifício|céu, barulho, Ano-Novo, explodir, soltar
+1Karaokê|cantar, microfone, música, desafinar, desafinado
+1Selfie|foto, celular, rosto, câmera, autorretrato
+1Academia|músculo, treino, peso, malhar, suor
+1Dieta|comer, emagrecer, peso, salada, nutricionista
+1Chimarrão|erva, cuia, bomba, gaúcho, água quente
+1Feijoada|feijão, porco, sábado, arroz, laranja
+1Brigadeiro|chocolate, festa, bolinha, granulado, leite condensado
+1Hambúrguer|pão, carne, lanche, McDonald's, queijo
+1Tatuagem|pele, desenho, agulha, tinta, permanente
+1Óculos|ver, olho, lente, grau, armação
+1Travesseiro|dormir, cama, cabeça, fronha, pena
+1Sogra|mãe, esposa, marido, família, nora
+1Carteira|dinheiro, bolso, cartão, documento, notas
+1Labirinto|perdido, saída, caminho, parede, Minotauro
+1Guarda-chuva|chuva, molhar, abrir, céu, cabo
+1Sapato|pé, calçar, meia, cadarço, tênis
+1Ovo|galinha, frito, casca, gema, Páscoa
+1Livro|ler, página, autor, biblioteca, capa
+1Banana|fruta, amarela, macaco, casca, cacho
+1Sol|quente, céu, estrela, amarelo, dia
+1Gato|miar, animal, rato, pelo, felino
+1Leite|vaca, branco, beber, queijo, caixa
+2Elevador|subir, prédio, andar, botão, escada
+2Eleição|voto, urna, candidato, presidente, político
+2Farmácia|remédio, comprar, doente, receita, drogaria
+2Ônibus|passageiro, motorista, transporte, passagem, parada
+2Pão de queijo|mineiro, queijo, assar, polvilho, lanche
+2Feriado|folga, trabalho, dia, calendário, descanso
+2Goleiro|futebol, gol, defender, luva, trave
+2Ambulância|hospital, sirene, doente, socorro, emergência
+3Gravidade|cair, Newton, maçã, Terra, peso
+3Preguiça|cansado, descansar, bicho, sofá, trabalhar
+3Inflação|preço, aumento, dinheiro, economia, caro
+3Silêncio|barulho, falar, quieto, som, calado
+3Sorte|azar, trevo, loteria, ganhar, acaso
+3Dor de cotovelo|ciúme, inveja, braço, perder, amor`,
+familia:`1Bebê|criança, chorar, fralda, nascer, pequeno
+1Avó|mãe, neto, velha, família, pai
+1Cama|dormir, quarto, colchão, deitar, lençol
+1Televisão|assistir, canal, controle, novela, tela
+1Vassoura|varrer, bruxa, chão, limpar, pó
+1Chave|porta, abrir, fechadura, trancar, carro
+1Sofá|sentar, sala, televisão, almofada, estofado
+2Madrasta|mãe, pai, casou, Cinderela, má
+2Gêmeos|iguais, irmãos, dois, nascer, parecidos
+2Chupeta|bebê, boca, chorar, bico, chupar
+2Álbum de fotos|imagem, lembrança, família, foto, antigo
+2Panela de pressão|feijão, cozinhar, explodir, barulho, fogão
+2Herança|morrer, dinheiro, parente, testamento, deixar
+2Varal|roupa, secar, pendurar, prendedor, lavar
+2Mesada|dinheiro, pai, mês, filho, ganhar
+2Castigo|criança, pai, errado, proibir, quarto
+3Árvore genealógica|família, parente, origem, avós, sobrenome
+3Saudade|falta, longe, lembrar, sentir, distante
+3Sobrenome|nome, família, pai, último, identidade
+3Mudança de casa|caminhão, caixa, endereço, móveis, trocar`,
+amigos:`1Segredo|contar, esconder, ninguém, sussurrar, saber
+1Apelido|nome, chamar, amigo, curto, engraçado
+1Presente|dar, aniversário, embrulho, caixa, ganhar
+1Videogame|jogar, controle, console, televisão, fase
+1Mochila|costas, escola, carregar, bolsa, zíper
+2Amigo secreto|presente, sortear, Natal, papel, grupo
+2Recreio|escola, intervalo, lanche, brincar, aula
+2Cola na prova|copiar, escola, professor, papel, resposta
+2Vaquinha|dinheiro, juntar, grupo, dividir, pagar
+2Fofoca|falar, vida, outros, contar, segredo
+2Carona|carro, levar, estrada, dedão, junto
+2Trote|telefone, calouro, brincadeira, ligar, faculdade
+2Grupo de WhatsApp|mensagem, celular, conversa, sair, figurinha
+2Formatura|escola, diploma, beca, festa, terminar
+2Pegadinha|enganar, brincadeira, susto, câmera, rir
+3Lealdade|amigo, fiel, confiar, traição, sempre
+3Inveja|querer, outro, olho, ter, pecado
+3Aposta|dinheiro, ganhar, perder, jogo, arriscar
+3Panelinha|grupo, amigos, excluir, escola, fechado
+3Vergonha alheia|outro, mico, constrangido, sentir, passar`,
+casais:`1Beijo|boca, namorar, lábio, amor, selinho
+1Aliança|dedo, casamento, anel, ouro, noivo
+1Flor|planta, rosa, jardim, pétala, cheiro
+1Coração|bater, amor, peito, sangue, vermelho
+1Abraço|braço, apertar, carinho, corpo, dar
+2Lua de mel|casamento, viagem, noivos, hotel, depois
+2Dia dos Namorados|junho, casal, presente, data, amor
+2Ciúme|namorado, desconfiar, trair, possessivo, sentir
+2Serenata|música, janela, cantar, violão, noite
+2Divórcio|separar, casamento, advogado, fim, papel
+2Jantar à luz de velas|romântico, comida, fogo, restaurante, noite
+2Conchinha|dormir, abraçar, casal, mar, cama
+2Buquê|flores, noiva, jogar, casamento, solteira
+2Cupido|flecha, amor, anjo, asa, coração
+2Crush|gostar, paixão, secreto, apaixonado, inglês
+3Alma gêmea|amor, destino, outra, metade, par
+3Primeira impressão|conhecer, aparência, achar, encontro, julgar
+3Fazer as pazes|briga, desculpa, perdoar, voltar, conversar
+3Amor à primeira vista|olhar, paixão, rápido, conhecer, olho`,
+festas:`1Cerveja|beber, álcool, lata, gelada, garrafa
+1Bolo|aniversário, vela, doce, fatia, forno
+1Dança|música, corpo, mexer, passo, balada
+1Gelo|frio, água, congelar, copo, derreter
+1Balão|encher, festa, ar, estourar, voar
+1Carnaval|fantasia, samba, fevereiro, bloco, desfile
+2Churrasqueira|carne, carvão, fogo, assar, grelha
+2Pão de alho|churrasco, tempero, assar, massa, queijo
+2DJ|música, festa, tocar, som, balada
+2Festa junina|quadrilha, fogueira, milho, caipira, junho
+2Ressaca|beber, cabeça, dor, dia, álcool
+2Brinde|copo, bater, saúde, levantar, comemorar
+2Open bar|bebida, grátis, liberado, festa, pagar
+2Festa do pijama|dormir, amigas, noite, roupa, casa
+2Farofa|farinha, churrasco, seca, bacon, comida
+2Penetra|festa, convite, entrar, convidado, escondido
+2Pista de dança|balada, música, chão, luz, dançar
+3Chá de panela|noiva, casamento, cozinha, presente, bebê
+3Dança das cadeiras|música, sentar, parar, roda, brincadeira
+3Festa surpresa|esconder, aniversário, susto, parabéns, saber
+3Saideira|última, bebida, bar, ir embora, cerveja`,
+viagens:`1Mapa|lugar, caminho, país, papel, direção
+1Hotel|dormir, quarto, hóspede, recepção, viagem
+1Barco|água, mar, navegar, remo, vela
+1Trem|trilho, vagão, estação, apito, maquinista
+1Areia|praia, castelo, deserto, grão, pisar
+1Foto|câmera, tirar, imagem, celular, sorrir
+2Aeroporto|avião, voo, mala, embarcar, viajar
+2Torre Eiffel|Paris, França, ferro, alta, ponto turístico
+2Cristo Redentor|Rio, braços, estátua, Corcovado, Jesus
+2Pedágio|estrada, pagar, carro, cabine, cancela
+2Protetor solar|sol, pele, praia, creme, queimar
+2Acampamento|barraca, fogueira, mato, dormir, natureza
+2Intercâmbio|estudar, país, idioma, fora, estudante
+2Cachoeira|água, cair, rio, banho, pedra
+2Turista|viajar, foto, visitar, estrangeiro, passear
+2Cruzeiro|navio, mar, viagem, time, cabine
+2Lembrancinha|comprar, viagem, presente, ímã, recordação
+3Fuso horário|hora, relógio, país, diferença, mundo
+3Jet lag|sono, avião, hora, cansaço, viagem
+3Conexão|voo, esperar, aeroporto, escala, internet
+3Mochilão|viajar, barato, mala, costas, Europa`,
+engracadas:`1Papagaio|falar, pássaro, verde, repetir, louro
+1Chulé|pé, cheiro, sapato, meia, fedor
+1Palhaço|circo, rir, nariz, engraçado, vermelho
+1Arroto|boca, refrigerante, barulho, gás, comer
+1Careta|rosto, fazer, língua, feio, cara
+2Ronco|dormir, barulho, nariz, noite, alto
+2Peruca|cabelo, careca, falso, cabeça, usar
+2Cueca|roupa, homem, baixo, usar, calça
+2Papel higiênico|banheiro, rolo, limpar, folha, branco
+2Cosquinha|rir, dedo, barriga, pé, fazer
+2Dentadura|dente, velho, boca, copo, falso
+2Mico|macaco, vergonha, pagar, animal, passar
+2Gambá|fedor, animal, cheiro, listra, rabo
+2Cotonete|ouvido, limpar, cera, algodão, haste
+2Choque|tomada, elétrico, fio, dedo, energia
+2Bunda|sentar, atrás, corpo, nádega, calça
+3Torcicolo|pescoço, dor, virar, dormir, lado
+3Falar dormindo|sono, noite, sonho, boca, cama
+3Nó na língua|falar, trava, palavra, difícil, boca`,
+criativas:`1Desenho|lápis, papel, fazer, pintar, criança
+1Robô|máquina, metal, controle, futuro, humano
+1Dragão|fogo, asa, lenda, monstro, voar
+1Castelo|rei, princesa, torre, pedra, areia
+1Violão|corda, música, tocar, instrumento, guitarra
+1Sonho|dormir, noite, imaginar, acordar, padaria
+2Máquina do tempo|passado, futuro, viajar, voltar, filme
+2Extraterrestre|planeta, nave, verde, espaço, alienígena
+2Mágico|truque, cartola, coelho, varinha, ilusão
+2Teatro|ator, palco, peça, plateia, cortina
+2Super-herói|poder, capa, salvar, vilão, voar
+2Origami|papel, dobrar, japonês, tsuru, arte
+2Sereia|mar, peixe, cauda, mulher, canto
+2Lâmpada mágica|gênio, desejo, Aladdin, esfregar, três
+2Estátua|parada, pedra, praça, escultura, figura
+2Museu|arte, quadro, antigo, visitar, exposição
+2Roda-gigante|parque, girar, alto, cabine, brinquedo
+3Imaginação|pensar, criar, ideia, mente, criança
+3Poesia|verso, rima, poeta, escrever, estrofe
+3Inspiração|ideia, criar, artista, musa, respirar
+3Trilha sonora|música, filme, cena, som, tocar
+3Universo paralelo|outro, mundo, dimensão, realidade, filme`,
+adulto:`1Cantada|paquera, frase, flertar, conquistar, ruim
+1Ex|namorado, antigo, terminar, passado, voltar
+1Balada|festa, noite, dançar, música, bebida
+1Tequila|limão, sal, bebida, mexicana, shot
+1Motel|casal, quarto, hora, estrada, cama
+2Lingerie|sutiã, calcinha, renda, íntima, mulher
+2Aplicativo de namoro|encontro, perfil, celular, match, conhecer
+2Chupão|pescoço, marca, beijo, roxo, boca
+2Strip-tease|roupa, tirar, dançar, sensual, pole dance
+2Camisinha|proteção, sexo, látex, gravidez, usar
+2Amante|traição, casado, escondido, caso, outro
+2Porre|beber, álcool, bêbado, cair, demais
+2Despedida de solteiro|casamento, amigos, festa, noivo, última
+2Ficante|namorar, beijar, sério, compromisso, casual
+2Happy hour|bar, trabalho, bebida, sexta, depois
+2Nudes|foto, pelado, enviar, celular, corpo
+3Ressaca moral|arrependimento, bebida, vergonha, dia, culpa
+3Tensão sexual|clima, atração, desejo, olhar, beijo
+3Amizade colorida|benefício, ficar, amigo, cor, namoro`}};
+const CATS={geral:'Geral',familia:'Família',amigos:'Amigos',casais:'Casais',festas:'Festas e churrascos',viagens:'Viagens',engracadas:'Engraçadas',criativas:'Criativas',adulto:'Adultos (18+)'};
+const ITENS={};for(const g in CONT){ITENS[g]=[];for(const c in CONT[g])for(const l of CONT[g][c].split('\n')){const o={c};if(g==='mis'||g==='pro'){o.n=+l[0];o.t=l.slice(1)}else o.t=l;if(g==='pro'){const[w,x]=o.t.split('|');o.t=w;o.x=x.split(', ')}ITENS[g].push(o)}}
+ITENS.pro.slice(60).forEach(o=>{if(o.c!=='adulto')PRO.push([o.t,o.x.slice(0,4).join(', ')])});
+['mis','rnk','ano'].forEach(g=>BANCO[g]=ITENS[g]);
+const DEF={mis:{cat:['geral','familia','amigos','festas','engracadas','criativas'],niv:0,dur:60,novas:1},rnk:{cat:['geral','familia','amigos','festas','viagens','engracadas','criativas'],voltas:1},ano:{cat:['geral','familia','amigos','festas','viagens','engracadas','criativas'],tot:5,modo:'quem',crit:'engraçada'},pro:{cat:['geral','familia','amigos','festas','viagens','engracadas','criativas'],niv:0,seg:60,voltas:2,pulo:3,fis:'todos',nt:2,tm:{},modo:'eq'}};
+const cf=(g,k,s=S)=>{const v=((s.cf||{})[g]||{})[k];return v===undefined?DEF[g][k]:v};
+const equipe=(s=S)=>cf('pro','modo',s)==='eq',turma_=(g,r)=>g==='mis'||g==='rnk'||g==='ano'||(g==='pro'&&(r?!!r.eq:equipe()));
+const uk=g=>g==='pro'?'eq':g,tudo=(g,s=S)=>[...ITENS[g].map((o,i)=>({...o,id:i})),...((s.meu||{})[g]||[]).map(o=>({c:'nossas',n:2,...o,id:'m'+c3(o.t)}))];
+/* sorteia um item ainda não usado; se acabar, volta pelo mais antigo */
+function sorte(g,fora=[]){const u=(S.uz||{})[uk(g)]||[],c=cf(g,'cat'),nv=g==='mis'||g==='pro'?cf(g,'niv'):0,L=tudo(g).filter(o=>(o.c==='nossas'||c.includes(o.c))&&!fora.includes(o.t)),N=L.filter(o=>!nv||o.n===nv||o.c==='nossas'),B=N.length?N:L;
+  let l=B.filter(o=>!u.includes(o.id));if(!l.length)l=B.slice().sort((a,b)=>u.indexOf(a.id)-u.indexOf(b.id)).slice(0,Math.max(1,B.length>>2));return l[Math.floor(Math.random()*l.length)]||{t:'?',id:-1,n:1,x:[]}}
+const marca=(s,g,id)=>{const k=uk(g);s.uz=s.uz||{};s.uz[k]=[...(s.uz[k]||[]).filter(x=>x!==id),id].slice(-Math.floor(ITENS[g].length*.9))};
+const perde=(s,id,g,n)=>{const p=s.pl.find(p=>p.id===id),r=s.r[g];if(p){p.o=p.o||{};p.o[g]=Math.max(0,(p.o[g]||0)-n)}r.gn=r.gn||{};r.gn[id]=(r.gn[id]||0)-n};
+const quor=r=>r.ord.length>4?2:1,daVez=r=>r.T&&r.T.length?r.T[(r.n-1)%r.T.length]:0;
+function vezEq(r){const k=(r.n-1)%r.T.length,v=Math.floor((r.n-1)/r.T.length),t=r.T[k].ids,o=r.T[(k+1)%r.T.length].ids;r.da=t[v%t.length];r.fi=r.fis==='um'?o[v%o.length]:''}
+function fimEq(s,r){r.ph='fim';const m=Math.max(...r.T.map(t=>t.p)),W=r.T.filter(t=>t.p===m);if(r.pg)return;r.pg=1;W.forEach(t=>t.ids.forEach(i=>ponto(s,i,'pro',W.length>1?1:3)))}
+const notaRk=(a,b)=>a.reduce((n,x,i)=>{const d=Math.abs(b.indexOf(x)-i);return n+(d===0?2:d===1?1:0)},0);
+function contaRk(s,r){const c=r.a[r.da];r.ph='resp';r.gq={};const o=Object.keys(r.a).filter(i=>i!==r.da&&r.ord.includes(i));let t=0;o.forEach(i=>{const n=notaRk(c,r.a[i]);t+=n;r.gq[i]=n;ponto(s,i,'rnk',n)});const m=Math.round(t/Math.max(1,o.length));r.gq[r.da]=m;ponto(s,r.da,'rnk',m)}
+function prontoRk(s,r){if(r.ph==='joga'&&r.a[r.da]&&r.ord.every(x=>r.a[x]))contaRk(s,r)}
+function abreAno(s,r){r.rs=Object.entries(r.a).filter(x=>x[1]).map(([w,t])=>({w,t})).sort((a,b)=>hash(r.k+r.n+a.w)-hash(r.k+r.n+b.w));r.i=0;r.vt={};r.gq={};r.ph=r.rs.length<2?'vazia':r.modo==='quem'?'vota':'voto'}
+function prontoAno(s,r){
+  if(r.ph==='escreve'&&r.ord.every(x=>r.a[x]!==undefined))return abreAno(s,r);
+  if(r.ph==='vota'){const w=r.rs[r.i].w;if(r.ord.every(x=>x===w||r.vt[x]))revela(s,r)}
+  if(r.ph==='voto'&&r.ord.every(x=>r.vt[x]!==undefined))revela(s,r)}
+function revela(s,r){r.gq={};const g=(i,n)=>{if(n&&r.ord.includes(i)){r.gq[i]=(r.gq[i]||0)+n;ponto(s,i,'ano',n)}};
+  if(r.ph==='vota'){const w=r.rs[r.i].w;let e=0;r.ord.forEach(x=>{if(x!==w&&r.vt[x]){if(r.vt[x]===w)g(x,2);else e++}});g(w,e)}
+  else Object.values(r.vt).forEach(i=>{if(r.rs[i])g(r.rs[i].w,1)});r.ph='mostra'}
+const troca1=(r,w,v)=>{r.m[w]=v?{n:++r.sn,t:v.t,nv:v.n,c:v.c}:null;delete r.pd[w]};
+const NV={
+  mis:{min:3,ap(s,a,r){const g='mis',w=a.who;if(a.t==='fim'){r.ph='fim';r.ord.forEach(i=>r.m[i]&&r.h.push({w:i,t:r.m[i].t,nv:r.m[i].nv,r:'aberta'}));r.fe=Date.now();return true}
+    if(a.t==='entra'){if(r.ord.includes(w)||r.ord.length>=MAX)return false;r.ord.push(w);r.nm[w]=a.nm;troca1(r,w,a.v);marca(s,g,a.v.id);return true}
+    if(!r.ord.includes(w))return false;const nova=i=>{troca1(r,i,r.novas?a.v:null);if(r.novas)marca(s,g,a.v.id)};
+    if(a.t==='diz'){const m=r.m[w];if(!m||m.n!==a.n||r.pd[w])return false;r.pd[w]={sim:[],nao:[]};return true}
+    if(a.t==='desdiz'){if(!r.pd[w]||r.pd[w].sim.length+r.pd[w].nao.length)return false;delete r.pd[w];return true}
+    if(a.t==='troca'){if(!r.m[w]||r.m[w].n!==a.n||r.pd[w]||(r.tr[w]||0)>=2)return false;r.tr[w]=(r.tr[w]||0)+1;troca1(r,w,a.v);marca(s,g,a.v.id);return true}
+    const m=r.m[a.to];if(!m||m.n!==a.n||a.to===w)return false;
+    if(a.t==='voto'){const q=r.pd[a.to];if(!q||q.sim.includes(w)||q.nao.includes(w))return false;(a.sim?q.sim:q.nao).push(w);const c=quor(r);
+      if(q.sim.length>=c){ponto(s,a.to,g,m.nv);r.h.push({w:a.to,t:m.t,nv:m.nv,r:'ok'});r.ul={k:a.id,r:'ok',w:a.to,t:m.t,nv:m.nv};nova(a.to)}
+      else if(q.nao.length>=c){r.h.push({w:a.to,t:m.t,nv:m.nv,r:'nao'});r.ul={k:a.id,r:'nao',w:a.to,t:m.t};nova(a.to)}return true}
+    if(a.t==='acusa'){const c=w+'>'+m.n;if(r.pd[a.to]||r.ac.includes(c))return false;
+      if(a.x===m.t){ponto(s,w,g,2);r.h.push({w:a.to,t:m.t,nv:m.nv,r:'pego',por:w});r.ul={k:a.id,r:'pego',w:a.to,t:m.t,por:w};nova(a.to)}
+      else{r.ac.push(c);perde(s,w,g,1);r.ul={k:a.id,r:'errou',w:a.to,por:w}}return true}
+    return false},
+   sai(s,r,id){r.ord=r.ord.filter(x=>x!==id);delete r.m[id];delete r.pd[id];for(const i in r.pd)for(const k of['sim','nao'])r.pd[i][k]=r.pd[i][k].filter(x=>x!==id);if(r.ord.length<2)NV.mis.ap(s,{t:'fim'},r)}},
+  rnk:{min:3,ap(s,a,r){if(r.n!==a.n)return false;
+    if(a.t==='ord'){if(r.ph!=='joga'||!r.ord.includes(a.who)||a.v.length!==r.li.length||!r.li.every(x=>a.v.includes(x)))return false;r.a[a.who]=a.v;prontoRk(s,r);return true}
+    if(a.t==='segue'){if(r.ph!=='joga'||!r.a[r.da]||Object.keys(r.a).length<2)return false;contaRk(s,r);return true}
+    if(a.t==='prox'||a.t==='pula'){if(a.t==='prox'?r.ph!=='resp':r.ph!=='joga')return false;if(r.n>=r.fila.length){r.ph='fim';return true}r.n++;r.da=r.fila[r.n-1];r.li=r.ord.filter(x=>x!==r.da);r.a={};r.gq={};r.q=a.v.t;marca(s,'rnk',a.v.id);r.ph='joga';return true}
+    return false},
+   sai(s,r,id){r.ord=r.ord.filter(x=>x!==id);const f=r.fila.slice(0,r.n-1),d=r.fila.slice(r.n).filter(x=>x!==id);delete r.a[id];if(r.ord.length<3){r.ph='fim';return}
+     if(r.da===id&&r.ph==='joga'){if(!d.length){r.ph='fim';return}r.fila=[...f,...d];r.da=d[0];r.li=r.ord.filter(x=>x!==r.da);r.a={};return}
+     r.fila=[...f,r.da,...d];r.li=r.li.filter(x=>x!==id);for(const i in r.a)r.a[i]=r.a[i].filter(x=>x!==id);prontoRk(s,r)}},
+  ano:{min:3,ap(s,a,r){if(r.n!==a.n)return false;const em=r.ord.includes(a.who),nova=()=>{r.q=a.v.t;marca(s,'ano',a.v.id);r.a={};r.rs=[];r.vt={};r.ph='escreve'};
+    if(a.t==='resp'){if(r.ph!=='escreve'||!em)return false;r.a[a.who]=a.x?String(a.x).slice(0,160):0;prontoAno(s,r);return true}
+    if(a.t==='outra'){if(r.ph!=='escreve')return false;nova();return true}
+    if(a.t==='vt'){if(!em)return false;if(r.ph==='vota'){if(r.i!==a.i||a.to===a.who||!r.ord.includes(a.to))return false}else if(r.ph==='voto'){if(!r.rs[a.to]||r.rs[a.to].w===a.who)return false}else return false;r.vt[a.who]=a.to;prontoAno(s,r);return true}
+    if(a.t==='segue'){if(r.ph==='escreve'){if(!Object.keys(r.a).length)return false;abreAno(s,r);return true}if((r.ph==='vota'&&r.i===a.i&&Object.keys(r.vt).some(x=>x!==r.rs[r.i].w))||(r.ph==='voto'&&Object.keys(r.vt).length)){revela(s,r);return true}return false}
+    if(a.t==='prox'){if(r.ph==='mostra'&&r.modo==='quem'){if(r.i!==a.i)return false;if(r.i<r.rs.length-1){r.i++;r.vt={};r.gq={};r.ph='vota';return true}}else if(r.ph!=='mostra'&&r.ph!=='vazia')return false;if(r.n>=r.tot){r.ph='fim';return true}r.n++;nova();return true}
+    return false},
+   sai(s,r,id){r.ord=r.ord.filter(x=>x!==id);delete r.a[id];delete r.vt[id];if(r.ord.length<3){r.ph='fim';return}
+     if(r.ph==='vota'){const k=r.rs.findIndex(x=>x.w===id);for(const v in r.vt)if(r.vt[v]===id)delete r.vt[v];if(k===r.i){r.rs.splice(k,1);r.vt={};if(r.i>=r.rs.length){r.ph='vazia';return}}else if(k>r.i)r.rs.splice(k,1)}
+     prontoAno(s,r)}},
+  pro:{min:4,ap(s,a,r){if(r.n!==a.n)return false;const t=daVez(r);
+    if(a.t==='ja'){if(r.ph!=='pronto')return false;Object.assign(r,{ph:'joga',ini:a.ini,w:a.v,cn:0,pu:0,tv:[]});marca(s,'pro',a.v.id);return true}
+    if(a.t==='c'){if(r.ph!=='joga'||r.cn!==a.cn)return false;if(a.res==='pula'){if(r.pulo===3&&r.pu>=3)return false;r.pu++}r.cn++;const v=a.res==='ok'?1:a.res==='proib'||(a.res==='pula'&&r.pulo===-1)?-1:0;t.p+=v;r.tv.push({w:r.w.t,res:a.res,v});r.w=a.v;marca(s,'pro',a.v.id);return true}
+    if(a.t==='tfim'){if(r.ph!=='joga')return false;r.tv.push({w:r.w.t,res:'tempo',v:0});r.ph='vira';return true}
+    if(a.t==='corr'){const x=r.tv[a.i];if(r.ph!=='vira'||!x||x.res!==a.de)return false;const o=['ok','pula','proib'],n=o[(o.indexOf(x.res)+1)%3];t.p-=x.v;x.res=n;x.v=n==='ok'?1:n==='proib'||(n==='pula'&&r.pulo===-1)?-1:0;t.p+=x.v;return true}
+    if(a.t==='prox'){if(r.ph!=='vira')return false;r.hi=[...(r.hi||[]),{t:(r.n-1)%r.T.length,da:r.da,l:r.tv}];if(r.n>=r.tt){const m=Math.max(...r.T.map(t=>t.p));if(!a.ok&&r.T.filter(t=>t.p===m).length>1){r.ph='empate';return true}fimEq(s,r);return true}r.n++;vezEq(r);r.ph='pronto';return true}
+    if(a.t==='mais'){if(r.ph!=='empate')return false;r.tt+=r.T.length;r.n++;vezEq(r);r.ph='pronto';return true}
+    if(a.t==='fica'){if(r.ph!=='empate')return false;fimEq(s,r);return true}
+    return false},
+   sai(s,r,id){r.ord=r.ord.filter(x=>x!==id);r.T.forEach(t=>t.ids=t.ids.filter(x=>x!==id));if(r.T.some(t=>t.ids.length<2)){r.hi=[...(r.hi||[]),...(r.tv&&r.ph!=='pronto'?[{t:(r.n-1)%r.T.length,da:r.da,l:r.tv}]:[])];fimEq(s,r);r.curto=1;return}
+     if(r.da===id){if(r.ph==='joga'){r.tv.push({w:r.w.t,res:'tempo',v:0});r.ph='vira'}else if(r.ph==='pronto')vezEq(r)}else if(r.fi===id)vezEq(r)}}
+};
+/* monta as equipes: respeita quem foi posto à mão e equilibra o resto */
+const COREQ=['Azul','Vermelha','Verde'],corEq=['#1585dd','#d23b2b','#15935a'];
+function equipes(P){const n=Math.min(cf('pro','nt'),P.length>5?3:2),tm=cf('pro','tm'),T=Array.from({length:n},(_,i)=>({n:COREQ[i],p:0,ids:[]}));P.forEach(p=>{if(tm[p.id]<n)T[tm[p.id]].ids.push(p.id)});P.forEach(p=>{if(!(tm[p.id]<n))T.slice().sort((a,b)=>a.ids.length-b.ids.length)[0].ids.push(p.id)});return T}
+function podeN(g,P){if(P.length<NV[g].min)return`Precisa de pelo menos ${NV[g].min} pessoas marcadas e com o jogo aberto.`+(g==='pro'?' Com 3, use o modo Duplas.':'');if(g==='pro'&&equipes(P).some(t=>t.ids.length<2))return'Cada equipe precisa de pelo menos 2 pessoas.';return''}
+function comecaN(g){const P=aptos();if(podeN(g,P))return;const n=(S.rn||{})[g]||0,L=P.length,r={ord:P.map(p=>p.id),nm:Object.fromEntries(P.map(p=>[p.id,p.n])),ph:'joga'};let nix=[];
+  if(g==='mis'){const f=[],m={};P.forEach((p,i)=>{const o=sorte(g,f);f.push(o.t);nix.push(o.id);m[p.id]={n:i+1,t:o.t,nv:o.n,c:o.c}});Object.assign(r,{m,sn:L,pd:{},tr:{},ac:[],h:[],novas:cf(g,'novas'),dur:cf(g,'dur'),ini:Date.now()})}
+  else if(g==='rnk'){const o=sorte(g),f=[];for(let i=0;i<cf(g,'voltas')*L;i++)f.push(P[(n+i)%L].id);nix=[o.id];Object.assign(r,{q:o.t,n:1,fila:f,da:f[0],li:r.ord.filter(x=>x!==f[0]),gq:{}})}
+  else if(g==='ano'){const o=sorte(g);nix=[o.id];Object.assign(r,{q:o.t,n:1,tot:cf(g,'tot'),modo:cf(g,'modo'),crit:cf(g,'crit'),ph:'escreve',rs:[],vt:{},i:0})}
+  else{const T=equipes(P);if(n%2)T.reverse();Object.assign(r,{eq:1,T,n:1,tt:cf(g,'voltas')*T.length,seg:cf(g,'seg'),pulo:cf(g,'pulo'),fis:cf(g,'fis'),ph:'pronto',hi:[]});vezEq(r)}
+  act({op:'r0',g,n,nix,r});scrollTo({top:0,behavior:'smooth'})}
+/* ---------- telas dos jogos de turma ---------- */
+const COMO={mis:['Cada um recebe uma missão que só aparece no próprio celular.','Cumpra sem ninguém perceber e toque em Cumpri. Outra pessoa confirma e você pontua: fácil 1, média 2, difícil 3.','Desconfiou de alguém? Escolha a missão dele entre quatro. Acertou, ganha 2. Errou, perde 1.','Guarde o celular no bolso e aproveite a festa. Só abra quando precisar.'],
+ rnk:['A cada rodada, uma pessoa monta em segredo um ranking dos outros para a pergunta.','Os demais tentam montar o mesmo ranking.','Posição certa vale 2 pontos. Errar por uma posição vale 1.','Quem montou ganha a média dos outros, então vale ser sincero.'],
+ ano:['Todos respondem à mesma pergunta em segredo.','As respostas aparecem uma por vez, e cada um vota em quem escreveu.','Acertar vale 2. O autor ganha 1 por pessoa que enganar.','Não quer responder? Toque em Pular. Ninguém fica sabendo.'],
+ pro:['Uma pessoa explica a palavra para a própria equipe, sem dizer as proibidas.','Acerto vale 1 ponto. Palavra proibida tira 1.','Os adversários veem a carta e fiscalizam.','Quando o tempo acaba, a vez passa para a outra equipe.']};
+const ESTR=n=>['','Fácil','Média','Difícil'][n]||'Média',lc={},abertos={};let olhoM=0,susp='',ordL=null,mudar=0,adu=0,carr=Date.now();
+const como=(g,ab)=>`<details class="como" ${ab?'open':''}><summary>Como jogar</summary><ol>${COMO[g].map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+const opc=(g,k,tit,L)=>`<h2 style="margin-top:8px">${tit}</h2><div class="opts bola">${L.map(([v,x])=>`<button data-cf="${k}" data-val='${JSON.stringify(v)}' aria-pressed="${cf(g,k)===v}">${x}</button>`).join('')}</div>`;
+function cfgN(g,P){const c=cf(g,'cat'),meu=(S.meu||{})[g]||[],cats=`<h2 style="margin-top:8px">Categorias</h2><div class="opts" id="cats">${Object.entries(CATS).map(([k,x])=>`<button data-cat="${k}" aria-pressed="${c.includes(k)}">${k==='adulto'&&Date.now()-adu<4000?'Todos têm 18 anos ou mais?':x}</button>`).join('')}</div>`,
+  nv=opc(g,'niv','Dificuldade',[[0,'Misturada'],[1,'Fácil'],[2,'Média'],[3,'Difícil']]),nome={mis:'missões',rnk:'perguntas',ano:'perguntas',pro:'palavras'}[g],
+  cria=`<details class="como" data-ab="${g}" ${abertos[g]?'open':''}><summary>Criar ${nome} da turma${meu.length?` (${meu.length})`:''}</summary><div class="sec"><input id="nt" maxlength="${g==='pro'?30:110}" autocomplete="off" aria-label="Texto" placeholder="${g==='pro'?'Palavra para explicar':g==='mis'?'Ex.: fazer alguém falar do vizinho':g==='rnk'?'Ex.: quem ganharia no videogame?':'Ex.: qual foi o pior emprego?'}">${g==='pro'?'<input id="nx" maxlength="90" autocomplete="off" aria-label="Palavras proibidas" placeholder="Proibidas, separadas por vírgula">':''}<button data-cria>Adicionar</button><p class="err" id="ne"></p>${meu.map((o,i)=>`<div class="item"><span>${esc(o.t)}${o.x?`<small>${esc(o.x.join(', '))}</small>`:''}</span><button data-apaga="${i}" aria-label="Apagar">✕</button></div>`).join('')}</div></details>`;
+  if(g==='mis')return opc(g,'dur','Duração',[[15,'15 min'],[30,'30 min'],[60,'1 hora'],[120,'2 horas'],[0,'Sem limite']])+nv+opc(g,'novas','Depois de cumprir',[[1,'Recebe outra missão'],[0,'Só uma missão']])+cats+cria;
+  if(g==='rnk')return opc(g,'voltas','Rodadas',[[1,`1 volta (${P.length})`],[2,`2 voltas (${P.length*2})`],[3,`3 voltas (${P.length*3})`]])+cats+cria;
+  if(g==='ano')return opc(g,'tot','Perguntas',[[3,'3'],[5,'5'],[8,'8'],[10,'10']])+opc(g,'modo','Como pontuar',[['quem','Descobrir quem escreveu'],['voto','Votar na melhor resposta']])+(cf(g,'modo')==='voto'?opc(g,'crit','Vence a resposta mais',[['engraçada','Engraçada'],['criativa','Criativa'],['surpreendente','Surpreendente']]):'')+cats+cria;
+  const T=equipes(P);return opc(g,'modo','Modo',[['eq','Equipes'],['du','Duplas, como antes']])+`<h2 style="margin-top:8px">Equipes</h2><p>Toque no nome para mudar de equipe.</p><div class="eqs">${T.map((t,i)=>`<div style="--c:${corEq[i]}"><b>${t.n}</b>${t.ids.map(id=>`<button data-eq="${esc(id)}" data-de="${i}">${id===me.id?'Você':esc((S.pl.find(p=>p.id===id)||{}).n)}</button>`).join('')}</div>`).join('')}</div><button data-sorteq>Sortear equipes</button>`+(P.length>5?opc(g,'nt','Quantas equipes',[[2,'2'],[3,'3']]):'')+opc(g,'seg','Tempo por vez',[[45,'45 s'],[60,'1 min'],[90,'1 min e meio'],[120,'2 min']])+opc(g,'voltas','Vezes de cada equipe',[[2,'2'],[3,'3'],[4,'4'],[6,'6']])+opc(g,'pulo','Pular carta',[[3,'Até 3 por vez'],[99,'Livre'],[-1,'Tira 1 ponto']])+opc(g,'fis','Quem fiscaliza',[['todos','Todos os adversários'],['um','Um adversário por vez']])+nv+cats+cria}
+const podio=(r,nm,tit='Fim da partida')=>{const T=Object.keys(r.nm).filter(i=>r.ord.includes(i)||(r.gn||{})[i]).map(i=>[i,(r.gn||{})[i]||0]).sort((a,b)=>b[1]-a[1]),mx=T[0]?T[0][1]:0,W=T.filter(x=>x[1]===mx&&mx>0);return`<div class="res"><p>${tit}</p><h2>${!W.length?'Ninguém pontuou':W.length>1?'Empate: '+W.map(x=>nm(x[0])).join(' e '):nm(W[0][0])+(W[0][0]===me.id?' ganhou a partida!':' ganhou!')}</h2></div><div class="lista">${T.map(([i,n])=>`<div class="alt cr ${n===mx&&mx>0?'certa':''}"><span>${1+T.filter(x=>x[1]>n).length}º ${nm(i)}</span><b>${pt(n).replace('-','−')}</b></div>`).join('')}</div>`};
+/* quatro opções para a acusação: a missão certa e três parecidas, sempre as mesmas para a mesma dupla */
+function opAcusa(r,to){const m=r.m[to],L=ITENS.mis.filter(o=>o.t!==m.t&&(o.c===m.c||(m.c==='nossas'&&cf('mis','cat').includes(o.c)))),k=r.k+me.id+to+m.n,o=L.slice().sort((a,b)=>hash(k+a.t)-hash(k+b.t)).slice(0,3).map(x=>x.t);return[...o,m.t].sort((a,b)=>hash(a+k)-hash(b+k))}
+function telaN(g,r){
+  const P=aptos(),nm=id=>id===me.id?'Você':esc((r&&r.nm[id])||'?'),n2=id=>id===me.id?'você':nm(id),er=podeN(g,P),ini=`<button class="sun go" data-vain ${er?'disabled':''}>${r?'Nova partida':'Começar partida'}</button>${er?`<p class="err">${er}</p>`:''}`,cfg=()=>cfgN(g,P);
+  clearInterval(relo);
+  if(!r)return poeN(como(g,1)+ini+cfg(),'');
+  const joga=r.ord.includes(me.id),corte=`<button data-corta>${Date.now()-corta<3000?'Toque de novo para cancelar':'Cancelar partida'}</button>`,fora='<p>Você entra na próxima partida.</p>';let h='',s='';
+  const falta=L=>L.length?`<p>Falta: ${L.map(n2).join(', ')}</p>`:'',seg_=c=>c?'<button data-nj="segue">Seguir sem esperar</button>':'';
+  if(g==='mis'){
+    const hist=()=>{const L=r.h.filter(x=>r.ph==='fim'||x.r!=='aberta');return L.length?`<h2>${r.ph==='fim'?'As missões secretas':'O que já rolou'}</h2><div class="lista">${L.slice().reverse().map(x=>`<div class="alt ${x.r==='ok'?'certa':''}">${esc(x.t)}<small>${nm(x.w)}: ${x.r==='ok'?`cumpriu, +${x.nv}`:x.r==='pego'?`foi descoberto por ${n2(x.por)}`:x.r==='nao'?'não valeu':'não cumpriu a tempo'}</small></div>`).join('')}</div>`:''};
+    if(r.ph==='fim')h=podio(r,nm)+hist()+ini+como(g)+cfg();
+    else{const m=r.m[me.id],u=r.ul,pd=Object.keys(r.pd).filter(i=>i!==me.id&&joga&&!r.pd[i].sim.includes(me.id)&&!r.pd[i].nao.includes(me.id)),f=r.dur?new Date(r.ini+r.dur*6e4):0;
+      h=(u?`<p class="gan">${u.r==='ok'?`${nm(u.w)} cumpriu: ${esc(u.t)}. +${u.nv}`:u.r==='pego'?`${nm(u.por)} descobriu ${n2(u.w)}! Era: ${esc(u.t)}`:u.r==='nao'?`A missão de ${n2(u.w)} não valeu: ${esc(u.t)}`:`${nm(u.por)} acusou ${n2(u.w)} e errou. −1`}</p>`:'')
+      +pd.map(i=>`<div class="res"><p>${nm(i)} diz que cumpriu:</p><h2>${esc(r.m[i].t)}</h2><p>Aconteceu mesmo?</p><div class="vt"><button class="sun" data-nj="voto" data-to="${esc(i)}" data-sim="1">Aconteceu</button><button data-nj="voto" data-to="${esc(i)}">Não vi isso</button></div></div>`).join('')
+      +(!joga?`<p>A partida já começou.</p><button class="sun go" data-nj="entra">Entrar na partida</button>`:!m?'<p class="gan">Você já fez a sua parte. Agora é só desconfiar dos outros.</p>':`<button class="card2 mi ${olhoM===m.n?'v':''}" data-olho>${olhoM===m.n?`<small>${ESTR(m.nv)}, vale ${pt(m.nv)}</small><b class="big">${esc(m.t)}</b><small>Toque para esconder</small>`:'<b class="big">Sua missão</b><small>Toque para ver. Confira se ninguém está olhando.</small>'}</button>`+(r.pd[me.id]?`<p class="gan">Esperando ${quor(r)===1?'alguém confirmar':'2 pessoas confirmarem'}. Peça para abrirem o jogo.</p><button data-nj="desdiz">Ainda não cumpri</button>`:`<button class="sun go" data-nj="diz">Cumpri!</button>${(r.tr[me.id]||0)<2?`<button data-nj="troca">Trocar de missão (${2-(r.tr[me.id]||0)})</button>`:''}`))
+      +(joga&&r.ord.length>1?`<h2>Desconfia de alguém?</h2>`+(susp&&r.m[susp]&&!r.pd[susp]?(r.ac.includes(me.id+'>'+r.m[susp].n)?`<p>Você já errou esta de ${n2(susp)}. Espere a próxima missão.</p>`:`<p>Qual é a missão de ${n2(susp)}? Errar tira 1 ponto.</p><div class="lista">${opAcusa(r,susp).map(t=>`<button data-acusa="${esc(t)}">${esc(t)}</button>`).join('')}</div>`)+'<button data-susp="">Deixar para lá</button>':`<div class="opts">${r.ord.filter(i=>i!==me.id&&r.m[i]&&!r.pd[i]).map(i=>`<button data-susp="${esc(i)}">${nm(i)}</button>`).join('')}</div>`):'')
+      +`<p>${f?`Termina às ${String(f.getHours()).padStart(2,'0')}:${String(f.getMinutes()).padStart(2,'0')}.`:'Sem limite de tempo.'}</p>`+hist()+`<button data-encerra>${Date.now()-corta<3000?'Toque de novo para encerrar':'Encerrar e revelar as missões'}</button>`;
+      if(r.dur){const c=()=>{const z=((S||{}).r||{}).mis;if(z&&z.k===r.k&&z.ph!=='fim'&&Date.now()>z.ini+z.dur*6e4)nj('fim')};relo=setInterval(c,3000);setTimeout(c)}}
+  }
+  if(g==='rnk'){
+    const cab=`<div class="bar"><b>Rodada ${r.n} de ${r.fila.length}</b></div><h2 class="perg">${esc(r.q)}</h2>`;
+    if(r.ph==='fim')h=podio(r,nm)+ini+como(g)+cfg();
+    else if(r.ph==='resp'){const c=r.a[r.da];h=cab+`<h2>O ranking de ${n2(r.da)}</h2><div class="lista">${c.map((i,k)=>`<div class="alt cr certa"><span>${k+1}º ${nm(i)}</span></div>`).join('')}</div><h2>Os palpites</h2><div class="lista">${Object.keys(r.a).filter(i=>i!==r.da).sort((a,b)=>r.gq[b]-r.gq[a]).map(i=>`<div class="alt cr"><span>${nm(i)}</span><b>+${r.gq[i]}</b><small>${r.a[i].map((x,k)=>{const d=Math.abs(c.indexOf(x)-k);return`<i class="pz ${d===0?'c2':d===1?'c1':''}">${k+1}º ${nm(x)}</i>`}).join(' ')}</small></div>`).join('')}</div><p class="gan">${nm(r.da)} ${r.da===me.id?'ganhou':'ganhou'} +${r.gq[r.da]}, a média dos outros.</p><p>Verde: posição certa. Amarelo: errou por uma.</p><button class="sun go" data-nj="prox">${r.n<r.fila.length?'Próxima rodada':'Ver o campeão'}</button>`+corte}
+    else if(!joga)h=cab+fora+corte;
+    else{const ch=r.k+r.n;if(!ordL||ordL.k!==ch||ordL.l.length!==r.li.length||!r.li.every(x=>ordL.l.includes(x))){ordL={k:ch,l:r.li.slice().sort((a,b)=>hash(ch+me.id+a)-hash(ch+me.id+b))};mudar=0}
+      const env=r.a[me.id]&&!mudar;
+      h=cab+(r.da===me.id?'<p>É a sua vez. Monte o seu ranking em segredo, do que mais combina para o que menos combina.</p>':`<p>Como ${nm(r.da)} montaria este ranking? Do que mais combina para o que menos combina.</p>`)+(env?`<div class="lista">${r.a[me.id].map((i,k)=>`<div class="alt cr"><span>${k+1}º ${nm(i)}</span></div>`).join('')}</div><p class="gan">Enviado. Ninguém vê até todos terminarem.</p><button data-mudar>Mudar o meu</button>`:`<div class="arr" id="arr">${ordL.l.map((i,k)=>`<div data-id="${esc(i)}"><i class="peg" aria-hidden="true">⠿</i><span>${k+1}º ${nm(i)}</span><button data-sobe="${k}" ${k?'':'disabled'} aria-label="Subir ${nm(i)}">↑</button><button data-desce="${k}" ${k<ordL.l.length-1?'':'disabled'} aria-label="Descer ${nm(i)}">↓</button></div>`).join('')}</div><p>Arraste pela alça ou use as setas.</p><button class="sun go" data-nj="ord">Enviar ranking</button>`)+corte;
+      const fl=r.ord.filter(x=>!r.a[x]);s=falta(fl)+(r.a[me.id]&&!r.a[r.da]&&!on(r.da)?`<button data-nj="pula">Pular a vez de ${nm(r.da)}</button>`:r.a[me.id]?seg_(r.a[r.da]&&Object.keys(r.a).length>1):'')}
+  }
+  if(g==='ano'){
+    const cab=`<div class="bar"><b>Pergunta ${r.n} de ${r.tot}</b>${r.ph==='vota'||(r.ph==='mostra'&&r.modo==='quem')?`<span>Resposta ${r.i+1} de ${r.rs.length}</span>`:''}</div><h2 class="perg">${esc(r.q)}</h2>`,pr=`<button class="sun go" data-nj="prox">${r.modo==='quem'&&r.ph==='mostra'&&r.i<r.rs.length-1?'Próxima resposta':r.n<r.tot?'Próxima pergunta':'Ver o campeão'}</button>`,pts=Object.entries(r.gq||{}).filter(x=>x[1]).map(([i,n])=>`${nm(i)} +${n}`).join(', ');
+    if(r.ph==='fim')h=podio(r,nm)+ini+como(g)+cfg();
+    else if(r.ph==='vazia')h=cab+'<p class="gan">Quase ninguém quis responder esta. As respostas ficam em segredo.</p>'+pr+corte;
+    else if(r.ph==='escreve'){const v=r.a[me.id];h=cab+(!joga?fora:v===undefined?'<textarea id="ra" maxlength="160" rows="3" aria-label="Sua resposta" placeholder="Escreva a sua resposta"></textarea><p class="err" id="ne"></p><button class="sun go" data-nj="resp">Enviar em segredo</button><div class="vt"><button data-nj="passo">Pular esta</button><button data-nj="outra">Trocar a pergunta</button></div><p>Trocar muda a pergunta para todos.</p>':`<p class="gan">${v?'Resposta enviada.':'Você pulou. Ninguém fica sabendo.'} Esperando os outros.</p>`)+corte;s=falta(r.ord.filter(x=>r.a[x]===undefined))+(v!==undefined?seg_(1):'')}
+    else if(r.ph==='vota'){const x=r.rs[r.i],meu=x.w===me.id,v=r.vt[me.id],nf=r.ord.filter(i=>i!==x.w&&!r.vt[i]).length;h=cab+`<div class="card2 v"><b class="big">${esc(x.t)}</b></div><h2>Quem escreveu?</h2>${!joga?fora:`<div class="vt">${r.ord.filter(i=>i!==me.id).map(i=>`<button data-vota="${esc(i)}" aria-pressed="${v===i}">${nm(i)}</button>`).join('')}</div>`+(meu?'<p>É a sua! Toque em qualquer nome para disfarçar. Não vale como voto.</p>':'')}`+corte;s=`<p>${nf===1?'Falta 1 voto.':`Faltam ${nf} votos.`}</p>`+(v?seg_(Object.keys(r.vt).some(i=>i!==x.w)):'')}
+    else if(r.ph==='voto'){const v=r.vt[me.id];h=cab+`<h2>Qual é a mais ${r.crit}?</h2><div class="lista">${r.rs.map((x,i)=>x.w===me.id?`<div class="alt">${esc(x.t)}<small>A sua</small></div>`:`<button data-vota="${i}" ${joga?'':'disabled'} aria-pressed="${v===i}">${esc(x.t)}</button>`).join('')}</div>`+corte;s=falta(r.ord.filter(x=>r.vt[x]===undefined))+(v!==undefined?seg_(1):'')}
+    else if(r.modo==='quem'){const x=r.rs[r.i],c=r.ord.filter(i=>i!==x.w&&r.vt[i]===x.w),e=r.ord.filter(i=>i!==x.w&&r.vt[i]&&r.vt[i]!==x.w);h=cab+`<div class="card2 v"><b class="big">${esc(x.t)}</b></div><div class="res"><p>Quem escreveu foi</p><h2>${nm(x.w)}</h2></div>${c.length?`<p>Acertou: ${c.map(nm).join(', ')}</p>`:'<p>Ninguém descobriu!</p>'}${e.length?`<p>Errou: ${e.map(i=>`${nm(i)} (votou em ${n2(r.vt[i])})`).join(', ')}</p>`:''}<p class="gan">${pts?'Pontos: '+pts:'Ninguém pontuou.'}</p>`+pr+corte}
+    else{const vs=i=>Object.values(r.vt).filter(v=>v===i).length,mx=Math.max(...r.rs.map((_,i)=>vs(i)));h=cab+`<div class="lista">${r.rs.map((x,i)=>[x,vs(i)]).sort((a,b)=>b[1]-a[1]).map(([x,n])=>`<div class="alt cr ${n===mx&&n?'certa':''}"><span>${esc(x.t)}</span><b>${n}</b><small>${nm(x.w)}</small></div>`).join('')}</div>`+pr+corte}
+  }
+  if(g==='pro'){
+    const t=daVez(r),cor=n=>corEq[COREQ.indexOf(n)],pl=`<div class="eqs pl_">${r.T.map(x=>`<div style="--c:${cor(x.n)}" class="${x===t&&r.ph!=='fim'?'vez':''}"><b>${x.n}</b><strong>${x.p}</strong><small>${x.ids.map(nm).join(', ')}</small></div>`).join('')}</div>`,minha=t.ids.includes(me.id),eu=r.da===me.id,N={ok:'Acertou',pula:'Pulou',proib:'Proibida',tempo:'Acabou o tempo'},lst=(l,ed)=>l.map((x,i)=>`<${ed&&x.res!=='tempo'?`button data-corr="${i}" data-de="${x.res}"`:'div'} class="alt cr ${x.res==='ok'?'certa':''}"><span>${esc(x.w)}</span><b>${x.v>0?'+1':x.v<0?'−1':'0'}</b><small>${N[x.res]}</small></${ed&&x.res!=='tempo'?'button':'div'}>`).join('');
+    if(r.ph==='fim'||r.ph==='empate'){const m=Math.max(...r.T.map(x=>x.p)),W=r.T.filter(x=>x.p===m);h=`<div class="res"><p>${r.curto?'Uma equipe ficou sem gente':r.ph==='fim'?'Fim da partida':'Terminou igual'}</p><h2>${W.length>1?'Empate: '+W.map(x=>x.n).join(' e '):'Equipe '+W[0].n+' ganhou!'}</h2></div>`+pl+(r.ph==='empate'?'<button class="sun go" data-nj="mais">Jogar o desempate</button><button data-nj="fica">Deixar empatado</button>':`<p class="gan">${W.length>1?'Cada um das equipes empatadas ganha 1 ponto no ranking.':'Cada um da equipe ganha 3 pontos no ranking.'}</p>`+ini)+((r.hi||[]).length?`<details class="como"><summary>Palavras da partida</summary><div class="lista">${r.hi.map(x=>`<p><b>${r.T[x.t].n}</b>, ${nm(x.da)}</p>${lst(x.l)}`).join('')}</div></details>`:'')+(r.ph==='fim'?como(g)+cfg():'')}
+    else if(r.ph==='pronto')h=pl+`<div class="res" style="background:${cor(t.n)}"><p>Vez ${r.n} de ${r.tt}</p><h2>Equipe ${t.n}</h2><p>${eu?'Você explica':nm(r.da)+' explica'} para ${t.ids.filter(i=>i!==r.da).map(n2).join(', ')}.</p></div>`+(r.fi?`<p>${nm(r.fi)} fiscaliza.</p>`:'')+(eu?'<button class="sun go" data-nj="ja">Estou pronto</button>':`<p>O tempo começa quando ${nm(r.da)} tocar em Estou pronto.</p>${!on(r.da)?'<button data-nj="ja">Começar mesmo assim</button>':''}`)+corte;
+    else if(r.ph==='joga'){const ve=eu||(!minha&&(!r.fi||r.fi===me.id)),K='eq'+r.k+r.n;if(!t0[K]){const d=Date.now()-r.ini;t0[K]=Date.now()-carr<9000&&d>0&&d<r.seg*1000?r.ini:Date.now()}
+      h=`<div id="ck" class="big mostra"></div>`+pl+(ve&&joga?`<div class="card2 v"><b class="big">${esc(r.w.t)}</b><p>Não pode falar:</p>${r.w.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:`<div class="card2"><b class="big">${minha?'Adivinhe!':'Vez da outra equipe'}</b><p>${minha?'Não olhe o celular dos outros.':r.fi?nm(r.fi)+' está fiscalizando.':''}</p></div>`)
+      +(eu?`<button class="sun go" data-carta="ok">Acertou</button><div class="vt"><button data-carta="pula" ${r.pulo===3&&r.pu>=3?'disabled':''}>Pular${r.pulo===3?` (${3-r.pu})`:r.pulo===-1?' (−1)':''}</button><button data-carta="proib" style="background:#a32029">Falei proibida</button></div>`:ve&&joga?'<button class="go" data-carta="proib" style="background:#a32029">Falou proibida!</button>':'')+corte;
+      const cl=()=>{const z=((S||{}).r||{}).pro,f=Math.max(0,Math.ceil(r.seg-(Date.now()-t0[K])/1000)),c=$('ck');if(c){c.textContent=f;c.style.color=f<11?'#ffd23c':''}if(!f){if(!lc[K]){lc[K]=1;beep_(300)}if(z&&z.k===r.k&&z.n===r.n&&z.ph==='joga'&&(eu||Date.now()-t0[K]>(r.seg+4)*1000)){clearInterval(relo);nj('tfim')}}};relo=setInterval(cl,250);setTimeout(cl)}
+    else h=pl+`<h2>A vez da equipe ${t.n}</h2><p>Marcaram errado? Toque na palavra para corrigir.</p><div class="lista">${lst(r.tv,1)}</div><button class="sun go" data-nj="prox">${r.n<r.tt?'Próxima equipe':'Ver o resultado'}</button>`+corte;
+  }
+  poeN(h,s);
+  if(r.k!==tq&&r.ph!=='fim'){tq=r.k;olhoM=0;susp='';try{navigator.vibrate&&navigator.vibrate(100)}catch(e){}}
+}
+/* redesenha sem perder o que a pessoa está digitando */
+function poeN(h,s){const f=document.activeElement,id=f&&f.id,V={};if($('gx')._h===h){set('gs',s);return}$('gx').querySelectorAll('input[id],textarea[id]').forEach(e=>V[e.id]=e.value);const q=$('gx').querySelector('.perg');const a=q&&q.textContent;set('gx',h);set('gs',s);const n=$('gx').querySelector('.perg');for(const k in V){const e=$(k);if(e&&(k!=='ra'||(n&&n.textContent===a)))e.value=V[k]}if(id&&$(id)&&V[id]!==undefined&&$('gx').contains($(id)))$(id).focus()}
+function nj(t,x={}){const g=S.g,r=(S.r||{})[g];if(!r)return;act({op:'nj',g,k:r.k,ph:r.ph,n:r.n,i:r.i,who:me.id,t,...x})}
+function cliqueN(b){const g=S.g,r=(S.r||{})[g],d=b.dataset;
+  if('vain'in d){comecaN(g);return true}
+  if(d.cf){act({op:'cf',g,c:d.cf,v:JSON.parse(d.val)});return true}
+  if(d.cat){const c=cf(g,'cat'),t=c.includes(d.cat);if(d.cat==='adulto'&&!t&&Date.now()-adu>4000){adu=Date.now();draw();setTimeout(draw,4050);return true}adu=0;const v=t?c.filter(x=>x!==d.cat):[...c,d.cat];if(v.length)act({op:'cf',g,c:'cat',v});return true}
+  if(d.eq){const P=aptos(),T=equipes(P),tm={};T.forEach((t,i)=>t.ids.forEach(x=>tm[x]=i));tm[d.eq]=(+d.de+1)%T.length;act({op:'cf',g,c:'tm',v:tm});return true}
+  if('sorteq'in d){const P=mist(aptos()),n=Math.min(cf(g,'nt'),P.length>5?3:2),tm={};P.forEach((p,i)=>tm[p.id]=i%n);act({op:'cf',g,c:'tm',v:tm});return true}
+  if('cria'in d){const t=$('nt').value.trim().replace(/\s+/g,' '),e=$('ne');if(t.length<2){e.textContent='Escreva alguma coisa primeiro.';return true}const o={t};if(g==='pro'){o.x=$('nx').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(!o.x.length){e.textContent='Coloque pelo menos uma palavra proibida.';return true}}if(tudo(g).some(x=>limpo(x.t)===limpo(t))){e.textContent='Essa já existe.';return true}$('nt').value='';if($('nx'))$('nx').value='';act({op:'meu',g,o});return true}
+  if(d.apaga){act({op:'meu',g,del:((S.meu||{})[g]||[])[+d.apaga].t});return true}
+  if(!r||!turma_(g,r))return false;
+  if('olho'in d){const m=r.m[me.id];olhoM=olhoM===m.n?0:m.n;draw();clearTimeout(cliqueN.t);if(olhoM)cliqueN.t=setTimeout(()=>{olhoM=0;draw()},12000);return true}
+  if(d.susp!==undefined){susp=d.susp;draw();return true}
+  if(d.acusa){const to=susp;susp='';nj('acusa',{to,n:r.m[to].n,x:d.acusa,v:sorte('mis',Object.values(r.m).filter(Boolean).map(m=>m.t))});return true}
+  if('encerra'in d){if(Date.now()-corta<3000){corta=0;nj('fim')}else{corta=Date.now();draw();setTimeout(draw,3050)}return true}
+  if(d.sobe||d.desce){const i=+(d.sobe||d.desce),j=i+(d.sobe?-1:1),l=ordL.l;[l[i],l[j]]=[l[j],l[i]];draw();return true}
+  if('mudar'in d){mudar=1;draw();return true}
+  if(d.vota!==undefined){nj('vt',{to:r.ph==='voto'?+d.vota:d.vota});return true}
+  if(d.carta){nj('c',{cn:r.cn,res:d.carta,v:sorte('pro',[r.w.t])});return true}
+  if(d.corr){nj('corr',{i:+d.corr,de:d.de});return true}
+  if(d.nj){const t=d.nj,v=g==='mis'?['voto','troca','entra'].includes(t)?sorte(g,Object.values(r.m).filter(Boolean).map(m=>m.t)):0:['prox','pula','outra'].includes(t)&&g!=='pro'?sorte(g):t==='ja'?sorte('pro'):0;
+    if(t==='voto')nj(t,{to:d.to,n:r.m[d.to].n,sim:!!d.sim,v});else if(g==='mis')nj(t,{n:(r.m[me.id]||{}).n,v,nm:me.n});
+    else if(t==='ord'){mudar=0;nj(t,{v:ordL.l.slice()})}else if(t==='resp'){const x=$('ra').value.trim();if(!x){$('ne').textContent='Escreva uma resposta ou toque em Pular.';return true}nj(t,{x})}else if(t==='passo')nj('resp',{x:0});else if(t==='ja')nj(t,{v,ini:Date.now()});else nj(t,{v});
+    return true}
+  return false}
+/* arrastar para ordenar: a linha segue o dedo e troca ao passar da metade da vizinha */
+$('gx').addEventListener('pointerdown',e=>{const p=e.target.closest('.peg');if(!p)return;e.preventDefault();const L=p.parentElement,A=L.parentElement;let y=e.clientY;L.classList.add('leva');try{p.setPointerCapture(e.pointerId)}catch(x){}
+  const mv=x=>{let d=x.clientY-y;const b=L.nextElementSibling,c=L.previousElementSibling,h=L.offsetHeight+8;if(d>h/2&&b){A.insertBefore(b,L);y+=h;d-=h}else if(d<-h/2&&c){A.insertBefore(L,c);y-=h;d+=h;}L.style.transform=`translateY(${d}px)`;try{p.setPointerCapture(e.pointerId)}catch(x){}},
+  up=()=>{p.removeEventListener('pointermove',mv);p.removeEventListener('pointerup',up);p.removeEventListener('pointercancel',up);if(!A.isConnected||!ordL)return;ordL.l=[...A.children].map(x=>x.dataset.id);$('gx')._h='';draw()};
+  p.addEventListener('pointermove',mv);p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up)});
+$('gx').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.ab;if(k)abertos[k]=e.target.open},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){olhoM=0;if(S&&S.g==='mis')draw()}});
+
 $('gx').oninput=e=>{if(e.target.id==='sl'){sl=+e.target.value;$('sv').textContent=sl}};
 $('gx').onkeydown=e=>{if(e.target.id==='mt'&&e.key==='Enter'){e.preventDefault();e.target.blur();$('gx').querySelector('[data-men]').click()}};
 /* cronômetro: conta no próprio celular, na hora em que o dedo encosta */
@@ -2150,8 +3221,9 @@ let som=null;function beep_(f){try{som=som||new(window.AudioContext||window.webk
 $('gx').addEventListener('pointerdown',e=>{if(e.target.closest('[data-cron]')){e.preventDefault();aperta()}});
 $('gx').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cron]'))aperta()});
 function telas(g){
-  const r=(S.r||{})[g],P=aptos(),nm=id=>id===me.id?'Você':esc((r&&r.nm[id])||'?'),n2=id=>id===me.id?'você':nm(id);
-  const tempo=g==='pro'?`<h2 style="margin-top:8px">Tempo da dupla</h2><div class="opts bola">${[[0,'Sem tempo'],[60,'1 minuto'],[120,'2 minutos']].map(([v,x])=>`<button data-tp="${v||'0'}" aria-pressed="${(S.tp||0)===v}">${x}</button>`).join('')}</div><p>${S.tp?'A dupla tenta quantas cartas conseguir.':'Uma carta para cada dupla.'}</p>`:g==='tempo'?`<h2 style="margin-top:8px">Cronômetro</h2><div class="opts bola">${[['some','Some depois de 2 s'],['cego','Escondido'],['ve','Sempre aparece']].map(([v,x])=>`<button data-tv="${v}" aria-pressed="${(S.tv||'some')===v}">${x}</button>`).join('')}</div>`:g==='quiz'?`<h2 style="margin-top:8px">Perguntas por partida</h2><div class="opts bola">${[5,10,15,20].map(v=>`<button data-qn="${v}" aria-pressed="${(S.qn||10)===v}">${v}</button>`).join('')}</div><h2 style="margin-top:8px">Tempo para responder</h2><div class="opts bola">${[[10,'10 s'],[20,'20 s'],[30,'30 s'],[0,'Sem tempo']].map(([v,x])=>`<button data-qt="${v}" aria-pressed="${(S.qt??20)===v}">${x}</button>`).join('')}</div>`:'';
+  if(turma_(g,(S.r||{})[g]&&(S.r[g].ph!=='fim'||equipe()===!!S.r[g].eq)?S.r[g]:0))return telaN(g,(S.r||{})[g]&&(g!=='pro'||S.r[g].eq)?S.r[g]:0);
+  const r0=(S.r||{})[g],r=r0&&r0.eq?0:r0,P=aptos(),nm=id=>id===me.id?'Você':esc((r&&r.nm[id])||'?'),n2=id=>id===me.id?'você':nm(id);
+  const tempo=g==='pro'?`${opc('pro','modo','Modo',[['eq','Equipes'],['du','Duplas, como antes']])}<h2 style="margin-top:8px">Tempo da dupla</h2><div class="opts bola">${[[0,'Sem tempo'],[60,'1 minuto'],[120,'2 minutos']].map(([v,x])=>`<button data-tp="${v||'0'}" aria-pressed="${(S.tp||0)===v}">${x}</button>`).join('')}</div><p>${S.tp?'A dupla tenta quantas cartas conseguir.':'Uma carta para cada dupla.'}</p>`:g==='tempo'?`<h2 style="margin-top:8px">Cronômetro</h2><div class="opts bola">${[['some','Some depois de 2 s'],['cego','Escondido'],['ve','Sempre aparece']].map(([v,x])=>`<button data-tv="${v}" aria-pressed="${(S.tv||'some')===v}">${x}</button>`).join('')}</div>`:g==='quiz'?`<h2 style="margin-top:8px">Perguntas por partida</h2><div class="opts bola">${[5,10,15,20].map(v=>`<button data-qn="${v}" aria-pressed="${(S.qn||10)===v}">${v}</button>`).join('')}</div><h2 style="margin-top:8px">Tempo para responder</h2><div class="opts bola">${[[10,'10 s'],[20,'20 s'],[30,'30 s'],[0,'Sem tempo']].map(([v,x])=>`<button data-qt="${v}" aria-pressed="${(S.qt??20)===v}">${x}</button>`).join('')}</div>`:'';
   const ini=`<button class="sun go" data-vai ${falta2(g,P)?'disabled':''}>${g==='quiz'||DUO.includes(g)?(r?'Nova partida':'Começar partida'):r?'Próxima rodada':'Começar'}</button>${DUO.includes(g)&&P.length>2?'<p class="err">É um contra o outro. Deixe só 2 nomes marcados aqui embaixo.</p>':P.length<MIN[g]?`<p class="err">Precisa de pelo menos ${MIN[g]} pessoas marcadas e com o jogo aberto.</p>`:''}`+tempo;
   clearInterval(relo);
   if(!r){set('gx',ini+`<p>${DESC[g]}</p>`);set('gs','');return}
@@ -2247,6 +3319,7 @@ function draw(){
   const gg=JOGOS[S.g]?S.g:'quem',nv=novo(gg),ig=gg!=='quem';document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gg));
   $('jn').textContent=JOGOS[gg];$('jm').textContent=menu?'Fechar':'Trocar de jogo';const eu=dono(S)===me.id;if(eu&&S.pv!==3&&!draw.pv){draw.pv=1;setTimeout(()=>S&&S.pv!==3&&act({op:'pv'}),300)}if(!eu)menu=false;$('jm').classList.toggle('hide',!eu);$('tabs').classList.toggle('hide',!menu);$('cmd').textContent=eu?'Só você troca de jogo.':(S.pl.find(p=>p.id===dono(S))||{}).n+' escolhe o jogo.';$('cmd').classList.toggle('hide',eu&&S.pl.length<2);$('pega').classList.toggle('hide',!sumiu());
   $('gi').classList.toggle('hide',gg!=='imp');$('gw').classList.toggle('hide',!nv);$('tbox').classList.toggle('hide',nv);$('dbox').classList.toggle('hide',ig);$('pbox').classList.toggle('hide',!!(nv?(S.r||{})[gg]&&S.r[gg].ph!=='fim':ig&&S.im&&S.im.ph!=='fim'));set('part',S.pl.map(p=>`<button data-pt="${esc(p.id)}" aria-pressed="${!p.x}">${p.id===me.id?'Você':esc(p.n)}</button>`).join(''));$('me').classList.toggle('hide',ig&&!fix);$('list').classList.toggle('hide',ig&&!fix);if(ig){$('msg').className='hide';nv?telas(gg):impostor()}
+  if((S.g==='mis')!==!!draw.mis){draw.mis=S.g==='mis';wake()}
   $('fix').textContent=fix?'Pronto':'Corrigir pontos';
   const nk=S.packs.filter(k=>PACKS[k]).length,tk=Object.keys(PACKS).length;$('pk').textContent=`Toque para ligar ou desligar. ${nk} de ${tk} ${nk===1?'ligado':'ligados'}. Vale a partir da próxima rodada.`;
   set('packs',Object.keys(PACKS).map(k=>`<button data-p="${k}" aria-pressed="${S.packs.includes(k)}">${PACKS[k][0]}</button>`).join(''));
@@ -2255,7 +3328,7 @@ function draw(){
   set('rank',sc(o[0])?o.map(p=>{const n=1+S.pl.filter(x=>sc(x)>sc(p)).length;return `<div class="${n===1?'first':''}"><i>${n}º</i><span>${esc(p.n)}</span><b>${pt(sc(p))}</b></div>`}).join(''):`<p>${(S.g||'quem')==='quem'?'Aparece depois do primeiro acerto.':'Aparece depois dos primeiros pontos.'}</p>`);
 }
 /* voltou de outro app: religa a conexão e pega o que aconteceu enquanto isso */
-async function wake(){try{if(code&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
+async function wake(){try{if(S&&S.g==='mis'){if(lock&&!lock.released)lock.release();return}if(code&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hid=Date.now();olho=''}else if(code){if(Date.now()-hid>3000)connect();wake()}});
 addEventListener('pageshow',e=>{if(e.persisted&&code)connect()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();if(h===code)return;if(code)close_();code=null;S=null;lobby();if(want&&me.n)join(want);draw()});
